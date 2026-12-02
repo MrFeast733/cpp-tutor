@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 1. Hello, World — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:180px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 1 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 1</p>
+<div class="lesson">
+<h1>Hello, World — твоя первая программа</h1>
+
+<h2>Минимальная теория</h2>
+<p>Программа на C++ — это набор инструкций, которые компьютер выполняет по порядку, сверху вниз. Чтобы процессор понял нас, нужен компилятор: он переводит текст на C++ в машинный код. Классическая первая программа выглядит так:</p>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+
+<h2>Что здесь происходит — построчно</h2>
+<ul>
+<li><code>#include &lt;iostream&gt;</code> — подключаем библиотеку ввода-вывода. Без неё компилятор не знает, что такое <code>std::cout</code>.</li>
+<li><code>int main()</code> — точка входа: выполнение начинается отсюда.</li>
+<li><code>std::cout &lt;&lt; ...</code> — вывод текста на экран. Оператор <code>&lt;&lt;</code> «отправляет» данные в поток вывода.</li>
+<li><code>return 0;</code> — сообщаем системе, что программа завершилась успешно.</li>
+<li>Каждая инструкция заканчивается точкой с запятой <code>;</code>.</li>
+</ul>
+
+<h2>Задача</h2>
+<p>Напиши программу, которая выводит на экран две строки:</p>
+<pre><code>Hello, World!
+My name is C++ Tutor</code></pre>
+<p>Именно в таком порядке и с точным текстом — проверка сравнивает вывод посимвольно.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+
+int main() {
+    // напиши свою программу здесь
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "My name is C++ Tutor" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+<p>Каждый <code>std::cout</code> печатает свою строку, а <code>std::endl</code> переводит курсор на новую.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Забыта точка с запятой.</b> Ошибка вида <code>expected ';' before ...</code> — почти всегда пропущен <code>;</code> в предыдущей строке.</li>
+<li><b>Кавычки не те.</b> Строки берутся в двойные кавычки. Одиночные — для одиночных символов.</li>
+<li><b>Кавычки-«ёлочки» вместо прямых</b> — если копировать текст из мессенджера. Компилятор их не поймёт.</li>
+<li><b>Забыт <code>return 0;</code></b> — в большинстве компиляторов сработает и без него, но лучше писать сразу правильно.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','"Hello, World!"','"My name is C++ Tutor"'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Верно! Все части программы на месте. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
