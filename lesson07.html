@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 7. Указатели — по-человечески — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 7 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 7</p>
+<div class="lesson">
+<h1>Указатели — по-человечески</h1>
+
+<h2>Минимальная теория</h2>
+<p>Представь улицу с домами. Переменная — это дом. <b>Указатель</b> — это записка с адресом дома. Записка мала, но по ней можно найти дом и узнать, что внутри. В памяти компьютера то же самое:</p>
+<ul>
+<li>каждая переменная живёт по <b>адресу</b> в памяти;</li>
+<li><b>указатель</b> — переменная, которая хранит этот самый адрес.</li>
+</ul>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> x = 42;       <span class="cm">// обычная переменная</span>
+    <span class="tp">int</span>* p = &amp;x;     <span class="cm">// указатель на x: &amp; = «взять адрес»</span>
+
+    std::cout &lt;&lt; x   &lt;&lt; std::endl;  <span class="cm">// 42      — значение</span>
+    std::cout &lt;&lt; p   &lt;&lt; std::endl;  <span class="cm">// 0x7ffee... — адрес (у тебя будет свой)</span>
+    std::cout &lt;&lt; *p  &lt;&lt; std::endl;  <span class="cm">// 42      — значение ПО адресу: «разыменование»</span>
+
+    *p = 100;        <span class="cm">// меняем значение ПО адресу — меняется сам x!</span>
+    std::cout &lt;&lt; x   &lt;&lt; std::endl;  <span class="cm">// 100</span>
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Всего две операции</h2>
+<ul>
+<li><b><code>&amp;</code> — «взять адрес».</b> Стоит перед переменной: <code>&amp;x</code> — «адрес, где живёт x». Отсюда, кстати, <code>&amp;</code> в <code>std::cin &gt;&gt; x</code>... нет, там его нет — <code>cin</code> устроен иначе. Но в задачах с указателями <code>&amp;</code> ты встретишь постоянно.</li>
+<li><b><code>*</code> — «разыменовать».</b> Стоит перед указателем: <code>*p</code> — «то значение, которое лежит по адресу из p». Через <code>*p</code> можно и читать значение, и менять его.</li>
+<li>При <b>объявлении</b> <code>int* p</code> звёздочка означает «p — указатель на int». Не путай с разыменованием — контекст разный, хотя символ один.</li>
+</ul>
+<p>Аналогия со строкой из урока 6: <code>name[i]</code> — это тоже обращение «по адресу со сдвигом». Массивы и указатели в C++ — близкие родственники: когда ты писал <code>scores[i]</code>, ты уже работал с адресной арифметикой, просто язык это красиво прятал.</p>
+
+<h2>Зачем это нужно: функция, которая меняет переменные</h2>
+<p>Вспомним урок 5: параметр функции — это <b>копия</b> значения. Поменяешь копию — оригинал останется прежним. А если передать <b>адрес</b> — функция сможет менять оригинал:</p>
+<pre><code><span class="kw">void</span> swap(<span class="tp">int</span>* a, <span class="tp">int</span>* b) {
+    <span class="tp">int</span> tmp = *a;    <span class="cm">// запомнили значение по адресу a</span>
+    *a = *b;         <span class="cm">// в ячейку a положили значение из b</span>
+    *b = tmp;        <span class="cm">// в ячейку b — сохранённое старое значение</span>
+}
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> a = 3, b = 10;
+    swap(&amp;a, &amp;b);    <span class="cm">// передаём АДРЕСА, а не копии</span>
+    <span class="cm">// теперь a = 10, b = 3</span>
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Задача</h2>
+<p>Напиши программу с переменными <code>int a = 3;</code> и <code>int b = 10;</code> и функцией <code>void swap(int* x, int* y)</code>, которая обменивает их значения через указатели. Выведи значения до и после обмена:</p>
+<pre><code>Before: a = 3, b = 10
+After: a = 10, b = 3</code></pre>
+<p>Подсказки: вызов — <code>swap(&amp;a, &amp;b)</code>; внутри функции работай через <code>*x</code> и <code>*y</code>; не забудь временную переменную.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+
+// напиши функцию swap через указатели
+
+int main() {
+    int a = 3;
+    int b = 10;
+
+    // выведи до, поменяй, выведи после
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+void swap(int* x, int* y) {
+    int tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+int main() {
+    int a = 3;
+    int b = 10;
+
+    std::cout &lt;&lt; "Before: a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; std::endl;
+    swap(&amp;a, &amp;b);
+    std::cout &lt;&lt; "After: a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+<p>Прогони глазами цепочку: <code>swap(&amp;a, &amp;b)</code> передаёт адреса → параметры <code>x</code> и <code>y</code> — указатели на ячейки <code>a</code> и <code>b</code> → все изменения через <code>*x</code> и <code>*y</code> происходят прямо в оригинальных переменных. Без указателей такая функция была бы невозможна — менялись бы только копии.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Забыли <code>&amp;</code> при вызове.</b> <code>swap(a, b)</code> вместо <code>swap(&amp;a, &amp;b)</code> — компилятор ругнётся: функция ждёт адрес, а получает число.</li>
+<li><b>Забыли <code>*</code> внутри функции.</b> <code>x = *y;</code> перепишет сам указатель, а не значение по нему — ошибка компиляции в лучшем случае, тихая порча данных в худшем. Всё время спрашивай себя: «я работаю с адресом или со значением?»</li>
+<li><b>Временную переменную забыли.</b> Без <code>tmp</code>: <code>*x = *y;</code> — и старое значение <code>a</code> потеряно навсегда, оба станут равны <code>b</code>.</li>
+<li><b>Указатель без значения.</b> Объявил <code>int* p;</code> и сразу полез разыменовывать <code>*p = 5;</code> — записка с адресом, куда никто не въезжал. Указатель при создании должен получить адрес: <code>int* p = &amp;x;</code>.</li>
+<li><b>Копируют <code>*</code> на весь тип.</b> <code>int* a, b;</code> — указатель только <code>a</code>, а <code>b</code> — обычный int. Звёздочка относится к одной переменной, а не к типу в списке.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','void swap','int*','*','&amp;','Before:','After:','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Отлично! Указатели, адреса и разыменование — всё на месте. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
