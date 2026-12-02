@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 8. Структуры — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:rgba(255,255,255,.04)}
+td code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 8 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 8</p>
+<div class="lesson">
+<h1>Структуры</h1>
+
+<h2>Проблема, которую решают структуры</h2>
+<p>Допустим, мы пишем программу про студентов. Про каждого нужно помнить: имя, возраст, средний балл. Можно завести три отдельных массива — один с именами, один с возрастами, один с баллами. Но тогда «студент №3» — это три разные переменные в трёх разных местах, и между ними легко потерять связь. <b>Структура</b> (<code>struct</code>) собирает связанные данные в одну коробку с собственным именем.</p>
+
+<h2>Минимальная теория</h2>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
+
+<span class="cm">// объявляем СВОЙ тип данных: Student</span>
+<span class="kw">struct</span> <span class="tp">Student</span> {
+    std::string name;
+    <span class="tp">int</span> age;
+    <span class="tp">double</span> gpa;
+};
+
+<span class="tp">int</span> main() {
+    <span class="tp">Student</span> s;                      <span class="cm">// создаём переменную нашего типа</span>
+    s.name = <span class="st">"Alice"</span>;               <span class="cm">// обращение к полю через точку</span>
+    s.age = 17;
+    s.gpa = 4.5;
+
+    std::cout &lt;&lt; s.name &lt;&lt; <span class="st">", "</span> &lt;&lt; s.age &lt;&lt; <span class="st">" лет"</span> &lt;&lt; std::endl;
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Как это устроено</h2>
+<ul>
+<li><b><code>struct Имя { ... };</code></b> — объявление нового типа. Обрати внимание на точку с запятой после фигурной скобки — её забывают чаще всего.</li>
+<li><b>Объявление структуры — это чертёж, а не сама переменная.</b> Пока ты не написал <code>Student s;</code>, никакой памяти под студента не выделено.</li>
+<li><b>Точка <code>.</code></b> — доступ к полю: <code>s.name</code> — «поле name переменной s». Читается как «у s взять name».</li>
+<li><b>Структуры можно копировать целиком:</b> <code>Student s2 = s;</code> — все поля переписались за одну строку.</li>
+<li><b>Структуры и массивы дружат:</b> <code>Student group[30];</code> — массив из 30 студентов, а <code>group[2].gpa</code> — балл третьего студента.</li>
+</ul>
+
+<h2>Структуры и функции — собрать всё вместе</h2>
+<p>Структуру можно передавать в функцию — и это главный способ навести порядок в больших программах. Вспомни урок 7: чтобы функция меняла оригинал, мы передавали указатель. Со структурами работает тот же приём, но чаще применяют ссылку <code>&amp;</code> — она тоже даёт доступ к оригиналу, без звёздочек:</p>
+<pre><code><span class="kw">void</span> birthday(<span class="tp">Student</span>&amp; s) {   <span class="cm">// &amp; = работаем с оригиналом, не с копией</span>
+    s.age = s.age + 1;
+}
+
+<span class="kw">void</span> print(<span class="tp">Student</span> s) {       <span class="cm">// без &amp; — получаем копию, только читаем</span>
+    std::cout &lt;&lt; s.name &lt;&lt; <span class="st">" ("</span> &lt;&lt; s.age &lt;&lt; <span class="st">")"</span> &lt;&lt; std::endl;
+}</code></pre>
+<p>Простое правило: функция <b>читает</b> структуру — передавай по значению; функция <b>меняет</b> — передавай по ссылке <code>&amp;</code>.</p>
+
+<h2>Задача</h2>
+<p>Объяви структуру <code>Student</code> с полями <code>std::string name</code>, <code>int age</code>, <code>double gpa</code>. Создай два студента и выведи их в формате:</p>
+<pre><code>Alice: 17 years, GPA 4.5
+Bob: 19 years, GPA 3.8</code></pre>
+<p>Дополнительно: напиши функцию <code>void promote(Student&amp; s)</code>, которая увеличивает возраст студента на 1, и вызови её для первого студента <b>до</b> вывода — тогда для Alice должно напечататься 18 лет. Не пугайся, если это поначалу трудно: задача сознательно собирает уроки 5, 7 и 8 вместе — как итоговая контрольная.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+// объяви структуру Student здесь
+
+int main() {
+    // создай двух студентов и выведи их
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+struct Student {
+    std::string name;
+    int age;
+    double gpa;
+};
+
+void promote(Student&amp; s) {
+    s.age = s.age + 1;
+}
+
+void print(Student s) {
+    std::cout &lt;&lt; s.name &lt;&lt; ": " &lt;&lt; s.age &lt;&lt; " years, GPA " &lt;&lt; s.gpa &lt;&lt; std::endl;
+}
+
+int main() {
+    Student alice;
+    alice.name = "Alice";
+    alice.age = 17;
+    alice.gpa = 4.5;
+
+    Student bob = {"Bob", 19, 3.8};  // быстрый способ заполнения — по порядку полей
+
+    promote(alice);
+
+    print(alice);
+    print(bob);
+    return 0;
+}</code></pre>
+<p>Тут видно силу структур: <code>print</code> и <code>promote</code> работают с любым студентом — хоть с двумя, хоть с двумястами. Не нужно писать отдельный вывод для каждого набора полей. Кстати, заметь <code>{"Bob", 19, 3.8}</code> — структуру можно заполнить списком значений в порядке объявления полей.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Забыта <code>;</code> после <code>};</code>.</b> <code>struct Student { ... }</code> без точки с запятой — ошибка в самых неожиданных местах ниже по коду. Проверь первой.</li>
+<li><b>Стрелка или точка?</b> Точка — для самой переменной (<code>s.name</code>). Стрелка <code>-&gt;</code> — для указателя на структуру (<code>p-&gt;name</code>, что то же, что <code>(*p).name</code>). Смешал — ошибка компиляции.</li>
+<li><b>Через запятую объявляешь структуру — она копируется.</b> <code>Student s2 = s;</code> — это полная копия, а не вторая ссылка на того же студента. Изменил <code>s2.age</code> — у <code>s.age</code> осталось прежнее значение.</li>
+<li><b>Порядок полей при быстром заполнении.</b> <code>{"Bob", 19, 3.8}</code> заполняет поля <b>в порядке объявления</b>: name, age, gpa. Перепутал порядок — данные лягут не в свои поля, и компилятор может промолчать (срабатывает приведение типов).</li>
+<li><b>Функция получает копию вместо оригинала.</b> Написал <code>promote(Student s)</code> без <code>&amp;</code> — функция увеличила возраст у копии, а оригинал остался 17. Классическая ловушка — теперь ты знаешь, почему она так работает.</li>
+</ul>
+
+<h2>Базовый трек пройден! Что дальше</h2>
+<p>Поздравляю — ты прошёл все 8 уроков: от «Hello, World» до собственных типов данных. Ты умеешь создавать переменные, принимать решения, повторять действия, раскладывать код на функции, работать с массивами, памятью и структурами. Это настоящий фундамент C++.</p>
+<p>Куда расти дальше (курс продолжится!): файловый ввод-вывод, классы и объектно-ориентированное программирование, стандартная библиотека STL — векторы, карты, алгоритмы. А пока — закрепляй пройденное: перепиши свои старые задачи из уроков 1–4, используя функции и структуры из уроков 5–8. Код, который ты писал неделю назад, и код, который напишешь сегодня, — это будут две разные программы.</p>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','struct Student','std::string name','int age','double gpa','promote','Alice','Bob','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Великолепно! Свой тип, ссылка в функцию — базовый трек завершён. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
