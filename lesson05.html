@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 5. Функции — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 5 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 5</p>
+<div class="lesson">
+<h1>Функции</h1>
+
+<h2>Минимальная теория</h2>
+<p>До сих пор весь наш код жил внутри <code>main</code>. Программа росла — и <code>main</code> рос вместе с ней, превращаясь в нечитаемую простыню. <b>Функция</b> — это именованный блок кода, который можно вызвать по имени сколько угодно раз. Ты уже пользовался функциями, сам того не зная: <code>main</code> — тоже функция!</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="cm">// объявление: тип_результата имя(параметры)</span>
+<span class="tp">int</span> add(<span class="tp">int</span> a, <span class="tp">int</span> b) {
+    <span class="kw">return</span> a + b;   <span class="cm">// отправляем результат туда, откуда вызвали</span>
+}
+
+<span class="tp">void</span> greet(std::string name) {
+    std::cout &lt;&lt; <span class="st">"Привет, "</span> &lt;&lt; name &lt;&lt; <span class="st">"!"</span> &lt;&lt; std::endl;
+    <span class="cm">// return здесь не нужен: void = «ничего не возвращаю»</span>
+}
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> sum = add(2, 3);        <span class="cm">// вызов: sum станет 5</span>
+    greet(<span class="st">"Alice"</span>);              <span class="cm">// напечатает: Привет, Alice!</span>
+    std::cout &lt;&lt; add(add(1, 2), 4) &lt;&lt; std::endl;  <span class="cm">// 7</span>
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Как это устроено</h2>
+<ul>
+<li><b>Тип возвращаемого значения</b> стоит перед именем: <code>int add(...)</code> — функция вернёт целое число, <code>void greet(...)</code> — ничего не вернёт, просто сделает работу.</li>
+<li><b>Параметры</b> — «входные данные» функции, в скобках через запятую. При вызове передаются значения: <code>add(2, 3)</code> — внутри функции <code>a</code> равно 2, <code>b</code> равно 3.</li>
+<li><b><code>return</code></b> завершает функцию и отправляет результат в место вызова. Для <code>void</code>-функции <code>return</code> писать не обязательно.</li>
+<li><b>Локальные переменные:</b> переменные внутри функции существуют только внутри неё. Снаружи они невидимы — это не баг, а защита от хаоса.</li>
+</ul>
+
+<h2>Зачем это нужно</h2>
+<p>Правило хорошего кода: одна функция — одна задача. Пишешь программу «посчитать средний балл студентов» — разбей на <code>readStudent()</code>, <code>average()</code>, <code>printReport()</code>. Такой код легче читать, тестировать и исправлять: нашёл баг в <code>average()</code> — исправил в одном месте, а не в десяти копиях одинаковых строк. Кстати, функции — кирпичики, из которых строятся большие проекты: в реальном коде C++ функции вызывают друг друга тысячами.</p>
+
+<h2>Задача</h2>
+<p>Напиши функцию <code>int square(int x)</code>, которая возвращает квадрат числа, и функцию <code>void printSquare(int x)</code>, которая печатает результат в формате:</p>
+<pre><code>7 squared = 49</code></pre>
+<p>В <code>main</code> вызови <code>printSquare(7)</code>. Внутри <code>printSquare</code> должен использоваться вызов <code>square</code> — так мы увидим, как функции работают вместе.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+
+// напиши square и printSquare здесь
+
+int main() {
+    printSquare(7);
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+int square(int x) {
+    return x * x;
+}
+
+void printSquare(int x) {
+    std::cout &lt;&lt; x &lt;&lt; " squared = " &lt;&lt; square(x) &lt;&lt; std::endl;
+}
+
+int main() {
+    printSquare(7);
+    return 0;
+}</code></pre>
+<p>Смотри, как вложился вызов: <code>square(x)</code> выполняется прямо внутри <code>printSquare</code>, и её результат сразу попадает в вывод. Функции можно собирать как конструктор — из маленьких делают большие.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Функция объявлена после вызова.</b> Компилятор читает файл сверху вниз: если <code>square</code> используется в <code>main</code> раньше, чем объявлена, — ошибка «not declared». Объявляй функции <b>над</b> <code>main</code> (или знакомься с прототипами — об этом позже).</li>
+<li><b>Забыт <code>return</code> в не-void функции.</b> Обещал вернуть <code>int</code> — верни. Без <code>return</code> — ошибка компиляции (или непредсказуемое поведение, что хуже).</li>
+<li><b>Скобки пустые там, где нужны параметры.</b> <code>square;</code> не вызовет функцию — вызов всегда со скобками: <code>square(7)</code>.</li>
+<li><b>Пытается вернуть значение из void.</b> <code>void</code> означает «ничего не возвращаю» — <code>return x*x;</code> внутри неё не скомпилируется.</li>
+<li><b>Параметры перепутаны местами.</b> <code>divide(a, b)</code> и <code>divide(b, a)</code> — разные результаты. Порядок аргументов при вызове должен совпадать с порядком параметров.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','int square','void printSquare','return','printSquare(7)','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Отлично! Функция объявлена, вызвана и возвращает значение. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
