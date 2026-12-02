@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 3. Условные операторы if / else — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:rgba(255,255,255,.04)}
+td code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:220px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 3 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 3</p>
+<div class="lesson">
+<h1>Условные операторы if / else</h1>
+
+<h2>Минимальная теория</h2>
+<p>До сих пор наши программы были прямыми, как стрела: сверху вниз, без развилок. <b>Условный оператор</b> позволяет программе принимать решения: «если условие верно — сделать одно, иначе — другое».</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> age = 17;
+
+    <span class="kw">if</span> (age &gt;= 18) {
+        std::cout &lt;&lt; <span class="st">"Доступ разрешён"</span> &lt;&lt; std::endl;
+    } <span class="kw">else</span> {
+        std::cout &lt;&lt; <span class="st">"Доступ запрещён"</span> &lt;&lt; std::endl;
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Программа напечатает «Доступ запрещён»: условие <code>age &gt;= 18</code> ложно (17 не дотягивает до 18).</p>
+
+<h2>Операторы сравнения — шпаргалка</h2>
+<table>
+<tr><th>Оператор</th><th>Смысл</th><th>Пример</th></tr>
+<tr><td><code>==</code></td><td>равно</td><td><code>x == 5</code></td></tr>
+<tr><td><code>!=</code></td><td>не равно</td><td><code>x != 0</code></td></tr>
+<tr><td><code>&gt;</code></td><td>больше</td><td><code>a &gt; b</code></td></tr>
+<tr><td><code>&lt;</code></td><td>меньше</td><td><code>a &lt; b</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>больше или равно</td><td><code>age &gt;= 18</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>меньше или равно</td><td><code>score &lt;= 100</code></td></tr>
+</table>
+
+<h2>Логические операторы: объединяем условия</h2>
+<ul>
+<li><b><code>&amp;&amp;</code> (И)</b> — истинно, только если <b>оба</b> условия верны: <code>age &gt;= 18 &amp;&amp; hasPassport</code>.</li>
+<li><b><code>||</code> (ИЛИ)</b> — истинно, если верно <b>хотя бы одно</b>: <code>day == 6 || day == 7</code>.</li>
+<li><b><code>!</code> (НЕ)</b> — переворачивает условие: <code>!(x == 5)</code> то же, что <code>x != 5</code>.</li>
+</ul>
+
+<h2>Цепочки условий: else if</h2>
+<p>Когда вариантов больше двух, используют <code>else if</code> — условия проверяются сверху вниз, и срабатывает <b>первое</b> верное:</p>
+<pre><code><span class="kw">if</span> (score &gt;= 90) {
+    std::cout &lt;&lt; <span class="st">"Отлично"</span>;
+} <span class="kw">else if</span> (score &gt;= 60) {
+    std::cout &lt;&lt; <span class="st">"Хорошо"</span>;
+} <span class="kw">else</span> {
+    std::cout &lt;&lt; <span class="st">"Нужно повторить материал"</span>;
+}</code></pre>
+
+<h2>Задача</h2>
+<p>Напиши программу с переменной <code>int age = 20;</code> и переменной <code>bool hasTicket = true;</code>. Проверь:</p>
+<ul>
+<li>если возраст от 18 включительно <b>И</b> билет есть — выведи <code>Access granted</code>;</li>
+<li>иначе (во всех прочих случаях) — выведи <code>Access denied</code>.</li>
+</ul>
+<p>Подсказка: здесь нужны и <code>if / else</code>, и логический оператор <code>&amp;&amp;</code>. Ответ на экран зависит от значений переменных: с этими значениями должно напечататься <code>Access granted</code>.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+
+int main() {
+    int age = 20;
+    bool hasTicket = true;
+
+    // напиши проверку с if / else
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int age = 20;
+    bool hasTicket = true;
+
+    if (age &gt;= 18 &amp;&amp; hasTicket) {
+        std::cout &lt;&lt; "Access granted" &lt;&lt; std::endl;
+    } else {
+        std::cout &lt;&lt; "Access denied" &lt;&lt; std::endl;
+    }
+    return 0;
+}</code></pre>
+<p>Обрати внимание: <code>bool</code> можно использовать прямо в условии — <code>if (hasTicket)</code> уже означает «если hasTicket истинно». Писать <code>if (hasTicket == true)</code> не запрещено, но короче и считается хорошим стилем.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b><code>=</code> вместо <code>==</code>.</b> Классика жанра: <code>if (x = 5)</code> <b>присваивает</b> значение, а не сравнивает. Компилятор даже не всегда ругнётся. Сравнение — только <code>==</code>.</li>
+<li><b>Точка с запятой после if.</b> <code>if (x &gt; 5);</code> — этот лишний <code>;</code> завершает условие, и тело выполнится всегда, независимо от проверки. Компилятор молча пропустит.</li>
+<li><b>Диапазон по-математически.</b> Хочешь «от 1 до 10» — нельзя писать <code>if (1 &lt;= x &lt;= 10)</code>. Правильно: <code>if (x &gt;= 1 &amp;&amp; x &lt;= 10)</code>. Компилятор примет первый вариант, но результат будет не тот, что ожидался.</li>
+<li><b>Порядок условий в else if.</b> Проверки идут сверху вниз: если первым стоит <code>score &gt;= 60</code>, то ветка «Отлично» (90+) никогда не выполнится — до неё дойдёт уже <code>else</code>. От строгих условий к мягким.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','int age','bool','if','&amp;&amp;','else','Access granted','Access denied','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Отлично! Есть условие, логический оператор и обе ветки. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
