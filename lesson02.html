@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 2. Переменные и типы данных — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:rgba(255,255,255,.04)}
+td code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:220px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 2</p>
+<div class="lesson">
+<h1>Переменные и типы данных</h1>
+
+<h2>Минимальная теория</h2>
+<p><b>Переменная</b> — это «коробка» в памяти компьютера, у которой есть имя, тип и значение. В C++ тип нужно указывать <b>при создании</b> переменной — так компилятор знает, сколько памяти выделить и что в ней можно хранить.</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> age = 17;              <span class="cm">// целое число</span>
+    <span class="tp">double</span> height = 1.83;      <span class="cm">// дробное число</span>
+    <span class="tp">char</span> grade = <span class="st">'A'</span>;         <span class="cm">// один символ — в ОДИНАРНЫХ кавычках</span>
+    <span class="tp">std::string</span> name = <span class="st">"Alice"</span>; <span class="cm">// строка — в ДВОЙНЫХ кавычках</span>
+    <span class="tp">bool</span> isStudent = <span class="kw">true</span>;     <span class="cm">// истина или ложь: true / false</span>
+
+    std::cout &lt;&lt; <span class="st">"Name: "</span> &lt;&lt; name &lt;&lt; std::endl;
+    std::cout &lt;&lt; <span class="st">"Age: "</span> &lt;&lt; age &lt;&lt; std::endl;
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Основные типы — шпаргалка</h2>
+<table>
+<tr><th>Тип</th><th>Что хранит</th><th>Пример</th><th>Объём</th></tr>
+<tr><td><code>int</code></td><td>целые числа</td><td><code>-5, 0, 42</code></td><td>4 байта</td></tr>
+<tr><td><code>double</code></td><td>дробные числа</td><td><code>3.14, -0.5</code></td><td>8 байт</td></tr>
+<tr><td><code>char</code></td><td>один символ</td><td><code>'a', 'B', '9'</code></td><td>1 байт</td></tr>
+<tr><td><code>bool</code></td><td>истина/ложь</td><td><code>true, false</code></td><td>1 байт</td></tr>
+<tr><td><code>std::string</code></td><td>текст любой длины</td><td><code>"Привет"</code></td><td>зависит</td></tr>
+</table>
+
+<h2>Что здесь важно понимать</h2>
+<ul>
+<li><b>Объявление и инициализация.</b> <code>int x;</code> — создать коробку (там лежит «мусор», случайное значение!). <code>int x = 5;</code> — создать и сразу положить значение. Второе — правильная привычка.</li>
+<li><b>Имя переменной</b> — латинские буквы, цифры и подчёркивание; начинаться с цифры не может. <code>my_age</code> и <code>myAge</code> — можно, <code>2fast</code> — нельзя.</li>
+<li><b>C++ различает регистр:</b> <code>age</code> и <code>Age</code> — две разные переменные.</li>
+<li><b>Значение можно менять:</b> <code>age = 18;</code> — коробка та же, содержимое новое.</li>
+<li><b>Вывод переменных:</b> в <code>std::cout</code> текст — в кавычках, переменные — без: <code>std::cout &lt;&lt; "Age: " &lt;&lt; age;</code></li>
+</ul>
+
+<h2>Задача</h2>
+<p>Создай три переменные и выведи их на экран в следующем формате:</p>
+<pre><code>Name: Alice
+Age: 17
+Score: 4.5</code></pre>
+<p>В программе должны быть: строковая переменная <code>std::string</code>, целая <code>int</code> и дробная <code>double</code> — и вывод каждой через <code>std::cout</code>. Значения могут быть твоими, но формат строк — точно такой.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    // создай переменные и выведи их
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name = "Alice";
+    int age = 17;
+    double score = 4.5;
+
+    std::cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Score: " &lt;&lt; score &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+<p>Обрати внимание: <code>"Age: "</code> — это текст, а <code>age</code> — переменная. Первое печатается как есть, второе — своим значением.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Забыт тип.</b> <code>age = 17;</code> без <code>int</code> — ошибка: в C++ каждая переменная должна быть объявлена с типом. (Есть <code>auto</code>, но о нём позже.)</li>
+<li><b>Одинарные кавычки для строки.</b> <code>std::string s = 'hi';</code> — не сработает: одиночные кавычки — для одного символа (<code>char</code>), строка — в двойных.</li>
+<li><b>Не подключён <code>&lt;string&gt;</code></b> — на некоторых компиляторах сработает и без него, но правильный код подключает заголовок явно.</li>
+<li><b>Использование до объявления.</b> Обратился к <code>score</code> раньше, чем написал <code>double score = ...</code> — компилятор скажет, что не знает такой переменной. Порядок в коде важен.</li>
+<li><b>Запятая вместо точки в дробях:</b> <code>4,5</code> — это два числа, дробная часть пишется через точку: <code>4.5</code>.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','std::string','int ','double','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Отлично! Все типы использованы и вывод есть. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
