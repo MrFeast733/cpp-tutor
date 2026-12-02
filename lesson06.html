@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 6. Массивы и строки — C++ Tutor</title>
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
+li{margin:8px 0 8px 18px}
+li code{color:var(--accent2)}
+.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
+#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
+details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 6 из 8 · базовый трек</span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 6</p>
+<div class="lesson">
+<h1>Массивы и строки</h1>
+
+<h2>Минимальная теория: массивы</h2>
+<p>До сих пор каждая переменная хранила одно значение. А если значений десять? Заводить десять переменных <code>a1</code>, <code>a2</code>… — путь к страданиям. Для этого есть <b>массив</b> — пронумерованная полка из ячеек одного типа:</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> scores[5] = {5, 4, 5, 3, 4};  <span class="cm">// массив из 5 целых чисел</span>
+
+    std::cout &lt;&lt; scores[0] &lt;&lt; std::endl;  <span class="cm">// первый элемент — это 5</span>
+    std::cout &lt;&lt; scores[4] &lt;&lt; std::endl;  <span class="cm">// последний элемент — это 4</span>
+
+    <span class="cm">// перебор всех элементов циклом — главный приём работы с массивами</span>
+    <span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; 5; i++) {
+        std::cout &lt;&lt; scores[i] &lt;&lt; <span class="st">" "</span>;
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+<h2>Ключевое: нумерация начинается с нуля</h2>
+<p>Массив из 5 элементов имеет индексы <b>0, 1, 2, 3, 4</b>. Первого элемента <code>scores[5]</code> не существует — он за границей массива. Это не опечатка создателей C++, а следствие того, как массивы лежат в памяти: индекс — это сдвиг от начала, а начало — это нулевой сдвиг.</p>
+<ul>
+<li><code>scores[0]</code> — первый элемент;</li>
+<li><code>scores[4]</code> — пятый (последний);</li>
+<li>размер массива <code>N</code> → последний индекс <code>N - 1</code>;</li>
+<li>обращение за границу, например <code>scores[5]</code>, — <b>не ошибка компиляции</b>. Программа прочитает чужую память или тихо испортит данные. Это одна из самых опасных ловушек C++.</li>
+</ul>
+
+<h2>Строки — это массивы символов (почти)</h2>
+<p>Ты уже работал со <code>std::string</code> из урока 2. У неё, как у массива, есть индексация и длина:</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
+
+std::string name = <span class="st">"Alice"</span>;
+std::cout &lt;&lt; name[0];        <span class="cm">// A — первый символ</span>
+std::cout &lt;&lt; name.length();  <span class="cm">// 5 — длина строки</span>
+
+<span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; (int)name.length(); i++) {
+    std::cout &lt;&lt; name[i] &lt;&lt; <span class="st">"-"</span>;
+}
+<span class="cm">// напечатает: A-l-i-c-e-</span></code></pre>
+<p>Строка «Alice» занимает 5 ячеек с индексами от 0 до 4 — точно как массив из 5 символов. Отсюда и название: строка — это, по сути, массив символов, у которого есть удобная обёртка <code>std::string</code>.</p>
+
+<h2>Задача</h2>
+<p>Дан массив из 6 целых чисел:</p>
+<pre><code>int numbers[6] = {7, 2, 9, 4, 1, 8};</code></pre>
+<p>Напиши программу, которая находит <b>сумму и максимум</b> этого массива и выводит в формате:</p>
+<pre><code>Sum: 31
+Max: 9</code></pre>
+<p>Подсказки: сумма — накопитель из урока 4, стартует с 0. Максимум — второй накопитель: стартует со значения <b>первого элемента</b> (<code>numbers[0]</code>), и внутри цикла обновляется, если текущий элемент больше. Один цикл — и сумма, и максимум.</p>
+
+<div class="editor">
+<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
+<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[6] = {7, 2, 9, 4, 1, 8};
+
+    // найди сумму и максимум одним циклом
+    return 0;
+}</textarea>
+<button class="btn" onclick="checkCode()">Проверить</button>
+<div id="result"></div>
+</div>
+
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int numbers[6] = {7, 2, 9, 4, 1, 8};
+
+    int sum = 0;
+    int maxVal = numbers[0];
+
+    for (int i = 0; i &lt; 6; i++) {
+        sum = sum + numbers[i];
+        if (numbers[i] &gt; maxVal) {
+            maxVal = numbers[i];
+        }
+    }
+
+    std::cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Max: " &lt;&lt; maxVal &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+<p>Обрати внимание на <code>maxVal</code>: он начинается с <code>numbers[0]</code>, а не с 0. Если бы все числа были отрицательными, старт с нуля дал бы неверный ответ «0» — а в массиве максимума 0 может и не быть. Такая инициализация — профессиональная привычка.</p>
+</details>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Индексация с 1.</b> <code>for (int i = 1; i &lt;= 5; i++)</code> по массиву из 5 элементов: пропускает первый элемент и лезет в несуществующий <code>scores[5]</code>. Правильно: <code>for (int i = 0; i &lt; 5; i++)</code> — строгое «меньше», а не «меньше или равно».</li>
+<li><b>Выход за границу.</b> <code>scores[5]</code> при размере 5 не вызывает ошибку компиляции — программа падает позже или портит данные молча. C++ не страхует: границу контролируешь ты.</li>
+<li><b>Перепутан размер при инициализации.</b> <code>int a[5] = {1, 2, 3, 4, 5, 6}</code> — элементов шесть, а ячеек пять. Компилятор ругнётся. Записи <code>int a[] = {...}</code> без размера — можно, размер вычислится сам.</li>
+<li><b>Максимум стартует с 0.</b> Для положительных чисел сработает, для отрицательных — молча даст неверный ответ. Начинай с первого элемента массива.</li>
+<li><b>Длина строки в цикле.</b> <code>name.length()</code> возвращает беззнаковый тип: если вычесть из него, легко получить гигантское число. Для базовых задач достаточно писать условие с <code>int</code>-счётчиком, как в примере выше.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+function checkCode(){
+  var c=document.getElementById('code').value;
+  var r=document.getElementById('result');
+  var need=['#include','int main()','int numbers[6]','for','Sum:','Max:','cout'];
+  var missing=[];
+  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
+  r.style.display='block';
+  if(missing.length===0){
+    r.className='ok';
+    r.textContent='Отлично! Массив, цикл и оба накопителя на месте. Урок пройден!';
+  }else{
+    r.className='err';
+    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+  }
+}
+</script>
+</body>
+</html>
