@@ -16,12 +16,19 @@ h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
 pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
 code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
+.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
+ul,ol{margin:8px 0}
 li{margin:8px 0 8px 18px}
 li code{color:var(--accent2)}
+.task{border:1px solid var(--border);border-radius:14px;padding:6px 18px 18px;margin:22px 0;background:rgba(255,255,255,.03)}
+.task h2{margin-top:18px}
+.tag{display:inline-block;font-size:.75em;color:var(--accent2);border:1px solid rgba(167,139,250,.4);padding:3px 10px;border-radius:999px;margin-top:14px}
 .editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:180px;resize:vertical}
+textarea{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:160px;resize:vertical}
 .btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
 .ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
 .err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
 details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
@@ -39,11 +46,11 @@ footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 
 <h2>Минимальная теория</h2>
 <p>Программа на C++ — это набор инструкций, которые компьютер выполняет по порядку, сверху вниз. Чтобы процессор понял нас, нужен компилятор: он переводит текст на C++ в машинный код. Классическая первая программа выглядит так:</p>
-<pre><code>#include &lt;iostream&gt;
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
 
-int main() {
-    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
-    return 0;
+<span class="tp">int</span> main() {
+    std::cout &lt;&lt; <span class="st">"Hello, World!"</span> &lt;&lt; std::endl;
+    <span class="kw">return</span> 0;
 }</code></pre>
 
 <h2>Что здесь происходит — построчно</h2>
@@ -55,24 +62,42 @@ int main() {
 <li>Каждая инструкция заканчивается точкой с запятой <code>;</code>.</li>
 </ul>
 
-<h2>Задача</h2>
-<p>Напиши программу, которая выводит на экран две строки:</p>
+<h2>Практика — три задачи</h2>
+<p style="color:var(--muted)">Код по-настоящему запускается на удалённом сервере с компилятором GCC. Первое нажатие может занять 5–15 секунд — дальше быстрее. Если сервер недоступен, включится запасная проверка.</p>
+
+<div class="task">
+<span class="tag">Задача 1 · разминка</span>
+<h2>Познакомься с компилятором</h2>
+<p>Запусти готовый код кнопкой и посмотри на вывод программы. Потом поменяй текст в кавычках на своё имя и запусти снова — это лучший способ прочувствовать, как работает редактор.</p>
+<div class="editor">
+<textarea id="code1" spellcheck="false">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}</textarea>
+<button class="btn" onclick="runTask('code1')">Запустить</button>
+<div id="out-code1" class="result"></div>
+</div>
+</div>
+
+<div class="task">
+<span class="tag">Задача 2 · основная</span>
+<h2>Две строки на экран</h2>
+<p>Напиши программу, которая выводит на экран две строки — и запусти её, чтобы увидеть настоящий вывод:</p>
 <pre><code>Hello, World!
 My name is C++ Tutor</code></pre>
-<p>Именно в таком порядке и с точным текстом — проверка сравнивает вывод посимвольно.</p>
-
+<p>Проверка теперь честная: она запустит твой код и сравнит вывод с образцом.</p>
 <div class="editor">
-<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
-<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
+<textarea id="code2" spellcheck="false">#include &lt;iostream&gt;
 
 int main() {
     // напиши свою программу здесь
     return 0;
 }</textarea>
-<button class="btn" onclick="checkCode()">Проверить</button>
-<div id="result"></div>
+<button class="btn" onclick="runTask('code2')">Запустить</button>
+<div id="out-code2" class="result"></div>
 </div>
-
 <details>
 <summary>Показать решение (сначала попробуй сам!)</summary>
 <pre><code>#include &lt;iostream&gt;
@@ -82,36 +107,107 @@ int main() {
     std::cout &lt;&lt; "My name is C++ Tutor" &lt;&lt; std::endl;
     return 0;
 }</code></pre>
-<p>Каждый <code>std::cout</code> печатает свою строку, а <code>std::endl</code> переводит курсор на новую.</p>
 </details>
+</div>
+
+<div class="task">
+<span class="tag">Задача 3 · со звёздочкой</span>
+<h2>Нарисуй пирамиду</h2>
+<p>Выведи на экран вот такую пирамиду из звёздочек — ровно с такими отступами:</p>
+<pre><code>  *
+ ***
+*****</code></pre>
+<p>Подсказка: перед звёздочками в кавычках нужно поставить пробелы — они тоже часть вывода. И не забудь <code>std::endl</code> после каждой строки.</p>
+<div class="editor">
+<textarea id="code3" spellcheck="false">#include &lt;iostream&gt;
+
+int main() {
+    // три строки cout — и пирамида готова
+    return 0;
+}</textarea>
+<button class="btn" onclick="runTask('code3')">Запустить</button>
+<div id="out-code3" class="result"></div>
+</div>
+<details>
+<summary>Показать решение (сначала попробуй сам!)</summary>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "  *" &lt;&lt; std::endl;
+    std::cout &lt;&lt; " ***" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "*****" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+</details>
+</div>
 
 <h2>Типичные ошибки</h2>
 <ul>
 <li><b>Забыта точка с запятой.</b> Ошибка вида <code>expected ';' before ...</code> — почти всегда пропущен <code>;</code> в предыдущей строке.</li>
 <li><b>Кавычки не те.</b> Строки берутся в двойные кавычки. Одиночные — для одиночных символов.</li>
 <li><b>Кавычки-«ёлочки» вместо прямых</b> — если копировать текст из мессенджера. Компилятор их не поймёт.</li>
-<li><b>Забыт <code>return 0;</code></b> — в большинстве компиляторов сработает и без него, но лучше писать сразу правильно.</li>
+<li><b>В пирамиде съехали пробелы.</b> Теперь ты видишь настоящий вывод — сравни свой с образцом символ в символ: два пробела перед первой звёздочкой, три перед второй.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-function checkCode(){
-  var c=document.getElementById('code').value;
-  var r=document.getElementById('result');
-  var need=['#include','int main()','"Hello, World!"','"My name is C++ Tutor"'];
-  var missing=[];
-  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
-  r.style.display='block';
-  if(missing.length===0){
-    r.className='ok';
-    r.textContent='Верно! Все части программы на месте. Урок пройден!';
-  }else{
-    r.className='err';
-    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+var TASKS = {
+  code1: {expected: 'Hello, World!', need: ['#include', 'int main()', 'cout']},
+  code2: {expected: 'Hello, World!\nMy name is C++ Tutor', need: ['#include', 'int main()', 'cout']},
+  code3: {expected: '  *\n ***\n*****', need: ['#include', 'int main()', 'cout']}
+};
+
+function fallbackCheck(code, id, out) {
+  var need = TASKS[id].need;
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
   }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Выглядит верно, но настоящий вывод проверить сейчас не получилось. Попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask(id) {
+  var code = document.getElementById(id).value;
+  var out = document.getElementById('out-' + id);
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning'})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    var exp = TASKS[id].expected;
+    if (po.replace(/\s+$/, '') === exp) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа запустилась и вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Пока не совпало с ожидаемым. Сравни свой вывод с образцом — построчно.';
+    }
+  }).catch(function() {
+    fallbackCheck(code, id, out);
+  });
 }
 </script>
 </body>
 </html>
+
