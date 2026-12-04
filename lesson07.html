@@ -3,158 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 7. Указатели — по-человечески — C++ Tutor</title>
+<title>Урок 7. Строки в действии — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+#curIn{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;font-size:.9em;margin-bottom:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 7 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 7 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 7</p>
 <div class="lesson">
-<h1>Указатели — по-человечески</h1>
+<div class="theory">
+<h1>Строки в действии</h1>
 
-<h2>Минимальная теория</h2>
-<p>Представь улицу с домами. Переменная — это дом. <b>Указатель</b> — это записка с адресом дома. Записка мала, но по ней можно найти дом и узнать, что внутри. В памяти компьютера то же самое:</p>
-<ul>
-<li>каждая переменная живёт по <b>адресу</b> в памяти;</li>
-<li><b>указатель</b> — переменная, которая хранит этот самый адрес.</li>
-</ul>
-<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+<h2>Строка — это тоже последовательность</h2>
+<p>В уроке 6 мы работали со списком чисел. Строка устроена похоже: это <b>последовательность символов</b>, у каждого из которых есть свой номер — с нуля, как у вектора. Поэтому к строке применимы все приёмы прошлого урока: перебор циклом, обращение по индексу, подсчёт совпадений.</p>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
 
-<span class="tp">int</span> main() {
-    <span class="tp">int</span> x = 42;       <span class="cm">// обычная переменная</span>
-    <span class="tp">int</span>* p = &amp;x;     <span class="cm">// указатель на x: &amp; = «взять адрес»</span>
+std::string s = <span class="st">"Hello"</span>;
+std::cout &lt;&lt; s[0];        <span class="cm">// 'H' — первый символ</span>
+std::cout &lt;&lt; s[4];        <span class="cm">// 'o' — последний</span>
+std::cout &lt;&lt; s.size();    <span class="cm">// 5 — длина (количество символов)</span></code></pre>
+<div class="note"><b>Индексация с нуля, последний символ — <code>s[s.size() - 1]</code>.</b> Всё как у векторов. Обращение к <code>s[100]</code> при короткой строке — выход за границы, чтение мусора или падение.</div>
 
-    std::cout &lt;&lt; x   &lt;&lt; std::endl;  <span class="cm">// 42      — значение</span>
-    std::cout &lt;&lt; p   &lt;&lt; std::endl;  <span class="cm">// 0x7ffee... — адрес (у тебя будет свой)</span>
-    std::cout &lt;&lt; *p  &lt;&lt; std::endl;  <span class="cm">// 42      — значение ПО адресу: «разыменование»</span>
+<h2>Конкатенация и сравнение</h2>
+<pre><code>std::string a = <span class="st">"Hello, "</span>;
+std::string b = a + <span class="st">"world"</span>;   <span class="cm">// склейка: "Hello, world"</span>
+b += <span class="st">"!"</span>;                       <span class="cm">// дописать в конец: "Hello, world!"</span>
 
-    *p = 100;        <span class="cm">// меняем значение ПО адресу — меняется сам x!</span>
-    std::cout &lt;&lt; x   &lt;&lt; std::endl;  <span class="cm">// 100</span>
-    <span class="kw">return</span> 0;
-}</code></pre>
+<span class="kw">if</span> (a == b) { ... }             <span class="cm">// строки сравниваются «по содержимому»</span>
+<span class="kw">if</span> (s == <span class="st">"stop"</span>) { ... }       <span class="cm">// и с текстовым литералом тоже</span></code></pre>
+<p>В отличие от C-строк, <code>std::string</code> сравнивается оператором <code>==</code> честно — по символам, а не по адресам. Сложение строк называется <b>конкатенацией</b>.</p>
 
-<h2>Всего две операции</h2>
-<ul>
-<li><b><code>&amp;</code> — «взять адрес».</b> Стоит перед переменной: <code>&amp;x</code> — «адрес, где живёт x». Отсюда, кстати, <code>&amp;</code> в <code>std::cin &gt;&gt; x</code>... нет, там его нет — <code>cin</code> устроен иначе. Но в задачах с указателями <code>&amp;</code> ты встретишь постоянно.</li>
-<li><b><code>*</code> — «разыменовать».</b> Стоит перед указателем: <code>*p</code> — «то значение, которое лежит по адресу из p». Через <code>*p</code> можно и читать значение, и менять его.</li>
-<li>При <b>объявлении</b> <code>int* p</code> звёздочка означает «p — указатель на int». Не путай с разыменованием — контекст разный, хотя символ один.</li>
-</ul>
-<p>Аналогия со строкой из урока 6: <code>name[i]</code> — это тоже обращение «по адресу со сдвигом». Массивы и указатели в C++ — близкие родственники: когда ты писал <code>scores[i]</code>, ты уже работал с адресной арифметикой, просто язык это красиво прятал.</p>
+<h2>cin и getline: ловушка с пробелами</h2>
+<p><code>std::cin &gt;&gt; s</code> читает только <b>одно слово</b> — до первого пробела. Чтобы прочитать целую строку с пробелами («Ночь, улица, фонарь…»), нужен <code>getline</code>:</p>
+<pre><code>std::string line;
+std::getline(std::cin, line);   <span class="cm">// читает до перевода строки, пробелы внутри — остаются</span></code></pre>
+<div class="note"><b>Классическая ловушка:</b> если перед <code>getline</code> был <code>cin &gt;&gt; n</code>, то в потоке остаётся непрочитанный перевод строки — <code>getline</code> мгновенно «проглотит» пустую строку. Лечится, но пока проще не смешивать: читаем <b>либо</b> числа через <code>cin</code>, <b>либо</b> строку через <code>getline</code>.</div>
 
-<h2>Зачем это нужно: функция, которая меняет переменные</h2>
-<p>Вспомним урок 5: параметр функции — это <b>копия</b> значения. Поменяешь копию — оригинал останется прежним. А если передать <b>адрес</b> — функция сможет менять оригинал:</p>
-<pre><code><span class="kw">void</span> swap(<span class="tp">int</span>* a, <span class="tp">int</span>* b) {
-    <span class="tp">int</span> tmp = *a;    <span class="cm">// запомнили значение по адресу a</span>
-    *a = *b;         <span class="cm">// в ячейку a положили значение из b</span>
-    *b = tmp;        <span class="cm">// в ячейку b — сохранённое старое значение</span>
+<h2>Посимвольная обработка</h2>
+<p>Главная сила — перебор и изменение символов по одному:</p>
+<pre><code>std::string s;
+std::cin &gt;&gt; s;
+<span class="kw">for</span> (<span class="tp">int</span> i = 0; i &lt; (<span class="tp">int</span>)s.size(); i++) {
+    <span class="kw">if</span> (s[i] == <span class="st">'a'</span>) s[i] = <span class="st">'o'</span>;   <span class="cm">// символ можно заменить!</span>
 }
+std::cout &lt;&lt; s &lt;&lt; std::endl;</code></pre>
+<ul>
+<li><b>Символ — это <code>char</code></b> и сравнивается с одиночными кавычками: <code>s[i] == 'a'</code>. Двойные кавычки здесь — ошибка типов.</li>
+<li><b>Символ — это маленькое число</b> (урок 2): буквы алфавита идут по порядку кодов, поэтому можно, например, проверять диапазоны: <code>c &gt;= '0' &amp;&amp; c &lt;= '9'</code> — «цифра?».</li>
+<li><b>Полезные функции из <code>&lt;cctype&gt;</code>:</b> <code>isalpha(c)</code> — буква? <code>isdigit(c)</code> — цифра? <code>isspace(c)</code> — пробельный? <code>toupper(c)</code> / <code>tolower(c)</code> — перевод регистра. Подключается <code>#include &lt;cctype&gt;</code>.</li>
+</ul>
 
-<span class="tp">int</span> main() {
-    <span class="tp">int</span> a = 3, b = 10;
-    swap(&amp;a, &amp;b);    <span class="cm">// передаём АДРЕСА, а не копии</span>
-    <span class="cm">// теперь a = 10, b = 3</span>
-    <span class="kw">return</span> 0;
-}</code></pre>
+<h2>Разбор строки на части</h2>
+<p>Типовые приёмы, которые встретятся в задачах:</p>
+<ul>
+<li><b>Количество слов:</b> идти по символам и считать «вхождения в слово» — флаг «в слове / не в слове», переключающийся на пробелах.</li>
+<li><b>Реверс:</b> собрать новую строку, идя с конца: <code>result += s[i]</code> при <code>i</code> от <code>size() - 1</code> до 0.</li>
+<li><b>Палиндром:</b> сравнить строку с её реверсом — или пройти двумя указателями с краёв навстречу друг другу.</li>
+<li><b>Подсчёт по категориям:</b> три счётчика в одном цикле — буквы, цифры, остальное.</li>
+</ul>
 
-<h2>Задача</h2>
-<p>Напиши программу с переменными <code>int a = 3;</code> и <code>int b = 10;</code> и функцией <code>void swap(int* x, int* y)</code>, которая обменивает их значения через указатели. Выведи значения до и после обмена:</p>
-<pre><code>Before: a = 3, b = 10
-After: a = 10, b = 3</code></pre>
-<p>Подсказки: вызов — <code>swap(&amp;a, &amp;b)</code>; внутри функции работай через <code>*x</code> и <code>*y</code>; не забудь временную переменную.</p>
-
-<div class="editor">
-<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
-<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
-
-// напиши функцию swap через указатели
-
-int main() {
-    int a = 3;
-    int b = 10;
-
-    // выведи до, поменяй, выведи после
-    return 0;
-}</textarea>
-<button class="btn" onclick="checkCode()">Проверить</button>
-<div id="result"></div>
-</div>
-
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-
-void swap(int* x, int* y) {
-    int tmp = *x;
-    *x = *y;
-    *y = tmp;
-}
-
-int main() {
-    int a = 3;
-    int b = 10;
-
-    std::cout &lt;&lt; "Before: a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; std::endl;
-    swap(&amp;a, &amp;b);
-    std::cout &lt;&lt; "After: a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; std::endl;
-    return 0;
-}</code></pre>
-<p>Прогони глазами цепочку: <code>swap(&amp;a, &amp;b)</code> передаёт адреса → параметры <code>x</code> и <code>y</code> — указатели на ячейки <code>a</code> и <code>b</code> → все изменения через <code>*x</code> и <code>*y</code> происходят прямо в оригинальных переменных. Без указателей такая функция была бы невозможна — менялись бы только копии.</p>
-</details>
+<h2>Про кириллицу — важно</h2>
+<p>В памяти компьютера латинская буква занимает один байт, а кириллица в современной кодировке UTF-8 — <b>два</b>. Поэтому для строки <code>"Привет"</code> метод <code>size()</code> вернёт 12, а не 6, а <code>s[0]</code> — лишь половину первой буквы. Это не баг, а устройство кодировок — настоящая работа с кириллицей требует отдельных инструментов, которые выходят за рамки курса.</p>
+<div class="note"><b>Правило этого урока:</b> посимвольные алгоритмы (замена, подсчёт, реверс, палиндром) тренировались на латинице — там один символ = один байт, и все приёмы работают честно. Сам вывод кириллицы на экран, как и раньше, работает без проблем.</div>
 
 <h2>Типичные ошибки</h2>
 <ul>
-<li><b>Забыли <code>&amp;</code> при вызове.</b> <code>swap(a, b)</code> вместо <code>swap(&amp;a, &amp;b)</code> — компилятор ругнётся: функция ждёт адрес, а получает число.</li>
-<li><b>Забыли <code>*</code> внутри функции.</b> <code>x = *y;</code> перепишет сам указатель, а не значение по нему — ошибка компиляции в лучшем случае, тихая порча данных в худшем. Всё время спрашивай себя: «я работаю с адресом или со значением?»</li>
-<li><b>Временную переменную забыли.</b> Без <code>tmp</code>: <code>*x = *y;</code> — и старое значение <code>a</code> потеряно навсегда, оба станут равны <code>b</code>.</li>
-<li><b>Указатель без значения.</b> Объявил <code>int* p;</code> и сразу полез разыменовывать <code>*p = 5;</code> — записка с адресом, куда никто не въезжал. Указатель при создании должен получить адрес: <code>int* p = &amp;x;</code>.</li>
-<li><b>Копируют <code>*</code> на весь тип.</b> <code>int* a, b;</code> — указатель только <code>a</code>, а <code>b</code> — обычный int. Звёздочка относится к одной переменной, а не к типу в списке.</li>
+<li><b><code>cin &gt;&gt; s</code> вместо <code>getline</code></b> для строк с пробелами — прочитается только первое слово.</li>
+<li><b>Двойные кавычки при сравнении символа:</b> <code>s[i] == "a"</code> — не скомпилируется. Нужны одиночные: <code>'a'</code>.</li>
+<li><b>Цикл до <code>s.size()</code> включительно:</b> последний индекс — <code>size() - 1</code>, знакомый off-by-one.</li>
+<li><b><code>size()</code> возвращает беззнаковое число:</b> выражение <code>s.size() - 1</code> для пустой строки не даст −1, а «завернётся» в гигантское число. Пока просто помни: пустую строку проверяй отдельно.</li>
+<li><b>Забыл <code>#include &lt;string&gt;</code></b> — на многих компиляторах работает и без него (он подтягивается через iostream), но полагаться на это не стоит.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">Все задачи на посимвольную обработку — на латинице (почему — читай в теории). Ввод можно менять и смотреть реакцию программы. Первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-function checkCode(){
-  var c=document.getElementById('code').value;
-  var r=document.getElementById('result');
-  var need=['#include','int main()','void swap','int*','*','&amp;','Before:','After:','cout'];
-  var missing=[];
-  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
-  r.style.display='block';
-  if(missing.length===0){
-    r.className='ok';
-    r.textContent='Отлично! Указатели, адреса и разыменование — всё на месте. Урок пройден!';
-  }else{
-    r.className='err';
-    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Эхо',desc:'Программа читает слово (латиница) и число <code>n</code>, затем выводит слово <code>n</code> раз через пробел и перевод строки в конце. Понадобится цикл из урока 4. В проверке ввод: <code>hi 3</code>.',
+  stdin:'hi 3',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    int n;\n    std::cin &gt;&gt; s &gt;&gt; n;\n    // выведи слово n раз через пробел\n    return 0;\n}',
+  expected:'hi hi hi',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    int n;\n    std::cin &gt;&gt; s &gt;&gt; n;\n    for (int i = 1; i &lt;= n; i++) {\n        std::cout &lt;&lt; s &lt;&lt; (i &lt; n ? " " : "");\n    }\n    std::cout &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Края слова',desc:'Программа читает слово из латинских букв и выводит первый и последний символы в формате <code>First: H, Last: o</code>. Помни: последний символ — <code>s[s.size() - 1]</code>. В проверке ввод: <code>Hello</code>.',
+  stdin:'Hello',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // выведи первый и последний символы\n    return 0;\n}',
+  expected:'First: H, Last: o',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    std::cout &lt;&lt; "First: " &lt;&lt; s[0] &lt;&lt; ", Last: " &lt;&lt; s[s.size() - 1] &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Сколько слов',desc:'Программа читает целую строку с пробелами (используй <code>getline</code>) и выводит количество слов — непустых последовательностей символов, разделённых пробелами, в формате <code>Words: 4</code>. Приём — флаг «в слове / не в слове». В проверке ввод: <code>Я учу C++ язык</code>.',
+  stdin:'Я учу C++ язык',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    // посчитай слова и выведи\n    return 0;\n}',
+  expected:'Words: 4',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    int words = 0;\n    bool inWord = false;\n    for (int i = 0; i &lt; (int)line.size(); i++) {\n        if (line[i] == \' \') {\n            inWord = false;\n        } else if (!inWord) {\n            words++;\n            inWord = true;\n        }\n    }\n    std::cout &lt;&lt; "Words: " &lt;&lt; words &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Гласные на счету',desc:'Программа читает слово из латинских строчных букв и выводит, сколько в нём гласных (a, e, i, o, u), в формате <code>Vowels: 3</code>. Проверять удобно через <code>s[i] == \'a\' || ...</code> или перечисление в условии. В проверке ввод: <code>education</code>.',
+  stdin:'education',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // посчитай гласные и выведи\n    return 0;\n}',
+  expected:'Vowels: 5',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    int cnt = 0;\n    for (int i = 0; i &lt; (int)s.size(); i++) {\n        char c = s[i];\n        if (c == \'a\' || c == \'e\' || c == \'i\' || c == \'o\' || c == \'u\') cnt++;\n    }\n    std::cout &lt;&lt; "Vowels: " &lt;&lt; cnt &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Санитар строки',desc:'Программа читает слово из латинских букв и выводит его же, где каждая буква <code>a</code> заменена на <code>o</code>. Символ в строке можно менять присваиванием: <code>s[i] = \'o\';</code> В проверке ввод: <code>banana</code>.',
+  stdin:'banana',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // замени a на o и выведи\n    return 0;\n}',
+  expected:'bonono',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    for (int i = 0; i &lt; (int)s.size(); i++) {\n        if (s[i] == \'a\') s[i] = \'o\';\n    }\n    std::cout &lt;&lt; s &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Зеркало',desc:'Программа читает слово из латинских букв и выводит его в обратном порядке. Собери новую строку, идя по исходной с конца: <code>result += s[i]</code>. В проверке ввод: <code>Hello</code>.',
+  stdin:'Hello',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // собери реверс и выведи\n    return 0;\n}',
+  expected:'olleH',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    std::string rev = "";\n    for (int i = (int)s.size() - 1; i &gt;= 0; i--) {\n        rev += s[i];\n    }\n    std::cout &lt;&lt; rev &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Палиндром',desc:'Программа читает слово из латинских строчных букв и выводит <code>Да</code>, если слово читается одинаково в обе стороны (палиндром), иначе <code>Нет</code>. Сравни строку с её реверсом или пройди двумя индексами с краёв навстречу. В проверке ввод: <code>level</code>.',
+  stdin:'level',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // проверь палиндром и выведи Да/Нет\n    return 0;\n}',
+  expected:'Да',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    bool ok = true;\n    int l = 0, r = (int)s.size() - 1;\n    while (l &lt; r) {\n        if (s[l] != s[r]) { ok = false; break; }\n        l++;\n        r--;\n    }\n    std::cout &lt;&lt; (ok ? "Да" : "Нет") &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Паспорт строки',desc:'Программа читает строку без пробелов из латинских букв и цифр и выводит статистику в формате <code>Letters: 3, Digits: 3</code>. Понадобятся два счётчика и функции <code>isalpha</code> / <code>isdigit</code> из <code>&lt;cctype&gt;</code> — или свои проверки диапазонов <code>c &gt;= \'0\' &amp;&amp; c &lt;= \'9\'</code>. В проверке ввод: <code>a1b2c3</code>.',
+  stdin:'a1b2c3',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n#include &lt;cctype&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    // посчитай буквы и цифры, выведи статистику\n    return 0;\n}',
+  expected:'Letters: 3, Digits: 3',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n#include &lt;cctype&gt;\n\nint main() {\n    std::string s;\n    std::cin &gt;&gt; s;\n    int letters = 0, digits = 0;\n    for (int i = 0; i &lt; (int)s.size(); i++) {\n        if (isalpha((unsigned char)s[i])) letters++;\n        else if (isdigit((unsigned char)s[i])) digits++;\n    }\n    std::cout &lt;&lt; "Letters: " &lt;&lt; letters &lt;&lt; ", Digits: " &lt;&lt; digits &lt;&lt; std::endl;\n    return 0;\n}'}
+];
+
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
   }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  var inputRow = (t.stdin !== undefined)
+    ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
+    : '';
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' + inputRow +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
+  var inpEl = document.getElementById('curIn');
+  var iv = inpEl ? inpEl.value : '';
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning', stdin: iv})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    if (po.replace(/\s+$/, '') === task.expected) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+    }
+  }).catch(function() {
+    fallbackCheck(code, out);
+  });
 }
 </script>
 </body>
