@@ -3,180 +3,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 1. Hello, World — C++ Tutor</title>
+<title>Урок 1. Первая программа — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
-.task{border:1px solid var(--border);border-radius:14px;padding:6px 18px 18px;margin:22px 0;background:rgba(255,255,255,.03)}
-.task h2{margin-top:18px}
-.tag{display:inline-block;font-size:.75em;color:var(--accent2);border:1px solid rgba(167,139,250,.4);padding:3px 10px;border-radius:999px;margin-top:14px}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-textarea{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:160px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
 .btn:disabled{opacity:.5;cursor:wait}
 .result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
 .loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 1 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 1 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 1</p>
 <div class="lesson">
-<h1>Hello, World — твоя первая программа</h1>
+<div class="theory">
+<h1>Первая программа</h1>
 
 <h2>Минимальная теория</h2>
-<p>Программа на C++ — это набор инструкций, которые компьютер выполняет по порядку, сверху вниз. Чтобы процессор понял нас, нужен компилятор: он переводит текст на C++ в машинный код. Классическая первая программа выглядит так:</p>
+<p><b>C++</b> — язык, на котором написано огромное количество мира вокруг: браузеры, игры, операционные системы, мессенджеры. Компьютер понимает только машинный код, поэтому программу сначала переводит с языка C++ на «язык процессора» специальная программа — <b>компилятор</b>. Мы будем компилировать прямо на странице — на удалённом сервере с GCC.</p>
+
+<h2>Анатомия первой программы</h2>
 <pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
 
 <span class="tp">int</span> main() {
-    std::cout &lt;&lt; <span class="st">"Hello, World!"</span> &lt;&lt; std::endl;
+    std::cout &lt;&lt; <span class="st">"Hello, world!"</span> &lt;&lt; std::endl;
     <span class="kw">return</span> 0;
 }</code></pre>
+<table>
+<tr><th>Строка</th><th>Что делает</th></tr>
+<tr><td><code>#include &lt;iostream&gt;</code></td><td>подключает библиотеку ввода-вывода: без неё <code>cout</code> неизвестен компилятору</td></tr>
+<tr><td><code>int main()</code></td><td>точка входа: исполнение программы всегда начинается здесь</td></tr>
+<tr><td><code>{ ... }</code></td><td>фигурные скобки — границы «тела» функции: всё внутри выполняется</td></tr>
+<tr><td><code>std::cout &lt;&lt; ...</code></td><td>вывод на экран. Думай о <code>&lt;&lt;</code> как о стрелке «отправить в cout»</td></tr>
+<tr><td><code>std::endl</code></td><td>перевод строки: следующий вывод пойдёт с новой строки</td></tr>
+<tr><td><code>return 0;</code></td><td>программа сообщает системе «я закончилась успешно» (ноль — без ошибок)</td></tr>
+</table>
+<div class="note"><b>Почему <code>std::</code>?</b> Это «адрес» имени: <code>cout</code> живёт в пространстве имён <code>std</code> (standard). Пишем полный адрес, чтобы не подключать пока <code>using namespace std;</code> — к нему вернёмся позже, а привычка писать честно — хорошая.</div>
 
-<h2>Что здесь происходит — построчно</h2>
+<h2>Точка с запятой и регистр</h2>
 <ul>
-<li><code>#include &lt;iostream&gt;</code> — подключаем библиотеку ввода-вывода. Без неё компилятор не знает, что такое <code>std::cout</code>.</li>
-<li><code>int main()</code> — точка входа: выполнение начинается отсюда.</li>
-<li><code>std::cout &lt;&lt; ...</code> — вывод текста на экран. Оператор <code>&lt;&lt;</code> «отправляет» данные в поток вывода.</li>
-<li><code>return 0;</code> — сообщаем системе, что программа завершилась успешно.</li>
-<li>Каждая инструкция заканчивается точкой с запятой <code>;</code>.</li>
+<li><b>Каждая инструкция заканчивается <code>;</code></b>. Забыл — компилятор сообщит об ошибке, часто непонятной для новичка. Самая частая ошибка первых недель!</li>
+<li><b>Регистр важен:</b> <code>cout</code> и <code>Cout</code> — разные слова. Компилятор не прощает опечаток.</li>
+<li><b>Фигурные скобки работают парами.</b> Открывающая <code>{</code> и закрывающая <code>}</code>. Потерял закрывающую — получишь загадочную ошибку про <code>expected '}'</code>.</li>
 </ul>
 
-<h2>Практика — три задачи</h2>
-<p style="color:var(--muted)">Код по-настоящему запускается на удалённом сервере с компилятором GCC. Первое нажатие может занять 5–15 секунд — дальше быстрее. Если сервер недоступен, включится запасная проверка.</p>
+<h2>Escape-последовательности</h2>
+<p>Некоторые символы нельзя просто напечатать внутри строки. Для них есть специальные комбинации, начинающиеся с обратного слэша:</p>
+<table>
+<tr><th>Комбинация</th><th>Значение</th></tr>
+<tr><td><code>\n</code></td><td>перевод строки (то же, что <code>std::endl</code>, но внутри строки)</td></tr>
+<tr><td><code>\t</code></td><td>табуляция (широкий отступ)</td></tr>
+<tr><td><code>\"</code></td><td>двойная кавычка внутри строки</td></tr>
+<tr><td><code>\\</code></td><td>сам обратный слэш</td></tr>
+</table>
+<pre><code>std::cout &lt;&lt; <span class="st">"Строка 1\nСтрока 2"</span>;
+std::cout &lt;&lt; <span class="st">"Кавычки: \"текст\""</span> &lt;&lt; std::endl;</code></pre>
 
-<div class="task">
-<span class="tag">Задача 1 · разминка</span>
-<h2>Познакомься с компилятором</h2>
-<p>Запусти готовый код кнопкой и посмотри на вывод программы. Потом поменяй текст в кавычках на своё имя и запусти снова — это лучший способ прочувствовать, как работает редактор.</p>
-<div class="editor">
-<textarea id="code1" spellcheck="false">#include &lt;iostream&gt;
+<h2>Комментарии</h2>
+<p>Текст для людей, а не для компьютера — компилятор его игнорирует:</p>
+<pre><code><span class="cm">// однострочный комментарий</span>
 
-int main() {
-    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
-    return 0;
-}</textarea>
-<button class="btn" onclick="runTask('code1')">Запустить</button>
-<div id="out-code1" class="result"></div>
-</div>
-</div>
+<span class="cm">/*
+   многострочный комментарий:
+   можно описать целую идею
+*/</span></code></pre>
+<div class="note"><b>Зачем комментарии?</b> Через месяц ты не вспомнишь, почему написал именно так. Хороший комментарий — заметка себе в будущее. Но не пересказывай очевидное: комментарий «// вывод числа» над строкой вывода числа — мусор.</div>
 
-<div class="task">
-<span class="tag">Задача 2 · основная</span>
-<h2>Две строки на экран</h2>
-<p>Напиши программу, которая выводит на экран две строки — и запусти её, чтобы увидеть настоящий вывод:</p>
-<pre><code>Hello, World!
-My name is C++ Tutor</code></pre>
-<p>Проверка теперь честная: она запустит твой код и сравнит вывод с образцом.</p>
-<div class="editor">
-<textarea id="code2" spellcheck="false">#include &lt;iostream&gt;
-
-int main() {
-    // напиши свою программу здесь
-    return 0;
-}</textarea>
-<button class="btn" onclick="runTask('code2')">Запустить</button>
-<div id="out-code2" class="result"></div>
-</div>
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-
-int main() {
-    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
-    std::cout &lt;&lt; "My name is C++ Tutor" &lt;&lt; std::endl;
-    return 0;
-}</code></pre>
-</details>
-</div>
-
-<div class="task">
-<span class="tag">Задача 3 · со звёздочкой</span>
-<h2>Нарисуй пирамиду</h2>
-<p>Выведи на экран вот такую пирамиду из звёздочек — ровно с такими отступами:</p>
-<pre><code>  *
- ***
-*****</code></pre>
-<p>Подсказка: перед звёздочками в кавычках нужно поставить пробелы — они тоже часть вывода. И не забудь <code>std::endl</code> после каждой строки.</p>
-<div class="editor">
-<textarea id="code3" spellcheck="false">#include &lt;iostream&gt;
-
-int main() {
-    // три строки cout — и пирамида готова
-    return 0;
-}</textarea>
-<button class="btn" onclick="runTask('code3')">Запустить</button>
-<div id="out-code3" class="result"></div>
-</div>
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-
-int main() {
-    std::cout &lt;&lt; "  *" &lt;&lt; std::endl;
-    std::cout &lt;&lt; " ***" &lt;&lt; std::endl;
-    std::cout &lt;&lt; "*****" &lt;&lt; std::endl;
-    return 0;
-}</code></pre>
-</details>
-</div>
+<h2>Несколько выводов подряд</h2>
+<pre><code>std::cout &lt;&lt; <span class="st">"Имя: "</span> &lt;&lt; <span class="st">"Alice"</span> &lt;&lt; std::endl;
+std::cout &lt;&lt; <span class="st">"Возраст: "</span> &lt;&lt; 17 &lt;&lt; std::endl;</code></pre>
+<p>Можно «склеивать» сколько угодно кусков через <code>&lt;&lt;</code> в одну строку, а можно выводить по частям — результат в консоли одинаковый, если не забыть про пробелы и переводы строк.</p>
 
 <h2>Типичные ошибки</h2>
 <ul>
-<li><b>Забыта точка с запятой.</b> Ошибка вида <code>expected ';' before ...</code> — почти всегда пропущен <code>;</code> в предыдущей строке.</li>
-<li><b>Кавычки не те.</b> Строки берутся в двойные кавычки. Одиночные — для одиночных символов.</li>
-<li><b>Кавычки-«ёлочки» вместо прямых</b> — если копировать текст из мессенджера. Компилятор их не поймёт.</li>
-<li><b>В пирамиде съехали пробелы.</b> Теперь ты видишь настоящий вывод — сравни свой с образцом символ в символ: два пробела перед первой звёздочкой, три перед второй.</li>
+<li><b>Нет точки с запятой</b> в конце инструкции — частая ошибка номер один.</li>
+<li><b>Кириллица в кавычках выводится кракозябрами</b> в некоторых консолях Windows — у нас на сервере всё в порядке, но помни об этом, если будешь запускать локально.</li>
+<li><b>Направление стрелок:</b> у вывода это <code>&lt;&lt;</code>. <code>&gt;&gt;</code> — для ввода, будет на следующем уроке.</li>
+<li><b>Забыл <code>#include</code></b> — ошибка <code>'cout' was not declared</code>. Всегда проверяй первую строку.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">Выбери задачу — редактор откроется прямо здесь. Код запускается на удалённом сервере с GCC, первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-var TASKS = {
-  code1: {expected: 'Hello, World!', need: ['#include', 'int main()', 'cout']},
-  code2: {expected: 'Hello, World!\nMy name is C++ Tutor', need: ['#include', 'int main()', 'cout']},
-  code3: {expected: '  *\n ***\n*****', need: ['#include', 'int main()', 'cout']}
-};
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Привет, мир!',desc:'Выведи в консоль ровно одну строку: <code>Hello, world!</code>',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // выведи приветствие\n    return 0;\n}',
+  expected:'Hello, world!',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "Hello, world!" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Две строки',desc:'Выведи две строки друг под другом: <code>Меня зовут Alice</code> и <code>Мне 17 лет</code>.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // две строки через endl или \\n\n    return 0;\n}',
+  expected:'Меня зовут Alice\nМне 17 лет',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "Меня зовут Alice" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "Мне 17 лет" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',cls:'',lvl:'средняя',title:'Паспорт с табуляцией',desc:'Выведи карточку из трёх строк с табуляцией после двоеточия: <code>Имя:&lt;TAB&gt;Alice</code>, <code>Город:&lt;TAB&gt;Москва</code>, <code>Год:&lt;TAB&gt;2026</code>. Понадобится <code>\\t</code>.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // выведи три строки с табуляцией\n    return 0;\n}',
+  expected:'Имя:\tAlice\nГород:\tМосква\nГод:\t2026',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "Имя:\\tAlice" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "Город:\\tМосква" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "Год:\\t2026" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Кавычки в тексте',desc:'Выведи строку: <code>Он сказал: "Привет!"</code> — кавычки внутри кавычек придётся экранировать.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // экранируй кавычки через \\\n    return 0;\n}',
+  expected:'Он сказал: "Привет!"',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "Он сказал: \\"Привет!\\"" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Рамка',desc:'Выведи три строки: <code>*****</code>, <code>* Hi *</code> и <code>*****</code> — ровно так, построчно.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // нарисуй рамку\n    return 0;\n}',
+  expected:'*****\n* Hi *\n*****',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "*****" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "* Hi *" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "*****" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Один cout',desc:'Выведи те же две строки, что в задаче 2 (<code>Меня зовут Alice</code> и <code>Мне 17 лет</code>), но всего одним <code>std::cout</code> — используй <code>\\n</code> внутри строки.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // один вывод, перенос через \\n\n    return 0;\n}',
+  expected:'Меня зовут Alice\nМне 17 лет',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "Меня зовут Alice\\nМне 17 лет" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Диалог',desc:'Выведи диалог из четырёх строк точно в формате: <code>-- Привет!</code>, <code>-- Кто ты?</code>, <code>&lt;Alice&gt;</code>, <code>-- Пока!</code> — дефисы с двух сторон и фигурные скобки вокруг имени.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // четыре строки диалога\n    return 0;\n}',
+  expected:'-- Привет!\n-- Кто ты?\n<Alice>\n-- Пока!',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "-- Привет!" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "-- Кто ты?" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "&lt;Alice&gt;" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "-- Пока!" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'ASCII-ракета',desc:'Выведи ракету из четырёх строк ровно в этом формате (обрати внимание на пробелы в первой строке): <code>   /\\</code>, <code>  |  |</code>, <code> | C++ |</code>, <code>  \\__/</code>. Обратный слэш в тексте нужно экранировать как <code>\\\\</code>.',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    // собери ракету из четырёх строк\n    return 0;\n}',
+  expected:'   /\\\n  |  |\n | C++ |\n  \\__/',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; "   /\\\\" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "  |  |" &lt;&lt; std::endl;\n    std::cout &lt;&lt; " | C++ |" &lt;&lt; std::endl;\n    std::cout &lt;&lt; "  \\\\__/" &lt;&lt; std::endl;\n    return 0;\n}'}
+];
 
-function fallbackCheck(code, id, out) {
-  var need = TASKS[id].need;
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
+  }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()', 'cout'];
   var missing = [];
   for (var i = 0; i < need.length; i++) {
     if (code.indexOf(need[i]) === -1) missing.push(need[i]);
   }
   if (missing.length === 0) {
     out.className = 'ok';
-    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Выглядит верно, но настоящий вывод проверить сейчас не получилось. Попробуй ещё раз через минуту.';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
   } else {
     out.className = 'err';
     out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
   }
 }
 
-function runTask(id) {
-  var code = document.getElementById(id).value;
-  var out = document.getElementById('out-' + id);
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
   out.style.display = 'block';
   out.className = 'loading';
   out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
@@ -195,19 +276,17 @@ function runTask(id) {
     var pe = (j.program_error || '').trim();
     var text = po;
     if (pe) text += '\n(stderr): ' + pe;
-    var exp = TASKS[id].expected;
-    if (po.replace(/\s+$/, '') === exp) {
+    if (po.replace(/\s+$/, '') === task.expected) {
       out.className = 'ok';
-      out.textContent = text + '\n✔ Верно! Программа запустилась и вывела ровно то, что нужно.';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
     } else {
       out.className = 'err';
-      out.textContent = text + '\n✗ Пока не совпало с ожидаемым. Сравни свой вывод с образцом — построчно.';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
     }
   }).catch(function() {
-    fallbackCheck(code, id, out);
+    fallbackCheck(code, out);
   });
 }
 </script>
 </body>
 </html>
-
