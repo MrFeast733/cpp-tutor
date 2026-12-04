@@ -3,157 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 3. Условные операторы if / else — C++ Tutor</title>
+<title>Урок 3. Условия и ветвления — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
-th{color:var(--accent);background:rgba(255,255,255,.04)}
-td code{color:var(--accent2)}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:220px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+#curIn{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;font-size:.9em;margin-bottom:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 3 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 3 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 3</p>
 <div class="lesson">
-<h1>Условные операторы if / else</h1>
+<div class="theory">
+<h1>Условия и ветвления</h1>
 
 <h2>Минимальная теория</h2>
-<p>До сих пор наши программы были прямыми, как стрела: сверху вниз, без развилок. <b>Условный оператор</b> позволяет программе принимать решения: «если условие верно — сделать одно, иначе — другое».</p>
+<p>До сих пор наши программы были «прямыми» — выполняли строки одну за другой и всегда одинаково. Настоящая сила программ — в <b>выборе поведения</b>: «если число отрицательное — сделать одно, иначе другое». За это отвечает <b>условный оператор</b> <code>if</code>. А чтобы программа могла решать что-то про <b>твои</b> данные, добавим ввод с клавиатуры — <code>std::cin</code>.</p>
+
+<h2>Ввод с клавиатуры: std::cin</h2>
+<p><code>cin</code> — «ввод» (character input). Стрелка направлена <b>от потока к переменной</b>: данные текут с клавиатуры в коробку.</p>
 <pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
 
 <span class="tp">int</span> main() {
-    <span class="tp">int</span> age = 17;
-
-    <span class="kw">if</span> (age &gt;= 18) {
-        std::cout &lt;&lt; <span class="st">"Доступ разрешён"</span> &lt;&lt; std::endl;
-    } <span class="kw">else</span> {
-        std::cout &lt;&lt; <span class="st">"Доступ запрещён"</span> &lt;&lt; std::endl;
-    }
+    <span class="tp">int</span> age;
+    std::cout &lt;&lt; <span class="st">"Сколько тебе лет? "</span>;
+    std::cin &gt;&gt; age;   <span class="cm">// ждём число от пользователя</span>
+    std::cout &lt;&lt; <span class="st">"Через год будет "</span> &lt;&lt; age + 1 &lt;&lt; std::endl;
     <span class="kw">return</span> 0;
 }</code></pre>
-<p>Программа напечатает «Доступ запрещён»: условие <code>age &gt;= 18</code> ложно (17 не дотягивает до 18).</p>
+<ul>
+<li><b>Читаем в переменную, а не в текст.</b> <code>std::cin &gt;&gt; 5;</code> бессмысленно — куда положить? Нужна переменная.</li>
+<li><b>Можно цепочкой:</b> <code>std::cin &gt;&gt; a &gt;&gt; b;</code> — считывает два значения, разделённых пробелом или переводом строки.</li>
+<li><b>В строку читается одно слово.</b> Для фразы с пробелами («Анна Мария») обычный <code>cin</code> возьмёт только «Анна» — как читать целиком, покажем позже.</li>
+<li><b>Тип важен.</b> Если пользователь введёт «привет» туда, где ждут <code>int</code>, чтение «сломается» — обработку ошибок ввода разберём отдельно. Пока считаем, что пользователь вводит корректные данные.</li>
+</ul>
 
-<h2>Операторы сравнения — шпаргалка</h2>
+<h2>Операторы сравнения</h2>
+<p>Любое сравнение в C++ даёт результат типа <code>bool</code> — <code>true</code> (истина) или <code>false</code> (ложь):</p>
 <table>
-<tr><th>Оператор</th><th>Смысл</th><th>Пример</th></tr>
-<tr><td><code>==</code></td><td>равно</td><td><code>x == 5</code></td></tr>
-<tr><td><code>!=</code></td><td>не равно</td><td><code>x != 0</code></td></tr>
-<tr><td><code>&gt;</code></td><td>больше</td><td><code>a &gt; b</code></td></tr>
-<tr><td><code>&lt;</code></td><td>меньше</td><td><code>a &lt; b</code></td></tr>
-<tr><td><code>&gt;=</code></td><td>больше или равно</td><td><code>age &gt;= 18</code></td></tr>
-<tr><td><code>&lt;=</code></td><td>меньше или равно</td><td><code>score &lt;= 100</code></td></tr>
+<tr><th>Оператор</th><th>Смысл</th><th>Пример</th><th>Результат</th></tr>
+<tr><td><code>==</code></td><td>равно</td><td><code>5 == 5</code></td><td><code>true</code></td></tr>
+<tr><td><code>!=</code></td><td>не равно</td><td><code>5 != 3</code></td><td><code>true</code></td></tr>
+<tr><td><code>&lt;</code></td><td>меньше</td><td><code>3 &lt; 3</code></td><td><code>false</code></td></tr>
+<tr><td><code>&gt;</code></td><td>больше</td><td><code>3 &gt; 3</code></td><td><code>false</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>меньше или равно</td><td><code>3 &lt;= 3</code></td><td><code>true</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>больше или равно</td><td><code>4 &gt;= 3</code></td><td><code>true</code></td></tr>
 </table>
+<div class="note"><b>Самая знаменитая ошибка в истории C++:</b> <code>=</code> вместо <code>==</code>. Запись <code>if (x = 5)</code> не сравнивает, а <b>присваивает</b> — и условие всегда окажется истиной (5 не ноль). Запомни: <code>=</code> — «положить», <code>==</code> — «спросить».</div>
 
-<h2>Логические операторы: объединяем условия</h2>
-<ul>
-<li><b><code>&amp;&amp;</code> (И)</b> — истинно, только если <b>оба</b> условия верны: <code>age &gt;= 18 &amp;&amp; hasPassport</code>.</li>
-<li><b><code>||</code> (ИЛИ)</b> — истинно, если верно <b>хотя бы одно</b>: <code>day == 6 || day == 7</code>.</li>
-<li><b><code>!</code> (НЕ)</b> — переворачивает условие: <code>!(x == 5)</code> то же, что <code>x != 5</code>.</li>
-</ul>
-
-<h2>Цепочки условий: else if</h2>
-<p>Когда вариантов больше двух, используют <code>else if</code> — условия проверяются сверху вниз, и срабатывает <b>первое</b> верное:</p>
-<pre><code><span class="kw">if</span> (score &gt;= 90) {
-    std::cout &lt;&lt; <span class="st">"Отлично"</span>;
-} <span class="kw">else if</span> (score &gt;= 60) {
-    std::cout &lt;&lt; <span class="st">"Хорошо"</span>;
+<h2>if, else, else if</h2>
+<pre><code><span class="tp">int</span> n = 7;
+<span class="kw">if</span> (n % 2 == 0) {
+    std::cout &lt;&lt; <span class="st">"Чётное"</span> &lt;&lt; std::endl;
 } <span class="kw">else</span> {
-    std::cout &lt;&lt; <span class="st">"Нужно повторить материал"</span>;
+    std::cout &lt;&lt; <span class="cél" style="display:none"></span><span class="st">"Нечётное"</span> &lt;&lt; std::endl;
 }</code></pre>
-
-<h2>Задача</h2>
-<p>Напиши программу с переменной <code>int age = 20;</code> и переменной <code>bool hasTicket = true;</code>. Проверь:</p>
-<ul>
-<li>если возраст от 18 включительно <b>И</b> билет есть — выведи <code>Access granted</code>;</li>
-<li>иначе (во всех прочих случаях) — выведи <code>Access denied</code>.</li>
-</ul>
-<p>Подсказка: здесь нужны и <code>if / else</code>, и логический оператор <code>&amp;&amp;</code>. Ответ на экран зависит от значений переменных: с этими значениями должно напечататься <code>Access granted</code>.</p>
-
-<div class="editor">
-<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
-<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
-
-int main() {
-    int age = 20;
-    bool hasTicket = true;
-
-    // напиши проверку с if / else
-    return 0;
-}</textarea>
-<button class="btn" onclick="checkCode()">Проверить</button>
-<div id="result"></div>
-</div>
-
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-
-int main() {
-    int age = 20;
-    bool hasTicket = true;
-
-    if (age &gt;= 18 &amp;&amp; hasTicket) {
-        std::cout &lt;&lt; "Access granted" &lt;&lt; std::endl;
-    } else {
-        std::cout &lt;&lt; "Access denied" &lt;&lt; std::endl;
-    }
-    return 0;
+<p>Читается дословно: «если условие в скобках истинно — выполни первый блок, иначе второй». Ветвей <code>else if</code> может быть много, они проверяются по порядку и срабатывает <b>первая</b> истинная:</p>
+<pre><code><span class="kw">if</span> (score &gt;= 90) {      <span class="cm">// сначала проверяем верхнюю границу</span>
+    std::cout &lt;&lt; <span class="st">"Отлично"</span>;
+} <span class="kw">else if</span> (score &gt;= 75) {  <span class="cm">// сюда попадаем, только если 90 не прошло</span>
+    std::cout &lt;&lt; <span class="st">"Хорошо"</span>;
+} <span class="kw">else if</span> (score &gt;= 60) {
+    std::cout &lt;&lt; <span class="st">"Удовлетворительно"</span>;
+} <span class="kw">else</span> {
+    std::cout &lt;&lt; <span class="st">"Неудовлетворительно"</span>;
 }</code></pre>
-<p>Обрати внимание: <code>bool</code> можно использовать прямо в условии — <code>if (hasTicket)</code> уже означает «если hasTicket истинно». Писать <code>if (hasTicket == true)</code> не запрещено, но короче и считается хорошим стилем.</p>
-</details>
+<div class="note"><b>Порядок проверок — это алгоритм.</b> Если начать с <code>score &gt;= 60</code>, то оценка 95 получит «Удовлетворительно» и до «Отлично» дело не дойдёт. Условия сужаются сверху вниз, как воронка.</div>
+
+<h2>Логические операторы</h2>
+<p>Условия можно комбинировать:</p>
+<table>
+<tr><th>Оператор</th><th>Смысл</th><th>Истинно, когда</th></tr>
+<tr><td><code>&amp;&amp;</code> (И)</td><td>оба условия</td><td>оба истинны</td></tr>
+<tr><td><code>||</code> (ИЛИ)</td><td>хотя бы одно</td><td>минимум одно истинно</td></tr>
+<tr><td><code>!</code> (НЕ)</td><td>отрицание</td><td>условие ложно</td></tr>
+</table>
+<pre><code><span class="kw">if</span> (age &gt;= 18 &amp;&amp; hasTicket) { <span class="cm">// пускаем: и возраст, и билет</span>
+<span class="kw">if</span> (day == 6 || day == 7)   { <span class="cm">// выходной: суббота или воскресенье</span>
+<span class="kw">if</span> (!(n % 2 == 0))          { <span class="cm">// то же, что n % 2 != 0</span></code></pre>
+<p>Приоритет: <code>!</code> сильнее <code>&amp;&amp;</code>, а <code>&amp;&amp;</code> сильнее <code>||</code>. Сомневаешься — ставь скобки, они бесплатны и читаются лучше.</p>
 
 <h2>Типичные ошибки</h2>
 <ul>
-<li><b><code>=</code> вместо <code>==</code>.</b> Классика жанра: <code>if (x = 5)</code> <b>присваивает</b> значение, а не сравнивает. Компилятор даже не всегда ругнётся. Сравнение — только <code>==</code>.</li>
-<li><b>Точка с запятой после if.</b> <code>if (x &gt; 5);</code> — этот лишний <code>;</code> завершает условие, и тело выполнится всегда, независимо от проверки. Компилятор молча пропустит.</li>
-<li><b>Диапазон по-математически.</b> Хочешь «от 1 до 10» — нельзя писать <code>if (1 &lt;= x &lt;= 10)</code>. Правильно: <code>if (x &gt;= 1 &amp;&amp; x &lt;= 10)</code>. Компилятор примет первый вариант, но результат будет не тот, что ожидался.</li>
-<li><b>Порядок условий в else if.</b> Проверки идут сверху вниз: если первым стоит <code>score &gt;= 60</code>, то ветка «Отлично» (90+) никогда не выполнится — до неё дойдёт уже <code>else</code>. От строгих условий к мягким.</li>
+<li><b><code>=</code> вместо <code>==</code></b> — присваивание вместо сравнения. Современные компиляторы часто предупреждают, но не всегда.</li>
+<li><b>Точка с запятой после <code>if</code>:</b> <code>if (x &gt; 0);</code> — условие стало «пустым» оператором, блок выполнится всегда.</li>
+<li><b>Сравнение с «диапазоном»:</b> <code>if (0 &lt; x &lt; 10)</code> — так в C++ нельзя! Это сравнится слева направо и почти всегда даст неожиданный результат. Правильно: <code>if (x &gt; 0 &amp;&amp; x &lt; 10)</code>.</li>
+<li><b>Одна инструкция без фигурных скобок</b> работает, но стоит добавить вторую — она вывалится из условия. Привычка: всегда пиши скобки.</li>
+<li><b><code>'A'</code> и <code>"A"</code> — разные вещи:</b> символ и строка. Сравнивай char с char.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">У задач появилась строка «Входные данные» — проверка запустит программу с этим вводом, а ты можешь вписать свои значения и посмотреть, что выведет. Первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-function checkCode(){
-  var c=document.getElementById('code').value;
-  var r=document.getElementById('result');
-  var need=['#include','int main()','int age','bool','if','&amp;&amp;','else','Access granted','Access denied','cout'];
-  var missing=[];
-  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
-  r.style.display='block';
-  if(missing.length===0){
-    r.className='ok';
-    r.textContent='Отлично! Есть условие, логический оператор и обе ветки. Урок пройден!';
-  }else{
-    r.className='err';
-    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Привет по имени',desc:'Программа читает имя (одно слово) через <code>std::cin</code> и выводит приветствие в формате <code>Привет, Alice!</code>. В проверке ввод: <code>Alice</code>.',
+  stdin:'Alice',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string name;\n    std::cin &gt;&gt; name;\n    // выведи приветствие\n    return 0;\n}',
+  expected:'Привет, Alice!',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string name;\n    std::cin &gt;&gt; name;\n    std::cout &lt;&lt; "Привет, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Чётное или нечётное',desc:'Программа читает целое число и выводит <code>Чётное</code> или <code>Нечётное</code>. Понадобятся <code>%</code> и <code>if</code>. В проверке ввод: <code>7</code>.',
+  stdin:'7',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // проверь остаток от деления на 2\n    return 0;\n}',
+  expected:'Нечётное',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    if (n % 2 == 0) {\n        std::cout &lt;&lt; "Чётное" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Нечётное" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Порог возраста',desc:'Программа читает возраст (целое число) и выводит <code>Совершеннолетний</code>, если возраст 18 или больше, иначе — <code>Несовершеннолетний</code>. В проверке ввод: <code>25</code>.',
+  stdin:'25',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int age;\n    std::cin &gt;&gt; age;\n    // сравни возраст с 18\n    return 0;\n}',
+  expected:'Совершеннолетний',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int age;\n    std::cin &gt;&gt; age;\n    if (age &gt;= 18) {\n        std::cout &lt;&lt; "Совершеннолетний" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Несовершеннолетний" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Переводчик оценок',desc:'Программа читает балл от 0 до 100 и выводит оценку: 90 и выше — <code>Отлично</code>, от 75 до 89 — <code>Хорошо</code>, от 60 до 74 — <code>Удовлетворительно</code>, ниже — <code>Неудовлетворительно</code>. Внимание к порядку ветвей! В проверке ввод: <code>82</code>.',
+  stdin:'82',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int score;\n    std::cin &gt;&gt; score;\n    // цепочка if / else if / else\n    return 0;\n}',
+  expected:'Хорошо',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int score;\n    std::cin &gt;&gt; score;\n    if (score &gt;= 90) {\n        std::cout &lt;&lt; "Отлично" &lt;&lt; std::endl;\n    } else if (score &gt;= 75) {\n        std::cout &lt;&lt; "Хорошо" &lt;&lt; std::endl;\n    } else if (score &gt;= 60) {\n        std::cout &lt;&lt; "Удовлетворительно" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Неудовлетворительно" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Максимум из трёх',desc:'Программа читает три целых числа (через пробел) и выводит наибольшее в формате <code>Max: 9</code>. Понадобятся вложенные условия или логическое И. В проверке ввод: <code>3 9 4</code>.',
+  stdin:'3 9 4',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b, c;\n    std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;\n    // найди максимум и выведи\n    return 0;\n}',
+  expected:'Max: 9',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b, c;\n    std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;\n    int max = a;\n    if (b &gt; max) max = b;\n    if (c &gt; max) max = c;\n    std::cout &lt;&lt; "Max: " &lt;&lt; max &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Знак числа',desc:'Программа читает целое число и выводит <code>Положительное</code>, <code>Отрицательное</code> или <code>Ноль</code> — строго в этих словах. В проверке ввод: <code>-5</code>.',
+  stdin:'-5',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // три ветви: больше нуля, меньше нуля, ноль\n    return 0;\n}',
+  expected:'Отрицательное',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    if (n &gt; 0) {\n        std::cout &lt;&lt; "Положительное" &lt;&lt; std::endl;\n    } else if (n &lt; 0) {\n        std::cout &lt;&lt; "Отрицательное" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Ноль" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Судья треугольников',desc:'Программа читает три стороны (целые числа). Если треугольник не существует (сумма любых двух сторон не больше третьей или есть сторона не положительная) — выведи <code>Не существует</code>. Иначе: все стороны равны — <code>Равносторонний</code>, ровно две равны — <code>Равнобедренный</code>, иначе — <code>Разносторонний</code>. В проверке ввод: <code>5 5 8</code>.',
+  stdin:'5 5 8',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b, c;\n    std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;\n    // проверь существование, потом тип\n    return 0;\n}',
+  expected:'Равнобедренный',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b, c;\n    std::cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;\n    if (a &lt;= 0 || b &lt;= 0 || c &lt;= 0 || a + b &lt;= c || a + c &lt;= b || b + c &lt;= a) {\n        std::cout &lt;&lt; "Не существует" &lt;&lt; std::endl;\n    } else if (a == b &amp;&amp; b == c) {\n        std::cout &lt;&lt; "Равносторонний" &lt;&lt; std::endl;\n    } else if (a == b || b == c || a == c) {\n        std::cout &lt;&lt; "Равнобедренный" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Разносторонний" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Безопасное деление',desc:'Программа читает два целых числа: делимое <code>a</code> и делитель <code>b</code>. Если делитель ноль — выведи <code>Ошибка: деление на ноль</code>. Иначе — целую часть и остаток в формате <code>Результат: 3 (ост. 1)</code>. Понадобятся <code>/</code> и <code>%</code> из урока 2. В проверке ввод: <code>10 3</code>.',
+  stdin:'10 3',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b;\n    std::cin &gt;&gt; a &gt;&gt; b;\n    // проверь делитель перед делением!\n    return 0;\n}',
+  expected:'Результат: 3 (ост. 1)',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int a, b;\n    std::cin &gt;&gt; a &gt;&gt; b;\n    if (b == 0) {\n        std::cout &lt;&lt; "Ошибка: деление на ноль" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Результат: " &lt;&lt; a / b &lt;&lt; " (ост. " &lt;&lt; a % b &lt;&lt; ")" &lt;&lt; std::endl;\n    }\n    return 0;\n}'}
+];
+
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
   }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  var inputRow = (t.stdin !== undefined)
+    ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
+    : '';
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' + inputRow +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
+  var inpEl = document.getElementById('curIn');
+  var iv = inpEl ? inpEl.value : '';
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning', stdin: iv})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    if (po.replace(/\s+$/, '') === task.expected) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+    }
+  }).catch(function() {
+    fallbackCheck(code, out);
+  });
 }
 </script>
 </body>
