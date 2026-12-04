@@ -17,6 +17,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
 #themeSel{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:.9em}
 #themeSel option{color:#1a2138;background:#ffffff}
+body.green #themeSel option{background:#0d1f18;color:#e2f5ea}
+body.pink #themeSel option{background:#221321;color:#f7e8f3}
+body.orange #themeSel option{background:#241a10;color:#f8ede2}
+body.light #themeSel option{background:#ffffff;color:#1a2138}
+body:not(.light):not(.green):not(.pink):not(.orange) #themeSel option{background:#16161f;color:#d4d4dc}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
 .lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
 h1{margin-bottom:16px;font-size:1.7em}
