@@ -3,178 +3,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 8. Структуры — C++ Tutor</title>
+<title>Урок 8. Итоговый проект: угадай число — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
-th{color:var(--accent);background:rgba(255,255,255,.04)}
-td code{color:var(--accent2)}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+.finale{border:1px solid var(--accent);border-radius:14px;background:var(--panel);padding:18px 22px;margin-top:30px}
+.finale h2{margin-top:0}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+#curIn{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;font-size:.9em;margin-bottom:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 8 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 8 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 8</p>
 <div class="lesson">
-<h1>Структуры</h1>
+<div class="theory">
+<h1>Итоговый проект: угадай число</h1>
 
-<h2>Проблема, которую решают структуры</h2>
-<p>Допустим, мы пишем программу про студентов. Про каждого нужно помнить: имя, возраст, средний балл. Можно завести три отдельных массива — один с именами, один с возрастами, один с баллами. Но тогда «студент №3» — это три разные переменные в трёх разных местах, и между ними легко потерять связь. <b>Структура</b> (<code>struct</code>) собирает связанные данные в одну коробку с собственным именем.</p>
+<h2>План проекта</h2>
+<p>Классическая игра: компьютер загадывает число от 1 до 100, игрок называет попытки, а программа отвечает <b>«Больше»</b> (загаданное число больше), <b>«Меньше»</b> или <b>«Угадал!»</b> — и показывает, сколько попыток понадобилось. В этом проекте есть всё, что мы учили:</p>
+<table>
+<tr><th>Инструмент</th><th>Урок</th><th>Где работает в игре</th></tr>
+<tr><td><code>cin</code> и <code>cout</code></td><td>1–3</td><td>читаем попытки, печатаем ответы</td></tr>
+<tr><td><code>if / else</code></td><td>3</td><td>сравниваем попытку с секретом</td></tr>
+<tr><td>циклы <code>while</code></td><td>4</td><td>игра идёт, пока число не угадано</td></tr>
+<tr><td>функции</td><td>5</td><td>проверка попытки — отдельная функция</td></tr>
+<tr><td>переменные-счётчики</td><td>2, 4</td><td>считаем попытки</td></tr>
+</table>
+<p>В задачах этого урока секретное число читается из ввода — так проверка может быть честной и повторяемой. А в «настоящей» игре секрет генерирует сам компьютер.</p>
 
-<h2>Минимальная теория</h2>
-<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
-<span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
+<h2>Случайные числа: rand()</h2>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;cstdlib&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;ctime&gt;</span>
 
-<span class="cm">// объявляем СВОЙ тип данных: Student</span>
-<span class="kw">struct</span> <span class="tp">Student</span> {
-    std::string name;
-    <span class="tp">int</span> age;
-    <span class="tp">double</span> gpa;
-};
-
-<span class="tp">int</span> main() {
-    <span class="tp">Student</span> s;                      <span class="cm">// создаём переменную нашего типа</span>
-    s.name = <span class="st">"Alice"</span>;               <span class="cm">// обращение к полю через точку</span>
-    s.age = 17;
-    s.gpa = 4.5;
-
-    std::cout &lt;&lt; s.name &lt;&lt; <span class="st">", "</span> &lt;&lt; s.age &lt;&lt; <span class="st">" лет"</span> &lt;&lt; std::endl;
-    <span class="kw">return</span> 0;
-}</code></pre>
-
-<h2>Как это устроено</h2>
+srand(time(<span class="kw">nullptr</span>));              <span class="cm">// «взболтать» генератор — один раз в начале</span>
+<span class="tp">int</span> secret = rand() % 100 + 1;   <span class="cm">// случайное число от 1 до 100</span></code></pre>
 <ul>
-<li><b><code>struct Имя { ... };</code></b> — объявление нового типа. Обрати внимание на точку с запятой после фигурной скобки — её забывают чаще всего.</li>
-<li><b>Объявление структуры — это чертёж, а не сама переменная.</b> Пока ты не написал <code>Student s;</code>, никакой памяти под студента не выделено.</li>
-<li><b>Точка <code>.</code></b> — доступ к полю: <code>s.name</code> — «поле name переменной s». Читается как «у s взять name».</li>
-<li><b>Структуры можно копировать целиком:</b> <code>Student s2 = s;</code> — все поля переписались за одну строку.</li>
-<li><b>Структуры и массивы дружат:</b> <code>Student group[30];</code> — массив из 30 студентов, а <code>group[2].gpa</code> — балл третьего студента.</li>
+<li><code>rand()</code> даёт огромное псевдослучайное число; остаток от деления <code>% 100</code> сжимает его в диапазон 0–99, а <code>+1</code> сдвигает в 1–100.</li>
+<li><b>Без <code>srand</code> каждый запуск даст одну и ту же последовательность</b> — числа «случайные», но одинаковые. <code>srand(time(nullptr))</code> засеивает генератор текущим временем.</li>
+<li>Это старый C-стиль. В современном C++ есть библиотека <code>&lt;random&gt;</code> — она лучше, но тяжелее для старта; к ней вернёшься позже.</li>
+</ul>
+<div class="note"><b>Почему в задачах секрет из ввода?</b> Автопроверка должна быть детерминированной: одинаковый ввод — одинаковый вывод. Случайный секрет сломал бы проверку. Но алгоритм игры от этого не меняется — поменяется только источник числа.</div>
+
+<h2>Каркас игры</h2>
+<pre><code><span class="tp">int</span> secret;
+std::cin &gt;&gt; secret;          <span class="cm">// в реальной игре здесь rand()</span>
+
+<span class="tp">int</span> guess;
+<span class="tp">int</span> tries = 0;
+<span class="kw">while</span> (<span class="kw">true</span>) {
+    std::cin &gt;&gt; guess;       <span class="cm">// читаем попытки, пока не угадано</span>
+    tries++;
+    <span class="kw">if</span> (guess == secret) {
+        std::cout &lt;&lt; <span class="st">"Угадал! Попыток: "</span> &lt;&lt; tries &lt;&lt; std::endl;
+        <span class="kw">break</span>;
+    } <span class="kw">else if</span> (guess &lt; secret) {
+        std::cout &lt;&lt; <span class="st">"Больше"</span> &lt;&lt; std::endl;
+    } <span class="kw">else</span> {
+        std::cout &lt;&lt; <span class="st">"Меньше"</span> &lt;&lt; std::endl;
+    }
+}</code></pre>
+<p>Конструкция <code>while (true)</code> с <code>break</code> внутри — идиома «крути, пока не случится событие». Важно, что внутри цикла гарантированно есть выход: иначе — бесконечный цикл из урока 4.</p>
+
+<h2>Бинарный поиск — стратегия чемпиона</h2>
+<p>Если угадывать наугад, до числа от 1 до 100 можно блуждать долго. Умный игрок работает иначе — режет диапазон пополам:</p>
+<ul>
+<li>Загадано 42? Спроси середину: <code>(1 + 100) / 2 = 50</code>. Ответ «меньше» — и половина диапазона выброшена: осталось 1–49.</li>
+<li>Середина нового диапазона: 25. «Больше» — осталось 26–49.</li>
+<li>Каждая попытка уменьшает диапазон <b>вдвое</b>. От 100 чисел до одного — не больше 7 попыток всегда!</li>
+</ul>
+<pre><code><span class="tp">int</span> l = 1, r = n;
+<span class="kw">while</span> (l &lt; r) {
+    <span class="tp">int</span> mid = (l + r) / 2;      <span class="cm">// середина — целочисленное деление</span>
+    <span class="cm">// спросили mid: если секрет больше — l = mid + 1, иначе r = mid</span>
+}</code></pre>
+<div class="note"><b>Почему ровно 7 для диапазона 100?</b> После каждой попытки диапазон делится на два: 100 → 50 → 25 → 12 → 6 → 3 → 1. Семь делений — и угадывать больше нечего. Формула «худшего случая» — <code>ceil(log2(n + 1))</code>, и последняя задача урока как раз про неё.</div>
+<p>Бинарный поиск — один из самых важных алгоритмов вообще: в отсортированных данных он находит элемент не за миллион шагов, а за двадцать. Его идея «дели пополам» останется с тобой во всех языках и на всех уровнях.</p>
+
+<h2>Чему ты научился за курс</h2>
+<ul>
+<li><b>Урок 1:</b> структура программы, вывод, комментарии.</li>
+<li><b>Урок 2:</b> переменные и типы, арифметика.</li>
+<li><b>Урок 3:</b> ветвления, сравнения, логика, ввод.</li>
+<li><b>Урок 4:</b> циклы, накопление, вложенность.</li>
+<li><b>Урок 5:</b> функции — деление программы на части.</li>
+<li><b>Урок 6:</b> векторы — работа с наборами данных.</li>
+<li><b>Урок 7:</b> строки — посимвольная обработка.</li>
+<li><b>Урок 8:</b> собираем всё в проект.</li>
 </ul>
 
-<h2>Структуры и функции — собрать всё вместе</h2>
-<p>Структуру можно передавать в функцию — и это главный способ навести порядок в больших программах. Вспомни урок 7: чтобы функция меняла оригинал, мы передавали указатель. Со структурами работает тот же приём, но чаще применяют ссылку <code>&amp;</code> — она тоже даёт доступ к оригиналу, без звёздочек:</p>
-<pre><code><span class="kw">void</span> birthday(<span class="tp">Student</span>&amp; s) {   <span class="cm">// &amp; = работаем с оригиналом, не с копией</span>
-    s.age = s.age + 1;
-}
-
-<span class="kw">void</span> print(<span class="tp">Student</span> s) {       <span class="cm">// без &amp; — получаем копию, только читаем</span>
-    std::cout &lt;&lt; s.name &lt;&lt; <span class="st">" ("</span> &lt;&lt; s.age &lt;&lt; <span class="st">")"</span> &lt;&lt; std::endl;
-}</code></pre>
-<p>Простое правило: функция <b>читает</b> структуру — передавай по значению; функция <b>меняет</b> — передавай по ссылке <code>&amp;</code>.</p>
-
-<h2>Задача</h2>
-<p>Объяви структуру <code>Student</code> с полями <code>std::string name</code>, <code>int age</code>, <code>double gpa</code>. Создай два студента и выведи их в формате:</p>
-<pre><code>Alice: 17 years, GPA 4.5
-Bob: 19 years, GPA 3.8</code></pre>
-<p>Дополнительно: напиши функцию <code>void promote(Student&amp; s)</code>, которая увеличивает возраст студента на 1, и вызови её для первого студента <b>до</b> вывода — тогда для Alice должно напечататься 18 лет. Не пугайся, если это поначалу трудно: задача сознательно собирает уроки 5, 7 и 8 вместе — как итоговая контрольная.</p>
-
-<div class="editor">
-<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
-<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
-#include &lt;string&gt;
-
-// объяви структуру Student здесь
-
-int main() {
-    // создай двух студентов и выведи их
-    return 0;
-}</textarea>
-<button class="btn" onclick="checkCode()">Проверить</button>
-<div id="result"></div>
+<div class="finale">
+<h2>Финал курса 🏁</h2>
+<p>Если ты дошёл сюда и решал задачи сам (а не только заглядывал в решения) — у тебя в руках база, с которой люди пишут реальные программы. Дальше дороги расходятся, и все они открыты:</p>
+<ul>
+<li><b>STL-алгоритмы:</b> <code>sort</code>, <code>find</code>, <code>count</code> — то, что мы писали руками, уже встроено.</li>
+<li><b>Файлы и потоки:</b> читать и писать файлы — программы перестают быть одноразовыми.</li>
+<li><b>Структуры и классы:</b> свои типы данных — следующий большой шаг мышления.</li>
+<li><b>Мини-проекты:</b> калькулятор, консольный квест, менеджер задач — закрепи всё на практике.</li>
+</ul>
+<p>Отдельный совет: перечитай свои решения задач из ранних уроков. Ощущение «кто это писал?!» — лучший маркер прогресса.</p>
 </div>
-
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;string&gt;
-
-struct Student {
-    std::string name;
-    int age;
-    double gpa;
-};
-
-void promote(Student&amp; s) {
-    s.age = s.age + 1;
-}
-
-void print(Student s) {
-    std::cout &lt;&lt; s.name &lt;&lt; ": " &lt;&lt; s.age &lt;&lt; " years, GPA " &lt;&lt; s.gpa &lt;&lt; std::endl;
-}
-
-int main() {
-    Student alice;
-    alice.name = "Alice";
-    alice.age = 17;
-    alice.gpa = 4.5;
-
-    Student bob = {"Bob", 19, 3.8};  // быстрый способ заполнения — по порядку полей
-
-    promote(alice);
-
-    print(alice);
-    print(bob);
-    return 0;
-}</code></pre>
-<p>Тут видно силу структур: <code>print</code> и <code>promote</code> работают с любым студентом — хоть с двумя, хоть с двумястами. Не нужно писать отдельный вывод для каждого набора полей. Кстати, заметь <code>{"Bob", 19, 3.8}</code> — структуру можно заполнить списком значений в порядке объявления полей.</p>
-</details>
-
-<h2>Типичные ошибки</h2>
-<ul>
-<li><b>Забыта <code>;</code> после <code>};</code>.</b> <code>struct Student { ... }</code> без точки с запятой — ошибка в самых неожиданных местах ниже по коду. Проверь первой.</li>
-<li><b>Стрелка или точка?</b> Точка — для самой переменной (<code>s.name</code>). Стрелка <code>-&gt;</code> — для указателя на структуру (<code>p-&gt;name</code>, что то же, что <code>(*p).name</code>). Смешал — ошибка компиляции.</li>
-<li><b>Через запятую объявляешь структуру — она копируется.</b> <code>Student s2 = s;</code> — это полная копия, а не вторая ссылка на того же студента. Изменил <code>s2.age</code> — у <code>s.age</code> осталось прежнее значение.</li>
-<li><b>Порядок полей при быстром заполнении.</b> <code>{"Bob", 19, 3.8}</code> заполняет поля <b>в порядке объявления</b>: name, age, gpa. Перепутал порядок — данные лягут не в свои поля, и компилятор может промолчать (срабатывает приведение типов).</li>
-<li><b>Функция получает копию вместо оригинала.</b> Написал <code>promote(Student s)</code> без <code>&amp;</code> — функция увеличила возраст у копии, а оригинал остался 17. Классическая ловушка — теперь ты знаешь, почему она так работает.</li>
-</ul>
-
-<h2>Базовый трек пройден! Что дальше</h2>
-<p>Поздравляю — ты прошёл все 8 уроков: от «Hello, World» до собственных типов данных. Ты умеешь создавать переменные, принимать решения, повторять действия, раскладывать код на функции, работать с массивами, памятью и структурами. Это настоящий фундамент C++.</p>
-<p>Куда расти дальше (курс продолжится!): файловый ввод-вывод, классы и объектно-ориентированное программирование, стандартная библиотека STL — векторы, карты, алгоритмы. А пока — закрепляй пройденное: перепиши свои старые задачи из уроков 1–4, используя функции и структуры из уроков 5–8. Код, который ты писал неделю назад, и код, который напишешь сегодня, — это будут две разные программы.</p>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">В задачах секретное число читается из ввода (в реальной игре его даёт rand — см. теорию). Ввод можно менять и играть со своими числами. Первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-function checkCode(){
-  var c=document.getElementById('code').value;
-  var r=document.getElementById('result');
-  var need=['#include','int main()','struct Student','std::string name','int age','double gpa','promote','Alice','Bob','cout'];
-  var missing=[];
-  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
-  r.style.display='block';
-  if(missing.length===0){
-    r.className='ok';
-    r.textContent='Великолепно! Свой тип, ссылка в функцию — базовый трек завершён. Урок пройден!';
-  }else{
-    r.className='err';
-    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Тепло или холодно',desc:'Программа читает два числа: секрет и попытку. Выведи ответ игры: <code>Угадал!</code>, если равны; <code>Больше</code>, если секрет больше попытки; <code>Меньше</code>, если меньше. В проверке ввод: <code>42 17</code>.',
+  stdin:'42 17',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, guess;\n    std::cin &gt;&gt; secret &gt;&gt; guess;\n    // сравни и выведи ответ\n    return 0;\n}',
+  expected:'Больше',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, guess;\n    std::cin &gt;&gt; secret &gt;&gt; guess;\n    if (guess == secret) {\n        std::cout &lt;&lt; "Угадал!" &lt;&lt; std::endl;\n    } else if (guess &lt; secret) {\n        std::cout &lt;&lt; "Больше" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Меньше" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Счётчик попыток',desc:'Программа читает секрет, затем попытки (все числа в одной строке через пробел) — пока не встретится угадывание. Выведи число сделанных попыток в формате <code>Попыток: 3</code>. Понадобится <code>while (true)</code> и <code>break</code>. В проверке ввод: <code>7 3 5 7</code>.',
+  stdin:'7 3 5 7',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    // читай попытки, пока не угадано; считай их\n    return 0;\n}',
+  expected:'Попыток: 3',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    int guess;\n    int tries = 0;\n    while (true) {\n        std::cin &gt;&gt; guess;\n        tries++;\n        if (guess == secret) break;\n    }\n    std::cout &lt;&lt; "Попыток: " &lt;&lt; tries &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Горячо — холодно',desc:'Программа читает секрет и попытку и оценивает «температуру»: разница не больше 2 — <code>Горячо</code>, не больше 10 — <code>Тепло</code>, иначе — <code>Холодно</code>. Если угадано ровно — <code>Угадал!</code>. Модуль разницы удобно считать через <code>if</code> (или подключи <code>&lt;cstdlib&gt;</code> и используй <code>abs</code>). В проверке ввод: <code>50 52</code>.',
+  stdin:'50 52',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, guess;\n    std::cin &gt;&gt; secret &gt;&gt; guess;\n    // оцени температуру попытки\n    return 0;\n}',
+  expected:'Горячо',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, guess;\n    std::cin &gt;&gt; secret &gt;&gt; guess;\n    if (guess == secret) {\n        std::cout &lt;&lt; "Угадал!" &lt;&lt; std::endl;\n    } else {\n        int d = guess &gt; secret ? guess - secret : secret - guess;\n        if (d &lt;= 2) {\n            std::cout &lt;&lt; "Горячо" &lt;&lt; std::endl;\n        } else if (d &lt;= 10) {\n            std::cout &lt;&lt; "Тепло" &lt;&lt; std::endl;\n        } else {\n            std::cout &lt;&lt; "Холодно" &lt;&lt; std::endl;\n        }\n    }\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Игра с лимитом',desc:'Программа читает секрет, затем лимит попыток, затем сами попытки. На каждую попытку выводи ответ (<code>Больше</code> / <code>Меньше</code> / <code>Угадал!</code>). Если лимит исчерпан, а число не угадано — выведи <code>Попытки кончились</code> и остановись. В проверке ввод: <code>10 3 5 10</code> (ответ: попытка 5 — «Больше», попытка 10 — «Угадал!»).',
+  stdin:'10 3 5 10',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, limit;\n    std::cin &gt;&gt; secret &gt;&gt; limit;\n    // играй с учётом лимита попыток\n    return 0;\n}',
+  expected:'Больше\nУгадал!',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int secret, limit;\n    std::cin &gt;&gt; secret &gt;&gt; limit;\n    int guess;\n    bool won = false;\n    for (int i = 0; i &lt; limit; i++) {\n        std::cin &gt;&gt; guess;\n        if (guess == secret) {\n            std::cout &lt;&lt; "Угадал!" &lt;&lt; std::endl;\n            won = true;\n            break;\n        } else if (guess &lt; secret) {\n            std::cout &lt;&lt; "Больше" &lt;&lt; std::endl;\n        } else {\n            std::cout &lt;&lt; "Меньше" &lt;&lt; std::endl;\n        }\n    }\n    if (!won) {\n        std::cout &lt;&lt; "Попытки кончились" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Проверка — функцией',desc:'Реализуй игру из задачи 2 (секрет + попытки, вывести <code>Попыток: N</code>), но проверку попытки вынеси в функцию <code>int check(int secret, int guess)</code>: пусть возвращает 0 при угадывании, 1 если нужно «Больше», −1 если «Меньше». В <code>main</code> оставь только цикл и вывод. В проверке ввод: <code>7 3 5 7</code>.',
+  stdin:'7 3 5 7',
+  starter:'#include &lt;iostream&gt;\n\n// объяви check здесь\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    // цикл с вызовом check\n    return 0;\n}',
+  expected:'Попыток: 3',
+  solution:'#include &lt;iostream&gt;\n\nint check(int secret, int guess) {\n    if (guess == secret) return 0;\n    return guess &lt; secret ? 1 : -1;\n}\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    int guess;\n    int tries = 0;\n    while (true) {\n        std::cin &gt;&gt; guess;\n        tries++;\n        int r = check(secret, guess);\n        if (r == 0) break;\n        std::cout &lt;&lt; (r == 1 ? "Больше" : "Меньше") &lt;&lt; std::endl;\n    }\n    std::cout &lt;&lt; "Попыток: " &lt;&lt; tries &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Бинарный поиск в игре',desc:'Программа читает <code>n</code> (диапазон 1..n) и секрет. Компьютер играет по стратегии бинарного поиска: называет середину <code>(l + r) / 2</code>, сужает диапазон и повторяет. Выведи все попытки через пробел, затем перевод строки. В проверке ввод: <code>100 42</code> — ожидается: <code>50 25 37 43 40 41 42</code>.',
+  stdin:'100 42',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n, secret;\n    std::cin &gt;&gt; n &gt;&gt; secret;\n    // бинарный поиск: l = 1, r = n, дели пополам\n    return 0;\n}',
+  expected:'50 25 37 43 40 41 42',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n, secret;\n    std::cin &gt;&gt; n &gt;&gt; secret;\n    int l = 1, r = n;\n    while (l &lt; r) {\n        int mid = (l + r) / 2;\n        std::cout &lt;&lt; mid &lt;&lt; (r - l &gt; 1 ? " " : "\\n");\n        if (secret &gt; mid) {\n            l = mid + 1;\n        } else {\n            r = mid;\n        }\n    }\n    std::cout &lt;&lt; l &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Полная игра',desc:'Программа читает секрет, затем попытки. Для каждой попытки выводи <code>Больше</code> или <code>Меньше</code>; при угадывании — <code>Угадал! Попыток: N</code> и стоп (дальнейший ввод игнорируй). В проверке ввод: <code>30 50 20 30</code>.',
+  stdin:'30 50 20 30',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    // полная игра: цикл, ответы, счётчик, выход\n    return 0;\n}',
+  expected:'Меньше\nБольше\nУгадал! Попыток: 3',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int secret;\n    std::cin &gt;&gt; secret;\n    int guess;\n    int tries = 0;\n    while (true) {\n        std::cin &gt;&gt; guess;\n        tries++;\n        if (guess == secret) {\n            std::cout &lt;&lt; "Угадал! Попыток: " &lt;&lt; tries &lt;&lt; std::endl;\n            break;\n        } else if (guess &lt; secret) {\n            std::cout &lt;&lt; "Больше" &lt;&lt; std::endl;\n        } else {\n            std::cout &lt;&lt; "Меньше" &lt;&lt; std::endl;\n        }\n    }\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Гарантия чемпиона',desc:'Программа читает <code>n</code> — размер диапазона 1..n. Выведи минимальное число попыток, за которое бинарный поиск гарантированно угадает любое число: для <code>n</code> это <code>ceil(log2(n + 1))</code>. Считать логарифм не обязательно: достаточно увеличивать счётчик, пока диапазон не сожмётся до одного числа. Формат: <code>100 -&gt; 7</code>. В проверке ввод: <code>100</code>.',
+  stdin:'100',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // сколько раз диапазон 1..n делится пополам до одного числа?\n    return 0;\n}',
+  expected:'100 -&gt; 7',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    int span = n;\n    int tries = 0;\n    while (span &gt; 1) {\n        span = (span + 1) / 2;   // после попытки остаётся верхняя половина\n        tries++;\n    }\n    std::cout &lt;&lt; n &lt;&lt; " -&gt; " &lt;&lt; tries &lt;&lt; std::endl;\n    return 0;\n}'}
+];
+
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
   }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  var inputRow = (t.stdin !== undefined)
+    ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
+    : '';
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' + inputRow +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
+  var inpEl = document.getElementById('curIn');
+  var iv = inpEl ? inpEl.value : '';
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning', stdin: iv})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    if (po.replace(/\s+$/, '') === task.expected) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+    }
+  }).catch(function() {
+    fallbackCheck(code, out);
+  });
 }
 </script>
 </body>
