@@ -5,137 +5,321 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Урок 5. Функции — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:240px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+#curIn{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;font-size:.9em;margin-bottom:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 5 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 5 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 5</p>
 <div class="lesson">
+<div class="theory">
 <h1>Функции</h1>
 
-<h2>Минимальная теория</h2>
-<p>До сих пор весь наш код жил внутри <code>main</code>. Программа росла — и <code>main</code> рос вместе с ней, превращаясь в нечитаемую простыню. <b>Функция</b> — это именованный блок кода, который можно вызвать по имени сколько угодно раз. Ты уже пользовался функциями, сам того не зная: <code>main</code> — тоже функция!</p>
+<h2>Зачем нужны функции</h2>
+<p>Когда программа растёт, копировать один и тот же код в пяти местах — верный путь к ошибкам: исправил в одном месте, забыл в остальных. <b>Функция</b> — это именованный блок кода, который можно вызывать сколько угодно раз. Ты уже пользовался функциями, сам того не зная: <code>main()</code> — это функция, а <code>std::cout</code> из урока 1 прячет внутри целые механизмы.</p>
+
+<h2>Объявление и вызов</h2>
 <pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
 
 <span class="cm">// объявление: тип_результата имя(параметры)</span>
-<span class="tp">int</span> add(<span class="tp">int</span> a, <span class="tp">int</span> b) {
-    <span class="kw">return</span> a + b;   <span class="cm">// отправляем результат туда, откуда вызвали</span>
-}
-
-<span class="tp">void</span> greet(std::string name) {
-    std::cout &lt;&lt; <span class="st">"Привет, "</span> &lt;&lt; name &lt;&lt; <span class="st">"!"</span> &lt;&lt; std::endl;
-    <span class="cm">// return здесь не нужен: void = «ничего не возвращаю»</span>
+<span class="tp">int</span> square(<span class="tp">int</span> x) {
+    <span class="kw">return</span> x * x;
 }
 
 <span class="tp">int</span> main() {
-    <span class="tp">int</span> sum = add(2, 3);        <span class="cm">// вызов: sum станет 5</span>
-    greet(<span class="st">"Alice"</span>);              <span class="cm">// напечатает: Привет, Alice!</span>
-    std::cout &lt;&lt; add(add(1, 2), 4) &lt;&lt; std::endl;  <span class="cm">// 7</span>
+    std::cout &lt;&lt; square(5) &lt;&lt; std::endl;   <span class="cm">// вызов: 25</span>
+    std::cout &lt;&lt; square(9) &lt;&lt; std::endl;   <span class="cm">// 81</span>
     <span class="kw">return</span> 0;
 }</code></pre>
+<table>
+<tr><th>Часть</th><th>Смысл</th></tr>
+<tr><td><code>int</code> перед именем</td><td>тип результата: функция «вернёт» целое число</td></tr>
+<tr><td><code>square</code></td><td>имя — выбирай понятное, по глаголу или сути</td></tr>
+<tr><td><code>(int x)</code></td><td>параметры — входные данные; при вызове <code>square(5)</code> в <code>x</code> попадёт 5</td></tr>
+<tr><td><code>return x * x;</code></td><td>результат функции: она «отдаёт» значение туда, откуда вызвана</td></tr>
+</table>
+<div class="note"><b>Важно про порядок:</b> функция должна быть объявлена <b>до</b> первого вызова. Компилятор читает файл сверху вниз — если <code>square</code> объявить ниже <code>main</code>, он её не увидит. Поэтому свои функции обычно пишут над <code>main</code>.</div>
 
-<h2>Как это устроено</h2>
-<ul>
-<li><b>Тип возвращаемого значения</b> стоит перед именем: <code>int add(...)</code> — функция вернёт целое число, <code>void greet(...)</code> — ничего не вернёт, просто сделает работу.</li>
-<li><b>Параметры</b> — «входные данные» функции, в скобках через запятую. При вызове передаются значения: <code>add(2, 3)</code> — внутри функции <code>a</code> равно 2, <code>b</code> равно 3.</li>
-<li><b><code>return</code></b> завершает функцию и отправляет результат в место вызова. Для <code>void</code>-функции <code>return</code> писать не обязательно.</li>
-<li><b>Локальные переменные:</b> переменные внутри функции существуют только внутри неё. Снаружи они невидимы — это не баг, а защита от хаоса.</li>
-</ul>
-
-<h2>Зачем это нужно</h2>
-<p>Правило хорошего кода: одна функция — одна задача. Пишешь программу «посчитать средний балл студентов» — разбей на <code>readStudent()</code>, <code>average()</code>, <code>printReport()</code>. Такой код легче читать, тестировать и исправлять: нашёл баг в <code>average()</code> — исправил в одном месте, а не в десяти копиях одинаковых строк. Кстати, функции — кирпичики, из которых строятся большие проекты: в реальном коде C++ функции вызывают друг друга тысячами.</p>
-
-<h2>Задача</h2>
-<p>Напиши функцию <code>int square(int x)</code>, которая возвращает квадрат числа, и функцию <code>void printSquare(int x)</code>, которая печатает результат в формате:</p>
-<pre><code>7 squared = 49</code></pre>
-<p>В <code>main</code> вызови <code>printSquare(7)</code>. Внутри <code>printSquare</code> должен использоваться вызов <code>square</code> — так мы увидим, как функции работают вместе.</p>
-
-<div class="editor">
-<p style="margin-bottom:8px;color:var(--muted)">Твой код:</p>
-<textarea id="code" spellcheck="false">#include &lt;iostream&gt;
-
-// напиши square и printSquare здесь
-
-int main() {
-    printSquare(7);
-    return 0;
-}</textarea>
-<button class="btn" onclick="checkCode()">Проверить</button>
-<div id="result"></div>
-</div>
-
-<details>
-<summary>Показать решение (сначала попробуй сам!)</summary>
-<pre><code>#include &lt;iostream&gt;
-
-int square(int x) {
-    return x * x;
+<h2>void — функция, которая ничего не возвращает</h2>
+<p>Не каждая функция обязана отдавать результат. Функция, которая просто печатает, объявляется с типом <code>void</code> — «пустота»:</p>
+<pre><code><span class="tp">void</span> greet(std::string name) {
+    std::cout &lt;&lt; <span class="st">"Привет, "</span> &lt;&lt; name &lt;&lt; <span class="st">"!"</span> &lt;&lt; std::endl;
 }
 
-void printSquare(int x) {
-    std::cout &lt;&lt; x &lt;&lt; " squared = " &lt;&lt; square(x) &lt;&lt; std::endl;
-}
-
-int main() {
-    printSquare(7);
-    return 0;
+<span class="tp">int</span> main() {
+    greet(<span class="st">"Alice"</span>);   <span class="cm">// просто вызываем — результат не нужен</span>
+    <span class="kw">return</span> 0;
 }</code></pre>
-<p>Смотри, как вложился вызов: <code>square(x)</code> выполняется прямо внутри <code>printSquare</code>, и её результат сразу попадает в вывод. Функции можно собирать как конструктор — из маленьких делают большие.</p>
-</details>
+<p>В <code>void</code>-функции <code>return;</code> можно поставить без значения — чтобы досрочно выйти (например, при некорректных данных).</p>
+
+<h2>Несколько параметров и порядок аргументов</h2>
+<pre><code><span class="tp">int</span> area(<span class="tp">int</span> width, <span class="tp">int</span> height) {
+    <span class="kw">return</span> width * height;
+}
+
+<span class="cm">// вызов: area(3, 4) — 3 попадёт в width, 4 в height</span></code></pre>
+<p>Аргументы передаются <b>по порядку</b>, а не по именам. Перепутал местами — перепутал значения. Имена параметров в объявлении и при вызове могут не совпадать: при вызове важны только значения.</p>
+
+<h2>return и «дорога» данных</h2>
+<p>Вызов функции — это выражение, у которого есть значение. Его можно печатать, сохранять в переменную, использовать в условиях и даже передавать в другую функцию:</p>
+<pre><code><span class="tp">int</span> s = square(3) + square(4);        <span class="cm">// 9 + 16 = 25</span>
+<span class="kw">if</span> (isEven(square(5))) { ... }        <span class="cm">// 25 — нечётное, условие ложно</span></code></pre>
+<p>После <code>return</code> функция немедленно заканчивается — строки ниже выполняться не будут. Это удобно для раннего выхода:</p>
+<pre><code><span class="tp">int</span> safeDiv(<span class="tp">int</span> a, <span class="tp">int</span> b) {
+    <span class="kw">if</span> (b == 0) <span class="kw">return</span> 0;   <span class="cm">// сразу выходим с «безопасным» ответом</span>
+    <span class="kw">return</span> a / b;
+}</code></pre>
+
+<h2>Область видимости</h2>
+<p>Переменная, объявленная внутри функции, существует только в ней. Снаружи она невидима:</p>
+<pre><code><span class="tp">void</span> demo() {
+    <span class="tp">int</span> secret = 42;   <span class="cm">// живёт только внутри demo</span>
+}
+
+<span class="tp">int</span> main() {
+    demo();
+    <span class="cm">// std::cout &lt;&lt; secret; — ОШИБКА: secret здесь не существует</span>
+    <span class="kw">return</span> 0;
+}</code></pre>
+<div class="note"><b>Правило:</b> данные передаются в функцию через параметры и обратно — через <code>return</code>. Не полагайся на глобальные переменные: пока их не используй, это спасёт от самых коварных багов.</div>
+
+<h2>Перегрузка — бонус для любопытных</h2>
+<p>В C++ можно объявить несколько функций с одним именем, но разными типами или количеством параметров — компилятор выберет нужную по аргументам:</p>
+<pre><code><span class="tp">int</span>    max2(<span class="tp">int</span> a, <span class="tp">int</span> b) { <span class="kw">return</span> a &gt; b ? a : b; }
+<span class="tp">double</span> max2(<span class="tp">double</span> a, <span class="tp">double</span> b) { <span class="kw">return</span> a &gt; b ? a : b; }</code></pre>
+<p>Это называется перегрузкой (overloading). Пока просто знай, что так можно — пригодится позже.</p>
 
 <h2>Типичные ошибки</h2>
 <ul>
-<li><b>Функция объявлена после вызова.</b> Компилятор читает файл сверху вниз: если <code>square</code> используется в <code>main</code> раньше, чем объявлена, — ошибка «not declared». Объявляй функции <b>над</b> <code>main</code> (или знакомься с прототипами — об этом позже).</li>
-<li><b>Забыт <code>return</code> в не-void функции.</b> Обещал вернуть <code>int</code> — верни. Без <code>return</code> — ошибка компиляции (или непредсказуемое поведение, что хуже).</li>
-<li><b>Скобки пустые там, где нужны параметры.</b> <code>square;</code> не вызовет функцию — вызов всегда со скобками: <code>square(7)</code>.</li>
-<li><b>Пытается вернуть значение из void.</b> <code>void</code> означает «ничего не возвращаю» — <code>return x*x;</code> внутри неё не скомпилируется.</li>
-<li><b>Параметры перепутаны местами.</b> <code>divide(a, b)</code> и <code>divide(b, a)</code> — разные результаты. Порядок аргументов при вызове должен совпадать с порядком параметров.</li>
+<li><b>Забыл <code>return</code></b> в функции с типом <code>int</code> — компилятор предупредит, а поведение будет непредсказуемым. Каждый путь выполнения должен вернуть значение.</li>
+<li><b>Функция объявлена после <code>main</code></b> без прототипа — ошибка <code>'square' was not declared</code>. Объявляй выше или добавь строку-прототип до <code>main</code>: <code>int square(int x);</code></li>
+<li><b>Скобки при вызове:</b> <code>square</code> без скобок — это не вызов. Вызов — всегда <code>square(5)</code>.</li>
+<li><b>Печать вместо возврата:</b> если функция печатает результат через <code>cout</code>, использовать его дальше в вычислениях нельзя. Печать — для людей, <code>return</code> — для программы.</li>
+<li><b>void и значение:</b> <code>int x = greet("A");</code> не скомпилируется — <code>void</code>-функция не возвращает значения.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">У задач есть поле «Входные данные» — проверка запустит программу с этим вводом, а ты можешь вписать свои значения. Первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
-function checkCode(){
-  var c=document.getElementById('code').value;
-  var r=document.getElementById('result');
-  var need=['#include','int main()','int square','void printSquare','return','printSquare(7)','cout'];
-  var missing=[];
-  for(var i=0;i&lt;need.length;i++){if(c.indexOf(need[i])===-1)missing.push(need[i]);}
-  r.style.display='block';
-  if(missing.length===0){
-    r.className='ok';
-    r.textContent='Отлично! Функция объявлена, вызвана и возвращает значение. Урок пройден!';
-  }else{
-    r.className='err';
-    r.textContent='Пока не то. Проверь: '+missing.join(', ');
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Первый квадрат',desc:'Напиши функцию <code>int square(int x)</code>, возвращающую квадрат числа. В <code>main</code> прочитай целое число и выведи его квадрат. В проверке ввод: <code>7</code>.',
+  stdin:'7',
+  starter:'#include &lt;iostream&gt;\n\n// объяви функцию square здесь\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // вызови square и выведи результат\n    return 0;\n}',
+  expected:'49',
+  solution:'#include &lt;iostream&gt;\n\nint square(int x) {\n    return x * x;\n}\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    std::cout &lt;&lt; square(n) &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Приветствие функцией',desc:'Напиши <code>void</code>-функцию <code>greet(std::string name)</code>, которая печатает <code>Привет, Alice!</code> (имя — параметр). В <code>main</code> прочитай имя и вызови функцию. В проверке ввод: <code>Alice</code>.',
+  stdin:'Alice',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\n// объяви greet здесь\n\nint main() {\n    std::string name;\n    std::cin &gt;&gt; name;\n    // вызови greet\n    return 0;\n}',
+  expected:'Привет, Alice!',
+  solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nvoid greet(std::string name) {\n    std::cout &lt;&lt; "Привет, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;\n}\n\nint main() {\n    std::string name;\n    std::cin &gt;&gt; name;\n    greet(name);\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Максимум из двух',desc:'Напиши функцию <code>int max2(int a, int b)</code>, возвращающую большее из двух чисел. В <code>main</code> прочитай два числа через пробел и выведи максимум. Тернарный оператор <code>a &gt; b ? a : b</code> — твой друг. В проверке ввод: <code>12 7</code>.',
+  stdin:'12 7',
+  starter:'#include &lt;iostream&gt;\n\n// объяви max2 здесь\n\nint main() {\n    int a, b;\n    std::cin &gt;&gt; a &gt;&gt; b;\n    // выведи максимум\n    return 0;\n}',
+  expected:'12',
+  solution:'#include &lt;iostream&gt;\n\nint max2(int a, int b) {\n    return a &gt; b ? a : b;\n}\n\nint main() {\n    int a, b;\n    std::cin &gt;&gt; a &gt;&gt; b;\n    std::cout &lt;&lt; max2(a, b) &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Площадь и периметр',desc:'Напиши две функции: <code>area(int w, int h)</code> и <code>perimeter(int w, int h)</code> — площадь и периметр прямоугольника. В <code>main</code> прочитай два числа и выведи в формате <code>S: 12, P: 14</code> для ввода <code>3 4</code>. В проверке ввод: <code>3 4</code>.',
+  stdin:'3 4',
+  starter:'#include &lt;iostream&gt;\n\n// объяви area и perimeter здесь\n\nint main() {\n    int w, h;\n    std::cin &gt;&gt; w &gt;&gt; h;\n    // выведи S и P\n    return 0;\n}',
+  expected:'S: 12, P: 14',
+  solution:'#include &lt;iostream&gt;\n\nint area(int w, int h) {\n    return w * h;\n}\n\nint perimeter(int w, int h) {\n    return 2 * (w + h);\n}\n\nint main() {\n    int w, h;\n    std::cin &gt;&gt; w &gt;&gt; h;\n    std::cout &lt;&lt; "S: " &lt;&lt; area(w, h) &lt;&lt; ", P: " &lt;&lt; perimeter(w, h) &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Чётность функцией',desc:'Напиши функцию <code>bool isEven(int n)</code>, возвращающую <code>true</code> для чётных чисел. В <code>main</code> прочитай число и выведи <code>Чётное</code> или <code>Нечётное</code>, используя функцию в условии. В проверке ввод: <code>14</code>.',
+  stdin:'14',
+  starter:'#include &lt;iostream&gt;\n\n// объяви isEven здесь\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // используй isEven в if\n    return 0;\n}',
+  expected:'Чётное',
+  solution:'#include &lt;iostream&gt;\n\nbool isEven(int n) {\n    return n % 2 == 0;\n}\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    if (isEven(n)) {\n        std::cout &lt;&lt; "Чётное" &lt;&lt; std::endl;\n    } else {\n        std::cout &lt;&lt; "Нечётное" &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Функция внутри функции',desc:'Напиши функцию <code>int sumDigits(int n)</code> — сумму цифр числа (приём из урока 4: <code>n % 10</code> и <code>n /= 10</code> в цикле). В <code>main</code> прочитай число и выведи сумму цифр. В проверке ввод: <code>405</code>.',
+  stdin:'405',
+  starter:'#include &lt;iostream&gt;\n\n// объяви sumDigits здесь\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // выведи сумму цифр\n    return 0;\n}',
+  expected:'9',
+  solution:'#include &lt;iostream&gt;\n\nint sumDigits(int n) {\n    int sum = 0;\n    while (n &gt; 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    return sum;\n}\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    std::cout &lt;&lt; sumDigits(n) &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Совершенное число',desc:'Напиши функцию <code>bool isPerfect(int n)</code> — проверяет, равно ли число сумме своих делителей, меньших его самого (например, 6 = 1 + 2 + 3). В <code>main</code> прочитай число и выведи <code>Да</code> или <code>Нет</code>. Понадобится цикл с суммой делителей. В проверке ввод: <code>28</code>.',
+  stdin:'28',
+  starter:'#include &lt;iostream&gt;\n\n// объяви isPerfect здесь\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // используй isPerfect\n    return 0;\n}',
+  expected:'Да',
+  solution:'#include &lt;iostream&gt;\n\nbool isPerfect(int n) {\n    int sum = 0;\n    for (int i = 1; i &lt; n; i++) {\n        if (n % i == 0) sum += i;\n    }\n    return sum == n;\n}\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    std::cout &lt;&lt; (isPerfect(n) ? "Да" : "Нет") &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Счётчик вызовов',desc:'Напиши <code>void</code>-функцию <code>tick()</code>, которая при каждом вызове печатает <code>тик N</code>, где N — номер вызова (1, 2, 3…). В <code>main</code> прочитай число <code>k</code> и вызови <code>tick()</code> ровно <code>k</code> раз. Счётчик храни в переменной в <code>main</code> и передавай параметром: <code>void tick(int n)</code>. В проверке ввод: <code>4</code>.',
+  stdin:'4',
+  starter:'#include &lt;iostream&gt;\n\n// объяви tick(int n) здесь\n\nint main() {\n    int k;\n    std::cin &gt;&gt; k;\n    // вызови tick в цикле k раз\n    return 0;\n}',
+  expected:'тик 1\nтик 2\nтик 3\nтик 4',
+  solution:'#include &lt;iostream&gt;\n\nvoid tick(int n) {\n    std::cout &lt;&lt; "тик " &lt;&lt; n &lt;&lt; std::endl;\n}\n\nint main() {\n    int k;\n    std::cin &gt;&gt; k;\n    for (int i = 1; i &lt;= k; i++) {\n        tick(i);\n    }\n    return 0;\n}'}
+];
+
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
   }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  var inputRow = (t.stdin !== undefined)
+    ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
+    : '';
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' + inputRow +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
+  var inpEl = document.getElementById('curIn');
+  var iv = inpEl ? inpEl.value : '';
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning', stdin: iv})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    if (po.replace(/\s+$/, '') === task.expected) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+    }
+  }).catch(function() {
+    fallbackCheck(code, out);
+  });
 }
 </script>
 </body>
