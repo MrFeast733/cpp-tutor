@@ -22,12 +22,18 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 #themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
 #themeMenuList button:hover{background:var(--panel)}
 #themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
-.hero{max-width:900px;margin:0 auto;padding:64px 5% 40px;text-align:center}
-.hero h1{font-size:2.4em;margin-bottom:14px;line-height:1.25}
-.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:1.1em;max-width:640px;margin:0 auto 28px}
-.hero .codehint{display:inline-block;background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-family:Consolas,monospace;font-size:.95em;color:#d4d4dc;margin-bottom:28px}
+.hero{max-width:900px;margin:0 auto;padding:72px 5% 48px;text-align:center}
+.hero .badge{display:inline-block;font-size:.85em;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:6px 18px;margin-bottom:26px;background:var(--panel)}
+.hero h1{font-size:2.6em;margin-bottom:18px;line-height:1.25}
+.hero h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1em;max-width:620px;margin:0 auto 30px}
 .btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:12px 32px;border-radius:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:1em}
+.how{max-width:900px;margin:0 auto;padding:20px 5% 30px}
+.how h2{color:var(--accent);font-size:1.4em;margin-bottom:18px}
+.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.howcard{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:20px}
+.howcard h3{font-size:1.05em;margin-bottom:10px}
+.howcard p{color:var(--muted);font-size:.92em}
 .wrap{max-width:900px;margin:0 auto;padding:10px 5% 50px}
 h2.sec{margin:30px 0 16px;color:var(--accent);font-size:1.4em}
 .lessons{display:grid;gap:12px}
@@ -47,17 +53,26 @@ h2.sec{margin:30px 0 16px;color:var(--accent);font-size:1.4em}
 .about li{margin:6px 0}
 .about li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:760px){.howgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Интерактивный курс</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 
 <div class="hero">
-<h1>Учись <span>C++</span> с нуля — по-настоящему</h1>
-<p>Теория короткими порциями, 8 задач в каждом уроке, а код компилируется и запускается прямо на странице. Ничего устанавливать не нужно.</p>
-<div class="codehint">#include &lt;iostream&gt;<br><br>int main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; "Hello, world!" &lt;&lt; std::endl;<br>&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>}</div>
-<br>
-<a class="btn" href="lesson01.html">Начать урок 1 →</a>
+<div class="badge">Бесплатно · Без регистрации · Прямо в браузере</div>
+<h1>Учи C++ так, как он работает:<span>код, а не слова</span></h1>
+<p>Читаешь короткую теорию — сразу пишешь код на странице — получаешь проверку и разбор ошибок. Без установки компилятора, без регистрации, бесплатно.</p>
+<a class="btn" href="lesson01.html">Начать первый урок →</a>
+</div>
+
+<div class="how">
+<h2>Как это работает</h2>
+<div class="howgrid">
+<div class="howcard"><h3>1. Теория за 5 минут</h3><p>Коротко и по делу, с разбором каждой строчки кода — без «воды» и лишних терминов.</p></div>
+<div class="howcard"><h3>2. Практика сразу</h3><p>Задачу пишешь прямо в редакторе на странице. Компилятор всегда под рукой.</p></div>
+<div class="howcard"><h3>3. Обратная связь</h3><p>Проверка на скрытых тестах и объяснение типичных ошибок новичков.</p></div>
+</div>
 </div>
 
 <div class="wrap">
