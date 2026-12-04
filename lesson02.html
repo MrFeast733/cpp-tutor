@@ -12,20 +12,22 @@ body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2
 body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;backdrop-filter:blur(8px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
 .fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
 #themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
 #themeMenu{position:relative;display:inline-block}
-#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:50;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 #themeMenu.open #themeMenuList{display:block}
 #themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
 #themeMenuList button:hover{background:var(--panel)}
 #themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1180px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
+h3{margin:18px 0 8px;color:var(--accent2)}
 pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
 code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
 pre code,textarea{color:#d4d4dc}
@@ -34,9 +36,18 @@ li{margin:8px 0 8px 18px}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
 th{color:var(--accent);background:var(--panel)}
-.task{border:1px solid var(--border);border-radius:14px;padding:6px 18px 18px;margin:22px 0;background:var(--panel)}
-.tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;margin-top:14px;background:var(--panel)}
-textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:150px;resize:vertical}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
 .btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
 .btn:disabled{opacity:.5;cursor:wait}
 .result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
@@ -48,12 +59,17 @@ summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
 <header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 2</p>
 <div class="lesson">
+<div class="theory">
 <h1>Переменные и типы данных</h1>
 
 <h2>Минимальная теория</h2>
@@ -74,28 +90,53 @@ footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 
 <h2>Шпаргалка типов</h2>
 <table>
-<tr><th>Тип</th><th>Что хранит</th><th>Пример</th></tr>
-<tr><td><code>int</code></td><td>целые числа</td><td><code>-5, 0, 42</code></td></tr>
-<tr><td><code>double</code></td><td>дробные числа</td><td><code>3.14, -0.5</code></td></tr>
-<tr><td><code>char</code></td><td>один символ</td><td><code>'a', 'B'</code></td></tr>
-<tr><td><code>bool</code></td><td>истина/ложь</td><td><code>true, false</code></td></tr>
-<tr><td><code>long long</code></td><td>очень большие целые</td><td><code>9000000000</code></td></tr>
-<tr><td><code>std::string</code></td><td>текст любой длины</td><td><code>"Привет"</code></td></tr>
+<tr><th>Тип</th><th>Что хранит</th><th>Пример</th><th>Размер (типично)</th></tr>
+<tr><td><code>int</code></td><td>целые числа</td><td><code>-5, 0, 42</code></td><td>4 байта</td></tr>
+<tr><td><code>double</code></td><td>дробные числа</td><td><code>3.14, -0.5</code></td><td>8 байт</td></tr>
+<tr><td><code>char</code></td><td>один символ</td><td><code>'a', 'B'</code></td><td>1 байт</td></tr>
+<tr><td><code>bool</code></td><td>истина/ложь</td><td><code>true, false</code></td><td>1 байт</td></tr>
+<tr><td><code>long long</code></td><td>очень большие целые</td><td><code>9000000000</code></td><td>8 байт</td></tr>
+<tr><td><code>std::string</code></td><td>текст любой длины</td><td><code>"Привет"</code></td><td>зависит от длины</td></tr>
 </table>
+<p style="color:var(--muted);font-size:.92em">Точные размеры зависят от платформы, но на современных компьютерах почти всегда так. Проверить можно оператором <code>sizeof(int)</code> — он вернёт размер в байтах.</p>
 
-<h2>Что важно понимать</h2>
+<h2>Объявление и инициализация</h2>
+<p>Создать переменную можно разными способами — все они допустимы:</p>
+<pre><code><span class="tp">int</span> a = 5;        <span class="cm">// классика: создаём и сразу задаём значение</span>
+<span class="tp">int</span> b(10);       <span class="cm">// то же самое, другой синтаксис</span>
+<span class="tp">int</span> c{15};       <span class="cm">// современный стиль C++11; защита от сужающих преобразований</span>
+
+<span class="tp">int</span> x, y, z;     <span class="cm">// три переменные одним объявлением — но без значений!</span></code></pre>
+<div class="note"><b>Правило хорошего тона:</b> объявляй переменную в тот момент, когда ей есть что присвоить. «Пустая» <code>int x;</code> содержит случайный мусор из памяти — использование такого значения до присваивания приводит к непредсказуемым результатам, и ловить такие баги труднее всего.</div>
+
+<h2>Арифметика: что важно понимать</h2>
 <ul>
-<li><b>Инициализация сразу.</b> <code>int x;</code> создаёт коробку со «случайным мусором» внутри. <code>int x = 5;</code> — правильная привычка.</li>
-<li><b>Имена:</b> латиница, цифры, подчёркивание; с цифры начинать нельзя. Регистр важен: <code>age</code> и <code>Age</code> — разные переменные.</li>
 <li><b>Целочисленное деление:</b> <code>7 / 2</code> даст <code>3</code> (дробная часть отбрасывается!), а <code>7 % 2</code> — остаток <code>1</code>. Хочешь честное деление — хоть один операнд должен быть дробным: <code>7.0 / 2</code> даст <code>3.5</code>.</li>
-<li><b>char — это тоже число.</b> Каждому символу соответствует код: можно писать <code>char c = 'A' + 1;</code> — получится <code>'B'</code>.</li>
-<li><b>Вывод переменных:</b> текст в кавычках, переменные без: <code>std::cout &lt;&lt; "Age: " &lt;&lt; age;</code></li>
+<li><b>Оператор <code>%</code></b> работает только с целыми числами. Полезен, например, для проверки чётности: <code>n % 2 == 0</code> значит «число чётное».</li>
+<li><b>Порядок действий</b> как в математике: сначала <code>*</code>, <code>/</code>, <code>%</code>, потом <code>+</code>, <code>-</code>. Скобки перекрывают всё: <code>(2 + 3) * 4</code> даст <code>20</code>, а без скобок — <code>14</code>.</li>
+<li><b>Сокращённые записи:</b> <code>a += 5</code> то же, что <code>a = a + 5</code>. Аналогично <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>. Инкремент <code>a++</code> — «увеличить на 1».</li>
+<li><b>Переполнение:</b> <code>int</code> вмещает примерно ±2 млрд. Если результат не влезает, значение «заворачивается» — например, <code>2000000000 + 2000000000</code> для <code>int</code> даст отрицательное число. Для больших вычислений — <code>long long</code> (примерно ±9,2 квинллиона).</li>
 </ul>
 
-<h2>Практика — 8 задач</h2>
-<p style="color:var(--muted)">Код запускается на удалённом сервере с компилятором GCC: первое нажатие занимает 5–15 секунд. Проверка сравнивает <b>настоящий вывод</b> твоей программы с образцом.</p>
+<h2>Приведение типов</h2>
+<p>Когда в выражении встречаются разные типы, компилятор сам приводит их к «старшему» — это называется <b>неявным преобразованием</b>. Оно удобно, но коварно:</p>
+<pre><code><span class="tp">int</span> a = 7;
+<span class="tp">double</span> d = a / 2;      <span class="cm">// 3.0 — деление уже произошло на ЦЕЛЫХ!</span>
+<span class="tp">double</span> ok = a / 2.0;   <span class="cm">// 3.5 — второй операнд дробный, делим честно</span>
+<span class="tp">double</span> ok2 = <span class="kw">static_cast</span>&lt;<span class="tp">double</span>&gt;(a) / 2; <span class="cm">// 3.5 — явное приведение</span></code></pre>
+<div class="note"><b>Запомни:</b> приведение типа к результату «после факта» ничего не исправляет — важно, в каком типе произошло само деление. Явный <code>static_cast&lt;double&gt;(x)</code> — самый честный способ сказать компилятору: «дели как дробь».</div>
 
-<div id="tasks"></div>
+<h2>const и auto</h2>
+<ul>
+<li><b><code>const</code></b> — обещание «эта переменная не изменится»: <code>const double PI = 3.14159;</code>. Попытка записать в константу новое значение — ошибка компиляции. Это защита от собственных опечаток.</li>
+<li><b><code>auto</code></b> — просим компилятор вывести тип сам: <code>auto n = 42;</code> (будет <code>int</code>), <code>auto pi = 3.14;</code> (будет <code>double</code>). Тип определяется по правой части, поэтому инициализация обязательна — <code>auto x;</code> не скомпилируется.</li>
+</ul>
+
+<h2>Превью: ввод с клавиатуры</h2>
+<p>Пока наши программы выводят то, что зашито в коде. Но уже на следующем уроке появится <code>std::cin</code> — возможность считывать данные от пользователя:</p>
+<pre><code><span class="tp">int</span> n;
+std::cin &gt;&gt; n;   <span class="cm">// ждём, пока пользователь введёт число</span></code></pre>
+<p style="color:var(--muted);font-size:.92em">В наших задачах ввод пока не используется — проверка запускает программу без пользовательского ввода. Но помнить про <code>cin</code> полезно уже сейчас.</p>
 
 <h2>Типичные ошибки</h2>
 <ul>
@@ -103,64 +144,82 @@ footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 <li><b>Одинарные кавычки для строки:</b> одиночные — только для одного символа.</li>
 <li><b>Запятая вместо точки в дробях:</b> <code>4,5</code> — это два числа; правильно <code>4.5</code>.</li>
 <li><b>Целочисленное деление там, где ждали дробь:</b> <code>double avg = (a + b) / 2;</code> с целыми <code>a, b</code> обрежет дробную часть. Дели на <code>2.0</code>.</li>
-<li><b>Переполнение:</b> <code>int</code> вмещает примерно ±2 млрд. Для больших чисел — <code>long long</code>.</li>
+<li><b>Переопределение имени:</b> две переменные с одним именем в одной области — ошибка. Регистр важен: <code>age</code> и <code>Age</code> — разные имена.</li>
 </ul>
 
 <p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
 </div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">Выбери задачу — редактор откроется прямо здесь. Код запускается на удалённом сервере с GCC, первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
 <script>
 var TASKS = [
- {tag:'Задача 1 · лёгкая',cls:'easy',title:'Знакомство',desc:'Объяви переменную <code>int age = 25;</code> и выведи в формате <code>Age: 25</code>.',
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Знакомство',desc:'Объяви переменную <code>int age = 25;</code> и выведи в формате <code>Age: 25</code>.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    int age = 25;\n    // выведи возраст\n    return 0;\n}',
   expected:'Age: 25',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    int age = 25;\n    std::cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 2 · лёгкая',cls:'easy',title:'Строка в действии',desc:'Объяви <code>std::string lang = "C++";</code> и выведи <code>Hello, C++!</code> — используя переменную, а не вписывая текст напрямую.',
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Строка в действии',desc:'Объяви <code>std::string lang = "C++";</code> и выведи <code>Hello, C++!</code> — используя переменную, а не вписывая текст напрямую.',
   starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string lang = "C++";\n    // выведи приветствие через переменную\n    return 0;\n}',
   expected:'Hello, C++!',
   solution:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    std::string lang = "C++";\n    std::cout &lt;&lt; "Hello, " &lt;&lt; lang &lt;&lt; "!" &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 3 · средняя',cls:'med',title:'Сумма двух чисел',desc:'Даны <code>int a = 5;</code> и <code>int b = 7;</code>. Выведи в формате <code>5 + 7 = 12</code> — числа и сумму нужно брать из переменных, не вписывая значения руками.',
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Сумма двух чисел',desc:'Даны <code>int a = 5;</code> и <code>int b = 7;</code>. Выведи в формате <code>5 + 7 = 12</code> — числа и сумму нужно брать из переменных, не вписывая значения руками.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    int a = 5;\n    int b = 7;\n    // выведи выражение и сумму\n    return 0;\n}',
   expected:'5 + 7 = 12',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    int a = 5;\n    int b = 7;\n    std::cout &lt;&lt; a &lt;&lt; " + " &lt;&lt; b &lt;&lt; " = " &lt;&lt; a + b &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 4 · средняя',cls:'med',title:'Дроби считаются',desc:'Даны <code>double a = 2.5;</code> и <code>double b = 4.0;</code>. Выведи их произведение в формате <code>Product: 10</code>.',
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Дроби считаются',desc:'Даны <code>double a = 2.5;</code> и <code>double b = 4.0;</code>. Выведи их произведение в формате <code>Product: 10</code>.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    double a = 2.5;\n    double b = 4.0;\n    // выведи произведение\n    return 0;\n}',
   expected:'Product: 10',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    double a = 2.5;\n    double b = 4.0;\n    std::cout &lt;&lt; "Product: " &lt;&lt; a * b &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 5 · средняя',cls:'med',title:'Символьная арифметика',desc:'Дан <code>char letter = \'B\';</code>. Воспользуйся тем, что char — это число, и выведи следующий символ алфавита в формате <code>Next: C</code>. Подсказка: <code>letter + 1</code>.',
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Символьная арифметика',desc:'Дан <code>char letter = \'B\';</code>. Воспользуйся тем, что char — это число, и выведи следующий символ алфавита в формате <code>Next: C</code>. Подсказка: <code>letter + 1</code>.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    char letter = \'B\';\n    // получи следующий символ и выведи\n    return 0;\n}',
   expected:'Next: C',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    char letter = \'B\';\n    char next = letter + 1;\n    std::cout &lt;&lt; "Next: " &lt;&lt; next &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 6 · средняя',cls:'med',title:'Обмен значениями',desc:'Даны <code>int a = 1;</code> и <code>int b = 2;</code>. Поменяй их значения местами через третью переменную и выведи результат: <code>a = 2, b = 1</code>.',
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Обмен значениями',desc:'Даны <code>int a = 1;</code> и <code>int b = 2;</code>. Поменяй их значения местами через третью переменную и выведи результат: <code>a = 2, b = 1</code>.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    int a = 1;\n    int b = 2;\n    // поменяй значения местами\n    // выведи результат\n    return 0;\n}',
   expected:'a = 2, b = 1',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    int a = 1;\n    int b = 2;\n    int tmp = a;\n    a = b;\n    b = tmp;\n    std::cout &lt;&lt; "a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 7 · сложная',cls:'hard',title:'Средний балл',desc:'Даны четыре оценки: <code>3, 4, 5, 6</code>. Найди средний балл и выведи <code>Average: 4.5</code>. Ловушка в том, что обычное деление <code>/</code> на целых числах отбрасывает дробную часть — тут придётся вспомнить про <code>2.0</code> из теории.',
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Средний балл',desc:'Даны четыре оценки: <code>3, 4, 5, 6</code>. Найди средний балл и выведи <code>Average: 4.5</code>. Ловушка в том, что обычное деление <code>/</code> на целых числах отбрасывает дробную часть — вспомни раздел про приведение типов.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    int s1 = 3, s2 = 4, s3 = 5, s4 = 6;\n    // найди средний балл и выведи\n    return 0;\n}',
   expected:'Average: 4.5',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    int s1 = 3, s2 = 4, s3 = 5, s4 = 6;\n    double avg = (s1 + s2 + s3 + s4) / 4.0;\n    std::cout &lt;&lt; "Average: " &lt;&lt; avg &lt;&lt; std::endl;\n    return 0;\n}'},
- {tag:'Задача 8 · сложная',cls:'hard',title:'Три лица деления',desc:'Даны <code>int x = 7;</code> и <code>int y = 2;</code>. В одной программе выведи через пробел: целую часть деления, остаток и честное дробное частное — в формате <code>3 1 3.5</code>. Понадобятся <code>/</code>, <code>%</code> и приведение к <code>double</code>.',
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Три лица деления',desc:'Даны <code>int x = 7;</code> и <code>int y = 2;</code>. В одной программе выведи через пробел: целую часть деления, остаток и честное дробное частное — в формате <code>3 1 3.5</code>. Понадобятся <code>/</code>, <code>%</code> и приведение к <code>double</code>.',
   starter:'#include &lt;iostream&gt;\n\nint main() {\n    int x = 7;\n    int y = 2;\n    // выведи целую часть, остаток и дробное частное\n    return 0;\n}',
   expected:'3 1 3.5',
   solution:'#include &lt;iostream&gt;\n\nint main() {\n    int x = 7;\n    int y = 2;\n    std::cout &lt;&lt; x / y &lt;&lt; " " &lt;&lt; x % y &lt;&lt; " " &lt;&lt; (double)x / y &lt;&lt; std::endl;\n    return 0;\n}'}
 ];
 
-(function buildTasks(){
-  var box = document.getElementById('tasks');
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
   for (var i = 0; i < TASKS.length; i++) {
-    var t = TASKS[i];
-    var id = 't' + (i + 1);
-    var div = document.createElement('div');
-    div.className = 'task';
-    div.innerHTML = '<span class="tag ' + t.cls + '">' + t.tag + '</span>' +
-      '<h2>' + t.title + '</h2><p>' + t.desc + '</p>' +
-      '<div class="editor-wrap"><textarea id="' + id + '" spellcheck="false">' + t.starter + '</textarea>' +
-      '<button class="btn" onclick="runTask(\'' + id + '\')">Запустить</button>' +
-      '<div id="out-' + id + '" class="result"></div></div>' +
-      '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
-    box.appendChild(div);
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
   }
+  openTask(0);
 })();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
 
 var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
 function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
@@ -192,7 +251,7 @@ function fontStep(d){
   }catch(e){}
 })();
 
-function fallbackCheck(code, id, out) {
+function fallbackCheck(code, out) {
   var need = ['#include', 'int main()', 'cout'];
   var missing = [];
   for (var i = 0; i < need.length; i++) {
@@ -207,10 +266,10 @@ function fallbackCheck(code, id, out) {
   }
 }
 
-function runTask(id) {
-  var code = document.getElementById(id).value;
-  var out = document.getElementById('out-' + id);
-  var task = TASKS[parseInt(id.slice(1), 10) - 1];
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
   out.style.display = 'block';
   out.className = 'loading';
   out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
@@ -237,7 +296,7 @@ function runTask(id) {
       out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
     }
   }).catch(function() {
-    fallbackCheck(code, id, out);
+    fallbackCheck(code, out);
   });
 }
 </script>
