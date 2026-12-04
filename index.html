@@ -31,8 +31,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .wrap{max-width:900px;margin:0 auto;padding:10px 5% 50px}
 h2.sec{margin:30px 0 16px;color:var(--accent);font-size:1.4em}
 .lessons{display:grid;gap:12px}
-.lesson-card{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:18px 22px;background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;cursor:pointer}
-.lesson-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.lesson-card{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:18px 22px;background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .2s}
+.lesson-card:hover{border-color:var(--accent)}
 .lesson-card .num{font-weight:700;color:var(--accent);font-size:1.1em;min-width:44px}
 .lesson-card .body{flex:1}
 .lesson-card .title{font-weight:700;font-size:1.05em}
@@ -40,7 +40,7 @@ h2.sec{margin:30px 0 16px;color:var(--accent);font-size:1.4em}
 .lesson-card .state{font-size:.78em;padding:4px 12px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
 .lesson-card .state.done{color:#0b0e17;background:var(--grad);border:none;font-weight:700}
 .lesson-card.locked{opacity:.55;cursor:default}
-.lesson-card.locked:hover{border-color:var(--border);transform:none}
+.lesson-card.locked:hover{border-color:var(--border)}
 .about{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:20px 24px;margin-top:34px}
 .about h3{color:var(--accent2);margin-bottom:10px}
 .about ul{margin-left:18px}
@@ -80,11 +80,11 @@ var LESSONS=[
  {n:1,title:'Первая программа',desc:'Структура программы, cout, комментарии, escape-последовательности',href:'lesson01.html',done:true},
  {n:2,title:'Переменные и типы данных',desc:'int, double, char, bool, string; арифметика и приведение типов',href:'lesson02.html',done:true},
  {n:3,title:'Условия и ветвления',desc:'if / else / else if, сравнения, логические операторы, cin',href:'lesson03.html',done:true},
- {n:4,title:'Циклы',desc:'while и for, накопление сумм, таблицы, простые алгоритмы',href:'lesson04.html',done:false},
- {n:5,title:'Функции',desc:'Объявление, параметры, return, область видимости',href:'lesson05.html',done:false},
- {n:6,title:'Массивы и векторы',desc:'std::vector, перебор элементов, поиск максимума и минимума',href:'lesson06.html',done:false},
- {n:7,title:'Строки в действии',desc:'Чтение строк, длина, посимвольная обработка, конкатенация',href:'lesson07.html',done:false},
- {n:8,title:'Итоговый проект',desc:'Собираем всё изученное в одну программу: угадай число',href:'lesson08.html',done:false}
+ {n:4,title:'Циклы',desc:'while и for, накопление сумм, таблицы, простые алгоритмы',href:'',done:false},
+ {n:5,title:'Функции',desc:'Объявление, параметры, return, область видимости',href:'',done:false},
+ {n:6,title:'Массивы и векторы',desc:'std::vector, перебор элементов, поиск максимума и минимума',href:'',done:false},
+ {n:7,title:'Строки в действии',desc:'Чтение строк, длина, посимвольная обработка, конкатенация',href:'',done:false},
+ {n:8,title:'Итоговый проект',desc:'Собираем всё изученное в одну программу: угадай число',href:'',done:false}
 ];
 
 (function buildLessons(){
@@ -94,7 +94,7 @@ var LESSONS=[
     var card=document.createElement(L.done?'a':'div');
     card.className='lesson-card'+(L.done?'':' locked');
     if(L.done){card.href=L.href;}
-    card.innerHTML='<span class="num">'+String(L.n).padStart(2,'0')+'</span>'+
+    card.innerHTML='<span class="num">'+L.n+'</span>'+
       '<span class="body"><span class="title">'+L.title+'</span><br><span class="desc">'+L.desc+'</span></span>'+
       '<span class="state '+(L.done?'done':'')+'">'+(L.done?'Открыт':'В разработке')+'</span>';
     box.appendChild(card);
