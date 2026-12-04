@@ -15,19 +15,13 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-se
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
 .fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
-#themeSel{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:.9em}
-#themeSel option{color:#1a2138;background:#ffffff}
-body.green #themeSel option{background:#0d1f18;color:#e2f5ea}
-body.pink #themeSel option{background:#221321;color:#f7e8f3}
-body.orange #themeSel option{background:#241a10;color:#f8ede2}
-body.light #themeSel option{background:#ffffff;color:#1a2138}
-body:not(.light):not(.green):not(.pink):not(.orange) #themeSel option{background:#16161f;color:#d4d4dc}
-#themeSel option:checked{background:var(--accent2);color:#0b0e17}
-body.green #themeSel option{background:#0d1f18;color:#e2f5ea}
-body.pink #themeSel option{background:#221321;color:#f7e8f3}
-body.orange #themeSel option{background:#241a10;color:#f8ede2}
-body.light #themeSel option{background:#ffffff;color:#1a2138}
-body:not(.light):not(.green):not(.pink):not(.orange) #themeSel option{background:#16161f;color:#d4d4dc}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:50;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
 .lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
 h1{margin-bottom:16px;font-size:1.7em}
@@ -57,7 +51,7 @@ footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><select id="themeSel" onchange="setTheme(this.value)"><option value="dark">🌙 Тёмная</option><option value="light">☀️ Светлая</option><option value="green">🌿 Зелёная</option><option value="pink">🌸 Розовая</option><option value="orange">🌅 Оранжевая</option></select></span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 2</p>
 <div class="lesson">
 <h1>Переменные и типы данных</h1>
@@ -168,13 +162,20 @@ var TASKS = [
   }
 })();
 
-function setTheme(t){
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
   var themes=['light','green','pink','orange'];
   for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
   if(t!=='dark'){document.body.classList.add(t);}
-  document.getElementById('themeSel').value=t;
-  try{localStorage.setItem('cppTutorTheme',t);}catch(e){}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
 }
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
 function fontStep(d){
   var cur=parseInt(document.body.style.fontSize,10)||100;
   var next=Math.min(140,Math.max(85,cur+d*10));
@@ -185,8 +186,7 @@ function fontStep(d){
   try{
     var t=localStorage.getItem('cppTutorTheme');
     if(t&&t!=='dark'){document.body.classList.add(t);}
-    var sel=document.getElementById('themeSel');
-    sel.value=t||'dark';
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
     var f=localStorage.getItem('cppTutorFont');
     if(f){document.body.style.fontSize=f+'%';}
   }catch(e){}
