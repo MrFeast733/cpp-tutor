@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Урок 2. Переменные и типы данных — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75)}
-body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:1em}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeSel{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:.9em}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
 .lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
 h1{margin-bottom:16px;font-size:1.7em}
@@ -45,7 +49,7 @@ footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8 · базовый трек</span><button id="themeBtn" onclick="toggleTheme()">🌙</button></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 2 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><select id="themeSel" onchange="setTheme(this.value)"><option value="dark">🌙 Тёмная</option><option value="light">☀️ Светлая</option><option value="green">🌿 Зелёная</option><option value="pink">🌸 Розовая</option><option value="orange">🌅 Оранжевая</option></select></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 2</p>
 <div class="lesson">
 <h1>Переменные и типы данных</h1>
@@ -148,21 +152,36 @@ var TASKS = [
     div.className = 'task';
     div.innerHTML = '<span class="tag ' + t.cls + '">' + t.tag + '</span>' +
       '<h2>' + t.title + '</h2><p>' + t.desc + '</p>' +
-      '<div class="editor-wrap"><textarea id="' + id + '" spellcheck="false">' + t.starter.replace(/&lt;/g,'&lt;') + '</textarea>' +
+      '<div class="editor-wrap"><textarea id="' + id + '" spellcheck="false">' + t.starter + '</textarea>' +
       '<button class="btn" onclick="runTask(\'' + id + '\')">Запустить</button>' +
       '<div id="out-' + id + '" class="result"></div></div>' +
-      '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/</g,'&lt;') + '</code></pre></details>';
+      '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<') .replace(/</g,'&lt;') + '</code></pre></details>';
     box.appendChild(div);
   }
 })();
 
-function toggleTheme(){
-  var light = document.body.classList.toggle('light');
-  document.getElementById('themeBtn').textContent = light ? '☀️' : '🌙';
-  try { localStorage.setItem('cppTutorTheme', light ? 'light' : 'dark'); } catch(e) {}
+function setTheme(t){
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeSel').value=t;
+  try{localStorage.setItem('cppTutorTheme',t);}catch(e){}
 }
-(function initTheme(){
-  try { if (localStorage.getItem('cppTutorTheme') === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '☀️'; } } catch(e) {}
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    var sel=document.getElementById('themeSel');
+    sel.value=t||'dark';
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
 })();
 
 function fallbackCheck(code, id, out) {
