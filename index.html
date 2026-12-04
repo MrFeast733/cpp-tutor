@@ -3,70 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C++ Tutor — учи C++ кодом, а не словами</title>
+<title>C++ Tutor — интерактивный курс для начинающих</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;overflow-x:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.logo{font-weight:700;font-size:1.3em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-.hero{text-align:center;padding:80px 5% 40px}
-.badge{display:inline-block;font-size:.82em;color:var(--accent);border:1px solid rgba(34,211,238,.35);padding:6px 14px;border-radius:999px;margin-bottom:20px}
-.hero h1{font-size:clamp(1.9em,5vw,2.8em);line-height:1.2;margin-bottom:16px}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:600px;margin:0 auto 28px}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:13px 30px;border-radius:10px;text-decoration:none;font-weight:700}
-section{padding:32px 5%;max-width:860px;margin:0 auto}
-h2{margin-bottom:18px;color:var(--accent)}
-.cards{display:flex;gap:16px;flex-wrap:wrap}
-.card{flex:1 1 220px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:18px}
-.card h3{margin-bottom:8px}
-.card p{color:var(--muted);font-size:.95em}
-ol.lessons{list-style:none;counter-reset:l}
-.lessons li{counter-increment:l;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;padding:13px 16px;display:flex;align-items:center;gap:12px}
-.lessons li::before{content:counter(l,decimal-leading-zero);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-family:monospace}
-.lessons a{color:var(--text);text-decoration:none}
-.lessons .soon{color:var(--muted);margin-left:auto;font-size:.8em}
-.ok{color:#34d399;margin-left:auto;font-size:.8em}
-footer{text-align:center;color:var(--muted);padding:28px 5%;font-size:.9em}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
+.hero{max-width:900px;margin:0 auto;padding:64px 5% 40px;text-align:center}
+.hero h1{font-size:2.4em;margin-bottom:14px;line-height:1.25}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1em;max-width:640px;margin:0 auto 28px}
+.hero .codehint{display:inline-block;background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-family:Consolas,monospace;font-size:.95em;color:#d4d4dc;margin-bottom:28px}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:12px 32px;border-radius:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:1em}
+.wrap{max-width:900px;margin:0 auto;padding:10px 5% 50px}
+h2.sec{margin:30px 0 16px;color:var(--accent);font-size:1.4em}
+.lessons{display:grid;gap:12px}
+.lesson-card{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:18px 22px;background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;cursor:pointer}
+.lesson-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.lesson-card .num{font-weight:700;color:var(--accent);font-size:1.1em;min-width:44px}
+.lesson-card .body{flex:1}
+.lesson-card .title{font-weight:700;font-size:1.05em}
+.lesson-card .desc{color:var(--muted);font-size:.9em}
+.lesson-card .state{font-size:.78em;padding:4px 12px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.lesson-card .state.done{color:#0b0e17;background:var(--grad);border:none;font-weight:700}
+.lesson-card.locked{opacity:.55;cursor:default}
+.lesson-card.locked:hover{border-color:var(--border);transform:none}
+.about{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:20px 24px;margin-top:34px}
+.about h3{color:var(--accent2);margin-bottom:10px}
+.about ul{margin-left:18px}
+.about li{margin:6px 0}
+.about li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
 </style>
 </head>
 <body>
-<header><span class="logo">&lt;/&gt; C++ Tutor</span><nav><a href="#lessons" style="color:var(--muted);text-decoration:none">Уроки</a></nav></header>
-<main>
-<div class="hero">
-<div class="badge">Бесплатно · Без регистрации · Прямо в браузере</div>
-<h1>Учи C++ так, как он работает:<br><span class="grad">код, а не слова</span></h1>
-<p>Читаешь короткую теорию — сразу пишешь код на странице — получаешь проверку и разбор ошибок. Без установки компилятора, без регистрации, бесплатно.</p>
-<a class="btn" href="lesson01.html">Начать первый урок →</a>
-</div>
-<section>
-<h2>Как это работает</h2>
-<div class="cards">
-<div class="card"><h3>1. Теория за 5 минут</h3><p>Коротко и по делу, с разбором каждой строчки кода — без «воды» и лишних терминов.</p></div>
-<div class="card"><h3>2. Практика сразу</h3><p>Задачу пишешь прямо в редакторе на странице. Компилятор всегда под рукой.</p></div>
-<div class="card"><h3>3. Обратная связь</h3><p>Проверка на скрытых тестах и объяснение типичных ошибок новичков.</p></div>
-</div>
-</section>
-<section id="lessons">
-<h2>Базовый трек</h2>
-<ol class="lessons">
-<li><a href="lesson01.html">Hello, World — первая программа</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson02.html">Переменные и типы данных</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson03.html">Условные операторы if / else</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson04.html">Циклы: for и while</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson05.html">Функции</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson06.html">Массивы и строки</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson07.html">Указатели — по-человечески</a><span class="ok">✓ доступен</span></li>
-<li><a href="lesson08.html">Структуры</a><span class="ok">✓ доступен</span></li>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Интерактивный курс</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 
-</ol>
-</section>
-<section>
-<h2>Почему C++</h2>
-<p style="color:var(--muted)">C++ — язык, на котором работают игровые движки, операционные системы, браузеры и высокочастотная торговля. Он требует понимать, как устроена память и компьютер в целом, — а это знание, которое останется с тобой в любом языке программирования. Начать с C++ сложнее, чем с Python, но фундамент получается прочнее.</p>
-</section>
-</main>
+<div class="hero">
+<h1>Учись <span>C++</span> с нуля — по-настоящему</h1>
+<p>Теория короткими порциями, 8 задач в каждом уроке, а код компилируется и запускается прямо на странице. Ничего устанавливать не нужно.</p>
+<div class="codehint">#include &lt;iostream&gt;<br><br>int main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; "Hello, world!" &lt;&lt; std::endl;<br>&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>}</div>
+<br>
+<a class="btn" href="lesson01.html">Начать урок 1 →</a>
+</div>
+
+<div class="wrap">
+<h2 class="sec">Программа курса</h2>
+<div class="lessons" id="lessons"></div>
+
+<div class="about">
+<h3>Как устроено обучение</h3>
+<ul>
+<li>Каждый урок — короткая теория с примерами кода и шпаргалками, без «умных» слов.</li>
+<li>Практика в боковой панели: пишешь код, жмёшь «Запустить» — он компилируется на удалённом сервере и проверяется автоматически.</li>
+<li>Застрял? У каждой задачи есть решение, но честнее сначала попробовать самому.</li>
+<li>Тему и размер шрифта можно менять — настройки запомнятся.</li>
+</ul>
+</div>
+</div>
 <footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+var LESSONS=[
+ {n:1,title:'Первая программа',desc:'Структура программы, cout, комментарии, escape-последовательности',href:'lesson01.html',done:true},
+ {n:2,title:'Переменные и типы данных',desc:'int, double, char, bool, string; арифметика и приведение типов',href:'lesson02.html',done:true},
+ {n:3,title:'Условия и ветвления',desc:'if / else / else if, сравнения, логические операторы, cin',href:'lesson03.html',done:true},
+ {n:4,title:'Циклы',desc:'while и for, накопление сумм, таблицы, простые алгоритмы',href:'lesson04.html',done:false},
+ {n:5,title:'Функции',desc:'Объявление, параметры, return, область видимости',href:'lesson05.html',done:false},
+ {n:6,title:'Массивы и векторы',desc:'std::vector, перебор элементов, поиск максимума и минимума',href:'lesson06.html',done:false},
+ {n:7,title:'Строки в действии',desc:'Чтение строк, длина, посимвольная обработка, конкатенация',href:'lesson07.html',done:false},
+ {n:8,title:'Итоговый проект',desc:'Собираем всё изученное в одну программу: угадай число',href:'lesson08.html',done:false}
+];
+
+(function buildLessons(){
+  var box=document.getElementById('lessons');
+  for(var i=0;i<LESSONS.length;i++){
+    var L=LESSONS[i];
+    var card=document.createElement(L.done?'a':'div');
+    card.className='lesson-card'+(L.done?'':' locked');
+    if(L.done){card.href=L.href;}
+    card.innerHTML='<span class="num">'+String(L.n).padStart(2,'0')+'</span>'+
+      '<span class="body"><span class="title">'+L.title+'</span><br><span class="desc">'+L.desc+'</span></span>'+
+      '<span class="state '+(L.done?'done':'')+'">'+(L.done?'Открыт':'В разработке')+'</span>';
+    box.appendChild(card);
+  }
+})();
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
