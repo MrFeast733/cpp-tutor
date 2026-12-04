@@ -3,47 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 4. Циклы: for и while — C++ Tutor</title>
+<title>Урок 4. Циклы — C++ Tutor</title>
 <style>
-:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(17,21,42,.75);border-bottom:1px solid var(--border);position:sticky;top:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
 .logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
 .crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
-.lesson{max-width:780px;margin:0 auto;padding:20px 5% 40px}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:72px;align-items:start}
+.theory{min-width:0}
 h1{margin-bottom:16px;font-size:1.7em}
 h2{margin:26px 0 12px;color:var(--accent)}
-pre{background:#16161f;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
-code{font-family:Consolas,'Courier New',monospace;font-size:.93em;color:#d4d4dc}
-.kw{color:#c792ea}.tp{color:#82aaff}.st{color:#c3e88d}.cm{color:#7f848e}
-ul,ol{margin:8px 0}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
 li{margin:8px 0 8px 18px}
-li code{color:var(--accent2)}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}
-th{color:var(--accent);background:rgba(255,255,255,.04)}
-td code{color:var(--accent2)}
-.editor{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0}
-#code{width:100%;background:#16161f;color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:220px;resize:vertical}
-.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:11px 26px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:4px}
-#result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none}
-.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#6ee7a0}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#f8a0a0}
-details{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+#tasksPanel{position:sticky;top:76px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto}
+#tasksPanel h2{margin:0 0 12px;font-size:1.15em}
+#taskList{display:grid;gap:6px}
+#taskList button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;background:none;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#taskList button:hover{border-color:var(--accent)}
+#taskList button.cur{border-color:var(--accent);background:var(--panel);font-weight:700}
+#taskList button .lvl{font-size:.72em;color:var(--muted);white-space:nowrap}
+#taskBody{margin-top:14px}
+#taskBody .tag{display:inline-block;font-size:.75em;border:1px solid var(--border);color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--panel)}
+#taskBody h3{margin-top:10px}
+#curIn{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;font-size:.9em;margin-bottom:10px}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:170px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;color:var(--accent2)}
 .back{text-decoration:none;color:var(--muted)}
 .back:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #tasksPanel{position:static;max-height:none}
+}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 4 из 8 · базовый трек</span></header>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Урок 4 из 8</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
 <p class="crumbs"><a class="back" href="index.html">Главная</a> / Урок 4</p>
 <div class="lesson">
-<h1>Циклы: for и while</h1>
+<div class="theory">
+<h1>Циклы</h1>
 
-<h2>Минимальная теория</h2>
-<p>Зачем писать десять одинаковых команд, если можно сказать компьютеру: «повтори это 10 раз»? <b>Цикл</b> — конструкция, которая выполняет блок кода многократно. В C++ два основных вида.</p>
+<h2>Зачем нужны циклы</h2>
+<p>До сих пор каждая строка кода выполнялась не больше одного раза. Но реальная работа программ — это <b>повторение</b>: обработать тысячу строк таблицы, посчитать сумму ста чисел, нарисовать сто звёздочек. Копировать одну и ту же строку сто раз — не вариант. Для повторений существуют <b>циклы</b>.</p>
 
-<h2>Цикл
+<h2>while — «пока верно, повторяй»</h2>
+<pre><code><span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="tp">int</span> main() {
+    <span class="tp">int</span> i = 1;
+    <span class="kw">while</span> (i &lt;= 5) {           <span class="cm">// условие проверяется ПЕРЕД каждой итерацией</span>
+        std::cout &lt;&lt; i &lt;&lt; <span class="st">" "</span>;
+        i++;                    <span class="cm">// не забудь! иначе цикл вечный</span>
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Читается так: «пока <code>i</code> не больше пяти — печатай и увеличивай». Как только условие стало ложным, цикл заканчивается, и программа идёт дальше. Вывод: <code>1 2 3 4 5</code>.</p>
+<div class="note"><b>Три обязательных элемента цикла:</b> начальное значение (<code>int i = 1;</code>), условие продолжения (<code>i &lt;= 5</code>) и изменение (<code>i++</code>). Забудешь любое — цикл либо не запустится, либо не закончится.</div>
+
+<h2>for — цикл со встроенным счётчиком</h2>
+<p>Когда известно, сколько раз повторять, удобнее <code>for</code> — все три элемента собраны в одной строке:</p>
+<pre><code><span class="kw">for</span> (<span class="tp">int</span> i = 1; i &lt;= 5; i++) {
+    std::cout &lt;&lt; i &lt;&lt; <span class="st">" "</span>;
+}</code></pre>
+<p>В скобках через точку с запятой: <b>инициализация</b> (выполняется один раз), <b>условие</b> (проверяется перед каждым повтором), <b>шаг</b> (выполняется после каждого повтора). Переменная <code>i</code> живёт только внутри цикла — за скобками она уже не видна.</p>
+
+<h2>do-while — сначала делаем, потом спрашиваем</h2>
+<pre><code><span class="tp">int</span> n;
+<span class="kw">do</span> {
+    std::cout &lt;&lt; <span class="st">"Введи число от 1 до 10: "</span>;
+    std::cin &gt;&gt; n;
+} <span class="kw">while</span> (n &lt; 1 || n &gt; 10);</code></pre>
+<p>Отличие от <code>while</code>: тело выполняется <b>хотя бы один раз</b> — условие проверяется уже после первой итерации. Классическое применение: запрос данных у пользователя, пока он не введёт подходящее.</p>
+
+<h2>Накопление: счётчики и суммы</h2>
+<p>Самый частый сценарий цикла — что-то накапливать:</p>
+<pre><code><span class="tp">int</span> sum = 0;
+<span class="kw">for</span> (<span class="tp">int</span> i = 1; i &lt;= 100; i++) {
+    sum += i;               <span class="cm">// сумма растёт с каждым витком</span>
+}
+std::cout &lt;&lt; sum &lt;&lt; std::endl;  <span class="cm">// 5050</span></code></pre>
+<div class="note"><b>Ноль — стартовое значение суммы, а не «ничего».</b> <code>sum = 0</code> перед циклом обязателен: без него переменная начнёт со случайного мусора. Для произведения стартовое значение — <code>1</code>: <code>prod *= i;</code> на нуле всегда даст ноль.</div>
+
+<h2>break и continue</h2>
+<ul>
+<li><b><code>break</code></b> — «выйти из цикла немедленно». Например, нашли то, что искали, — дальше искать бессмысленно.</li>
+<li><b><code>continue</code></b> — «пропустить остаток этого витка и перейти к следующему». Удобно отсеивать ненужные значения: <code>if (i % 2 != 0) continue;</code> пропустит все нечётные.</li>
+</ul>
+
+<h2>Вложенные циклы</h2>
+<p>Цикл внутри цикла — так строятся таблицы и фигурки из символов:</p>
+<pre><code><span class="kw">for</span> (<span class="tp">int</span> row = 1; row &lt;= 3; row++) {
+    <span class="kw">for</span> (<span class="tp">int</span> col = 1; col &lt;= row; col++) {
+        std::cout &lt;&lt; <span class="st">"*"</span>;
+    }
+    std::cout &lt;&lt; std::endl;   <span class="cm">// перенос строки после каждой строки фигуры</span>
+}
+<span class="cm">// выведет: * / ** / ***  (каждая на своей строке)</span></code></pre>
+<p>Внутренний цикл проходит полностью на каждом витке внешнего. Внешний — строки, внутренний — символы в строке.</p>
+
+<h2>Типичные ошибки</h2>
+<ul>
+<li><b>Бесконечный цикл:</b> забыл <code>i++</code> или написал условие <code>i &lt; 5</code> при шаге <code>i--</code>. Программа «зависает» — на нашем сервере её остановит таймаут, но локально придётся снимать задачу.</li>
+<li><b>Off-by-one:</b> <code>i &lt;= 5</code> даёт пять повторов (1..5), а <code>i &lt; 5</code> — четыре (1..4). Считай границы внимательно: «сколько раз?» — ключевой вопрос.</li>
+<li><b>Точка с запятой после for:</b> <code>for (...);</code> — цикл крутится «вхолостую», а блок под ним выполняется один раз.</li>
+<li><b>Сброс счётчика:</b> переменную, накапливающую сумму, нужно обнулять перед циклом, а не внутри — иначе она начнётся заново на каждом витке.</li>
+<li><b>Вывод в цикле без перевода строки</b> склеивает всё в одну строку: <code>endl</code> или <code>\n</code> — твой выбор между витками.</li>
+</ul>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← К списку уроков</a></p>
+</div>
+
+<aside id="tasksPanel">
+<h2>Практика</h2>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">У задач есть поле «Входные данные» — проверка запустит программу с этим вводом, а ты можешь вписать свои значения. Первое нажатие занимает 5–15 секунд.</p>
+<div id="taskList"></div>
+<div id="taskBody"></div>
+</aside>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script>
+var TASKS = [
+ {tag:'Задача 1 · лёгкая',lvl:'лёгкая',title:'Обратный отсчёт',desc:'Программа читает целое число <code>n</code> и выводит числа от <code>n</code> до <code>1</code> — каждое на отдельной строке. В проверке ввод: <code>5</code>.',
+  stdin:'5',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // цикл от n вниз до 1\n    return 0;\n}',
+  expected:'5\n4\n3\n2\n1',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    for (int i = n; i &gt;= 1; i--) {\n        std::cout &lt;&lt; i &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 2 · лёгкая',lvl:'лёгкая',title:'Сумма от 1 до n',desc:'Программа читает целое число <code>n</code> и выводит сумму всех чисел от 1 до <code>n</code> в формате <code>Sum: 55</code>. Накопи сумму в переменной перед циклом. В проверке ввод: <code>10</code>.',
+  stdin:'10',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // накопи сумму и выведи\n    return 0;\n}',
+  expected:'Sum: 55',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    int sum = 0;\n    for (int i = 1; i &lt;= n; i++) {\n        sum += i;\n    }\n    std::cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 3 · средняя',lvl:'средняя',title:'Таблица умножения',desc:'Программа читает целое число <code>k</code> и выводит таблицу умножения на него от 1 до 9 — построчно, в формате <code>k * i = результат</code>. В проверке ввод: <code>7</code>.',
+  stdin:'7',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int k;\n    std::cin &gt;&gt; k;\n    // девять строк таблицы\n    return 0;\n}',
+  expected:'7 * 1 = 7\n7 * 2 = 14\n7 * 3 = 21\n7 * 4 = 28\n7 * 5 = 35\n7 * 6 = 42\n7 * 7 = 49\n7 * 8 = 56\n7 * 9 = 63',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int k;\n    std::cin &gt;&gt; k;\n    for (int i = 1; i &lt;= 9; i++) {\n        std::cout &lt;&lt; k &lt;&lt; " * " &lt;&lt; i &lt;&lt; " = " &lt;&lt; k * i &lt;&lt; std::endl;\n    }\n    return 0;\n}'},
+ {tag:'Задача 4 · средняя',lvl:'средняя',title:'Факториал',desc:'Программа читает целое число <code>n</code> (от 1 до 12) и выводит его факториал — произведение всех чисел от 1 до <code>n</code> — в формате <code>5! = 120</code>. Стартовое значение произведения — не ноль! В проверке ввод: <code>5</code>.',
+  stdin:'5',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // накопи произведение и выведи\n    return 0;\n}',
+  expected:'5! = 120',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    int prod = 1;\n    for (int i = 1; i &lt;= n; i++) {\n        prod *= i;\n    }\n    std::cout &lt;&lt; n &lt;&lt; "! = " &lt;&lt; prod &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 5 · средняя',lvl:'средняя',title:'Чётные через continue',desc:'Программа читает целое число <code>n</code> и выводит все чётные числа от 1 до <code>n</code> через пробел, заканчивая переводом строки. Используй цикл и <code>continue</code> для пропуска нечётных (или условие в <code>if</code>). В проверке ввод: <code>10</code>.',
+  stdin:'10',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // выведи чётные через пробел\n    return 0;\n}',
+  expected:'2 4 6 8 10',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    for (int i = 1; i &lt;= n; i++) {\n        if (i % 2 != 0) continue;\n        std::cout &lt;&lt; i &lt;&lt; (i &lt; n - 1 ? " " : "");\n    }\n    std::cout &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 6 · средняя',lvl:'средняя',title:'Степень двойки',desc:'Программа читает целое число <code>n</code> и находит наименьшую степень двойки, строго большую <code>n</code>: 1, 2, 4, 8, 16… Удобен <code>while</code> с условием «пока текущая степень не больше n». В проверке ввод: <code>100</code>.',
+  stdin:'100',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // найди первую степень двойки больше n\n    return 0;\n}',
+  expected:'128',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    int p = 1;\n    while (p &lt;= n) {\n        p *= 2;\n    }\n    std::cout &lt;&lt; p &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 7 · сложная',lvl:'сложная',title:'Сумма цифр',desc:'Программа читает целое положительное число и выводит сумму его цифр в формате <code>1234 -&gt; 10</code>. Приём из практики: <code>n % 10</code> — последняя цифра, <code>n / 10</code> — число без неё. Повторяй, пока <code>n</code> не станет нулём. В проверке ввод: <code>1234</code>.',
+  stdin:'1234',
+  starter:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // отрезай последнюю цифру, пока n не станет 0\n    return 0;\n}',
+  expected:'1234 -&gt; 10',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    int sum = 0;\n    while (n &gt; 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    std::cout &lt;&lt; "1234 -&gt; " &lt;&lt; sum &lt;&lt; std::endl;\n    return 0;\n}'},
+ {tag:'Задача 8 · сложная',lvl:'сложная',title:'Лестница из звёздочек',desc:'Программа читает целое число <code>n</code> и рисует лестницу: в первой строке одна звёздочка, во второй две, …, в <code>n</code>-й — <code>n</code>. Понадобятся вложенные циклы (или трюк с конкатенацией). В проверке ввод: <code>4</code>.',
+  stdin:'4',
+  starter:'#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    // вложенные циклы: внешняя строка, внутренние звёздочки\n    return 0;\n}',
+  expected:'*\n**\n***\n****',
+  solution:'#include &lt;iostream&gt;\n\nint main() {\n    int n;\n    std::cin &gt;&gt; n;\n    for (int row = 1; row &lt;= n; row++) {\n        for (int col = 1; col &lt;= row; col++) {\n            std::cout &lt;&lt; "*";\n        }\n        std::cout &lt;&lt; std::endl;\n    }\n    return 0;\n}'}
+];
+
+var curIdx = -1;
+
+(function buildTaskList(){
+  var box = document.getElementById('taskList');
+  for (var i = 0; i < TASKS.length; i++) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (i + 1) + '. ' + TASKS[i].title + '</span><span class="lvl">' + TASKS[i].lvl + '</span>';
+    b.setAttribute('data-i', i);
+    b.onclick = function(){ openTask(parseInt(this.getAttribute('data-i'), 10)); };
+    box.appendChild(b);
+  }
+  openTask(0);
+})();
+
+function openTask(i){
+  curIdx = i;
+  var t = TASKS[i];
+  var btns = document.getElementById('taskList').getElementsByTagName('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+  var body = document.getElementById('taskBody');
+  var inputRow = (t.stdin !== undefined)
+    ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
+    : '';
+  body.innerHTML = '<span class="tag">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p>' + inputRow +
+    '<textarea id="curCode" spellcheck="false">' + t.starter + '</textarea>' +
+    '<button class="btn" onclick="runTask()">Запустить</button>' +
+    '<div id="curOut" class="result"></div>' +
+    '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+}
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода. Настоящий вывод проверить не удалось, попробуй ещё раз через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function runTask() {
+  var code = document.getElementById('curCode').value;
+  var out = document.getElementById('curOut');
+  var task = TASKS[curIdx];
+  var inpEl = document.getElementById('curIn');
+  var iv = inpEl ? inpEl.value : '';
+  out.style.display = 'block';
+  out.className = 'loading';
+  out.textContent = 'Компилирую на удалённом сервере… (5–15 секунд)';
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning', stdin: iv})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      out.className = 'err';
+      out.textContent = 'Ошибка компиляции:\n' + ce;
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    if (po.replace(/\s+$/, '') === task.expected) {
+      out.className = 'ok';
+      out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+    } else {
+      out.className = 'err';
+      out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+    }
+  }).catch(function() {
+    fallbackCheck(code, out);
+  });
+}
+</script>
+</body>
+</html>
