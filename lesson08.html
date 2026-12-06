@@ -237,6 +237,14 @@ function openTask(i){
   var t = TASKS[i];
   var btns = document.getElementById('taskList').getElementsByTagName('button');
   for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+
+  // 1. Сначала уничтожаем старый редактор, пока его DOM ещё в документе
+  if (window.editor) {
+    try { window.editor.toTextArea(); } catch (e) { /* уже разрушен — не страшно */ }
+    window.editor = null;
+  }
+ 
+  // 2. Теперь перестраиваем разметку задачи
   var body = document.getElementById('taskBody');
   var inputRow = (t.stdin !== undefined)
     ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
@@ -246,24 +254,24 @@ function openTask(i){
     '<button class="btn" onclick="runTask()">Запустить</button>' +
     '<div id="curOut" class="result"></div>' +
     '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
-    // превращаем textarea в полноценный редактор
-    if (window.editor) { window.editor.toTextArea(); }  // убираем старый, если был
-    window.editor = CodeMirror.fromTextArea(document.getElementById('curCode'), {
-      mode: 'text/x-c++src',
-      theme: 'material-darker',
-      lineNumbers: true,
-      indentUnit: 4,
-      tabSize: 4,
-      smartIndent: true,
-      autoCloseBrackets: true,
-      matchBrackets: true
-    });
-    window.editor.setValue(
-      t.starter.replace(/&lt;/g, '<')
-               .replace(/&gt;/g, '>')
-               .replace(/&amp;/g, '&')
-    );
-    window.editor.setSize('100%', '420px');
+
+  // 3. И только теперь создаём новый редактор
+  window.editor = CodeMirror.fromTextArea(document.getElementById('curCode'), {
+    mode: 'text/x-c++src',
+    theme: 'material-darker',
+    lineNumbers: true,
+    indentUnit: 4,
+    tabSize: 4,
+    smartIndent: true,
+    autoCloseBrackets: true,
+    matchBrackets: true
+  });
+  window.editor.setValue(
+    t.starter.replace(/&lt;/g, '<')
+             .replace(/&gt;/g, '>')
+             .replace(/&amp;/g, '&')
+  );
+  window.editor.setSize('100%', '420px');
 }
 
 var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
