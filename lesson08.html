@@ -361,7 +361,8 @@ function runTask() {
       out.className = 'err';
       out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
     }
-  }).catch(function() { fallbackCompile(code, iv, out); });
+  })
+  .catch(function() { fallbackCompile(code, iv, out); });
   });
 }
 </script>
