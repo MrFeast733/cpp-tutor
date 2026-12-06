@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -242,6 +246,24 @@ function openTask(i){
     '<button class="btn" onclick="runTask()">Запустить</button>' +
     '<div id="curOut" class="result"></div>' +
     '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+    // превращаем textarea в полноценный редактор
+    if (window.editor) { window.editor.toTextArea(); }  // убираем старый, если был
+    window.editor = CodeMirror.fromTextArea(document.getElementById('curCode'), {
+      mode: 'text/x-c++src',
+      theme: 'material-darker',
+      lineNumbers: true,
+      indentUnit: 4,
+      tabSize: 4,
+      smartIndent: true,
+      autoCloseBrackets: true,
+      matchBrackets: true
+    });
+    window.editor.setValue(
+      t.starter.replace(/&lt;/g, '<')
+               .replace(/&gt;/g, '>')
+               .replace(/&amp;/g, '&')
+    );
+    window.editor.setSize('100%', '420px');
 }
 
 var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
@@ -290,7 +312,7 @@ function fallbackCheck(code, out) {
 }
 
 function runTask() {
-  var code = document.getElementById('curCode').value;
+  var code = window.editor.getValue();
   var out = document.getElementById('curOut');
   var task = TASKS[curIdx];
   var inpEl = document.getElementById('curIn');
