@@ -310,6 +310,25 @@ function fallbackCheck(code, out) {
     out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
   }
 }
+ 
+// Запасной компилятор: Coliru (без ключей и регистрации)
+function fallbackCompile(code, stdin, out) {
+  out.textContent = '⏳ Основной компилятор недоступен, пробую запасной (Coliru)...';
+  // Coliru не принимает stdin отдельно, поэтому подаём ввод через echo
+  var safeIn = stdin.replace(/'/g, "'\\''");
+  var cmd = 'g++ -std=c++17 -O2 -o a.out main.cpp' +
+            (stdin ? " && echo '" + safeIn + "' | ./a.out" : ' && ./a.out');
+  fetch('https://coliru.stacked-crooked.com/compile2', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cmd: cmd, src: code})
+  }).then(function(r) { return r.text(); })
+    .then(function(text) {
+      out.textContent = text || '(программа завершилась без вывода)';
+      checkOutput(code, out);   // твоя обычная проверка результата
+    })
+    .catch(function() { fallbackCheck(code, out); });
+}
 
 function runTask() {
   var code = window.editor.getValue();
@@ -342,8 +361,7 @@ function runTask() {
       out.className = 'err';
       out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
     }
-  }).catch(function() {
-    fallbackCheck(code, out);
+  }).catch(function() { fallbackCompile(code, iv, out); });
   });
 }
 </script>
