@@ -325,7 +325,14 @@ function fallbackCompile(code, stdin, out) {
   }).then(function(r) { return r.text(); })
     .then(function(text) {
       out.textContent = text || '(программа завершилась без вывода)';
-      checkOutput(code, out);   // твоя обычная проверка результата
+      var task = TASKS[curIdx];
+      if (text.replace(/\s+$/, '') === task.expected) {
+        out.textContent = text + '\n✔ Верно! Программа вывела ровно то, что нужно.';
+      } else {
+        out.className = 'err';
+        out.textContent = text + '\n✗ Вывод не совпал с ожидаемым:\n' + task.expected;
+      }
+
     })
     .catch(function() { fallbackCheck(code, out); });
 }
@@ -363,7 +370,6 @@ function runTask() {
     }
   })
   .catch(function() { fallbackCompile(code, iv, out); });
-  });
 }
 </script>
 </body>
