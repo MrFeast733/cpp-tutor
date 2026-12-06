@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -220,6 +226,14 @@ function openTask(i){
   var t = TASKS[i];
   var btns = document.getElementById('taskList').getElementsByTagName('button');
   for (var j = 0; j < btns.length; j++) { btns[j].className = (j === i) ? 'cur' : ''; }
+
+  // 1. Сначала уничтожаем старый редактор, пока его DOM ещё в документе
+  if (window.editor) {
+    try { window.editor.toTextArea(); } catch (e) { /* уже разрушен — не страшно */ }
+    window.editor = null;
+  }
+
+  // 2. Перестраиваем разметку задачи
   var body = document.getElementById('taskBody');
   var inputRow = (t.stdin !== undefined)
     ? '<p style="color:var(--muted);font-size:.85em;margin:10px 0 6px">Входные данные (можно менять для своих тестов):</p><input id="curIn" value="' + t.stdin.replace(/"/g,'&quot;') + '">'
@@ -229,6 +243,24 @@ function openTask(i){
     '<button class="btn" onclick="runTask()">Запустить</button>' +
     '<div id="curOut" class="result"></div>' +
     '<details><summary>Показать решение (сначала попробуй сам!)</summary><pre><code>' + t.solution.replace(/&lt;/g,'<').replace(/</g,'&lt;') + '</code></pre></details>';
+
+  // 3. Создаём новый редактор
+  window.editor = CodeMirror.fromTextArea(document.getElementById('curCode'), {
+    mode: 'text/x-c++src',
+    theme: 'material-darker',
+    lineNumbers: true,
+    indentUnit: 4,
+    tabSize: 4,
+    smartIndent: true,
+    autoCloseBrackets: true,
+    matchBrackets: true
+  });
+  window.editor.setValue(
+    t.starter.replace(/&lt;/g, '<')
+             .replace(/&gt;/g, '>')
+             .replace(/&amp;/g, '&')
+  );
+  window.editor.setSize('100%', '420px');
 }
 
 var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
@@ -277,7 +309,8 @@ function fallbackCheck(code, out) {
 }
 
 function runTask() {
-  var code = document.getElementById('curCode').value;
+  var code = window.editor ? window.editor.getValue()
+                           : document.getElementById('curCode').value;
   var out = document.getElementById('curOut');
   var task = TASKS[curIdx];
   var inpEl = document.getElementById('curIn');
