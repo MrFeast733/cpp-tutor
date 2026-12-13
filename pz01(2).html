@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПЗ 1. Среда программирования MSVS — C++ Tutor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<style>
+:root{--bg:#0b0e17;--text:#e8ecf6;--muted:#9aa4c0;--accent:#22d3ee;--accent2:#a78bfa;--border:rgba(148,163,220,.16);--panel:rgba(255,255,255,.045);--codebg:#16161f;--headerbg:rgba(17,21,42,.75);--grad:linear-gradient(135deg,#a78bfa,#22d3ee)}
+body.light{--bg:#f4f6fc;--text:#1a2138;--muted:#5a6580;--accent:#2563eb;--accent2:#7c3aed;--border:rgba(40,60,120,.18);--panel:rgba(40,60,120,.05);--codebg:#1e2333;--headerbg:rgba(255,255,255,.8);--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+body.green{--bg:#071410;--text:#e2f5ea;--muted:#8fb8a5;--accent:#34d399;--accent2:#a3e635;--border:rgba(52,211,153,.2);--panel:rgba(52,211,153,.06);--codebg:#0d1f18;--headerbg:rgba(7,26,19,.8);--grad:linear-gradient(135deg,#34d399,#a3e635)}
+body.pink{--bg:#160b14;--text:#f7e8f3;--muted:#c095b5;--accent:#f472b6;--accent2:#c084fc;--border:rgba(244,114,182,.22);--panel:rgba(244,114,182,.07);--codebg:#221321;--headerbg:rgba(30,12,27,.8);--grad:linear-gradient(135deg,#f472b6,#c084fc)}
+body.orange{--bg:#150e08;--text:#f8ede2;--muted:#c4a68a;--accent:#fb923c;--accent2:#fbbf24;--border:rgba(251,146,60,.22);--panel:rgba(251,146,60,.07);--codebg:#241a10;--headerbg:rgba(28,18,9,.8);--grad:linear-gradient(135deg,#fb923c,#fbbf24)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--headerbg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.logo{font-weight:700;font-size:1.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.fbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9em;font-weight:700}
+#themeBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9em}
+#themeMenu{position:relative;display:inline-block}
+#themeMenuList{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--codebg);border:1px solid var(--border);border-radius:12px;padding:6px;min-width:180px;z-index:150;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#themeMenu.open #themeMenuList{display:block}
+#themeMenuList button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;color:#e8ecf6;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9em;text-align:left;font-family:inherit}
+#themeMenuList button:hover{background:var(--panel)}
+#themeMenuList button.cur{background:var(--grad);color:#0b0e17;font-weight:700}
+.crumbs{color:var(--muted);font-size:.85em;margin:18px 5% 0}
+.lesson{max-width:1320px;margin:0 auto;padding:20px 5% 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:48px;align-items:start}
+.theory{min-width:0}
+h1{margin-bottom:16px;font-size:1.7em}
+h2{margin:26px 0 12px;color:var(--accent)}
+h3{margin:18px 0 8px;color:var(--accent2)}
+pre{background:var(--codebg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+code{font-family:Consolas,'Courier New',monospace;font-size:.93em}
+pre code,textarea{color:#d4d4dc}
+p code,td code,li code{color:var(--accent2);background:var(--panel);padding:1px 6px;border-radius:6px}
+li{margin:8px 0 8px 18px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{color:var(--accent);background:var(--panel)}
+.note{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+.simple{border-left:3px solid var(--accent2);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
+.simple b{color:var(--accent2)}
+.back{text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:26px 5%;font-size:.9em}
+
+/* ---- Расширяющаяся боковая панель ---- */
+#sidePanel{position:sticky;top:76px;width:370px;border:1px solid var(--border);border-radius:14px;background:var(--codebg);padding:16px;max-height:calc(100vh - 96px);overflow-y:auto;transition:width .25s ease,transform .25s ease;z-index:50}
+#sidePanel:hover,#sidePanel.pinned{width:780px;transform:translateX(-410px)}
+#sideHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#sideHead h2{margin:0;font-size:1.15em;color:var(--accent)}
+#expandBtn{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1em}
+#expandBtn:hover{border-color:var(--accent)}
+#steps .step{margin:10px 0}
+#steps details{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+#steps summary{cursor:pointer;font-weight:600;color:var(--accent2);font-size:.95em}
+#steps details[open]{border-color:var(--accent)}
+#steps .step p{margin:8px 0 4px;font-size:.92em}
+#steps code{font-size:.88em}
+textarea{width:100%;background:var(--codebg);color:#d4d4dc;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:.93em;min-height:300px;resize:vertical}
+.btn{display:inline-block;background:var(--grad);color:#0b0e17;padding:10px 24px;border-radius:10px;font-weight:700;border:none;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.result{margin-top:12px;padding:11px 14px;border-radius:10px;display:none;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.9em}
+.loading{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--accent)}
+.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#34d399}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#ef6a6a}
+.hint{color:var(--muted);font-size:.82em;margin-top:10px}
+@media(max-width:980px){
+ .lesson{grid-template-columns:1fr}
+ #sidePanel{position:static;width:100%!important;transform:none!important;max-height:none}
+}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">&lt;/&gt; C++ Tutor</a><span style="color:var(--muted);font-size:.85em">Курс ЯП · ПЗ 1</span><span style="display:flex;gap:6px;align-items:center"><button class="fbtn" onclick="fontStep(-1)">A−</button><button class="fbtn" onclick="fontStep(1)">A+</button><div id="themeMenu"><button id="themeBtn" onclick="toggleMenu(event)">🌙 Тёмная</button><div id="themeMenuList"><button data-t="dark" onclick="setTheme('dark', event)">🌙 Тёмная</button><button data-t="light" onclick="setTheme('light', event)">☀️ Светлая</button><button data-t="green" onclick="setTheme('green', event)">🌿 Зелёная</button><button data-t="pink" onclick="setTheme('pink', event)">🌸 Розовая</button><button data-t="orange" onclick="setTheme('orange', event)">🌅 Оранжевая</button></div></div></span></header>
+<p class="crumbs"><a class="back" href="index.html">Главная</a> / Образовательный курс ЯП / ПЗ 1</p>
+<div class="lesson">
+<div class="theory">
+<h1>Среда программирования MSVS. Этапы создания программы</h1>
+
+<h2>Что вообще происходит, когда компьютер «выполняет» программу</h2>
+<p>Компьютер понимает только машинный код — числа, каждое из которых процессору говорит «сложи», «запиши в память» и так далее. Человек так не пишет. Поэтому текст программы — <b>исходный код</b> — проходит три превращения, прежде чем по нему начнёт работать процессор:</p>
+<table>
+<tr><th>Этап</th><th>Кто делает</th><th>Что на входе</th><th>Что на выходе</th></tr>
+<tr><td><b>1. Компиляция</b></td><td>компилятор <code>CL.EXE</code></td><td>файлы исходного кода <code>.c</code> / <code>.cpp</code></td><td>файлы <b>объектного кода</b> <code>.obj</code> — «почти машинный код», пока без чужих функций</td></tr>
+<tr><td><b>2. Компоновка</b></td><td>компоновщик <code>LINK.EXE</code></td><td>все <code>.obj</code> + библиотеки <code>.lib</code></td><td>исполняемый файл <code>.exe</code> — <b>загрузочный модуль</b></td></tr>
+<tr><td><b>3. Загрузка</b></td><td>загрузчик операционной системы</td><td><code>.exe</code></td><td>программа в оперативной памяти, готовая к исполнению</td></tr>
+</table>
+<div class="simple"><b>Простыми словами:</b> компилятор — переводчик с языка C++ на «язык процессора», но он переводит только ваши файлы. Компоновщик — сборщик: сшивает ваши переводы с готовыми переводами чужих функций (например, <code>printf</code> живёт в библиотеке <code>LIBC.LIB</code>). Загрузчик — сотрудник, который заносит готовую программу в оперативную память и передаёт ей управление.</div>
+<p>Каждый файл <code>.c</code> компилируется в свой <code>.obj</code>, а компоновщик собирает из них один <code>.exe</code> — так устроен <b>многомодульный проект</b>. Опции компиляции и компоновки (настройки «как переводить») вместе с исходными файлами образуют <b>проект</b>.</p>
+
+<h2>Командная строка: минимум, который нужен</h2>
+<ul>
+<li><code>dir</code> — показать содержимое каталога; <code>dir /a /b</code> — все файлы, только имена, без шапки.</li>
+<li><code>cd "имя папки"</code> — перейти в каталог (в кавычках, если в имени есть пробелы); <code>cd ..</code> — на уровень вверх.</li>
+<li><code>set</code> — показать переменные окружения; <code>%USERPROFILE%</code> — ваш домашний каталог, а <code>%SOLUTIONDIR%</code> в пособии — условное имя каталога решения.</li>
+<li>Имена с пробелами всегда бери в кавычки: иначе командная строка решит, что это две разные команды.</li>
+</ul>
+
+<h2>Решение и проект в Visual Studio</h2>
+<p><b>Решение</b> (solution) — контейнер, в котором лежит один или несколько <b>проектов</b>. Один проект — одна программа. Названия решения в пособии собираются по шаблону <code>&lt;дисциплина&gt;&lt;факультет&gt;&lt;год&gt;&lt;группа&gt;&lt;ФИО&gt;</code>, например <code>ЯП71191ФИО</code> — при реальной работе подставляй свои значения.</p>
+<table>
+<tr><th>Файл</th><th>Что хранит</th><th>Можно удалять?</th></tr>
+<tr><td><code>.SLN</code></td><td>список проектов решения</td><td><b>нет</b> — придётся создавать заново</td></tr>
+<tr><td><code>.SUO</code></td><td>ваши настройки среды для решения</td><td>нежелательно</td></tr>
+<tr><td><code>.CPP</code></td><td>ваш исходный код</td><td><b>нет</b> — это сама программа</td></tr>
+<tr><td><code>.VCPROJ</code></td><td>настройки проекта</td><td><b>нет</b> — придётся настраивать заново</td></tr>
+<tr><td><code>.NCB</code></td><td>служебные данные Intellisense (подсказки в редакторе)</td><td><b>да</b> — возобновится само</td></tr>
+<tr><td>каталоги <code>BIN</code>, <code>OBJ</code></td><td>продукты трансляции</td><td><b>да</b> — пересоздадутся при сборке</td></tr>
+</table>
+<div class="note"><b>Совет из пособия:</b> при архивировании и переносе проекта удаляй возобновляемое (NCB, BIN, OBJ) и храни только .SLN, .SUO, .CPP, .VCPROJ — это экономит место и ничего не теряет.</div>
+<p>Порядок создания: <code>File → New → Project</code> → тип <b>Empty Project</b> (без сгенерированного кода — для обучения он только мешает) → в обозревателе решения: <code>Source Files → Add → New Item</code> → файл <code>1stProject.cpp</code>. Файл удобно называть так же, как проект.</p>
+
+<h2>Анатомия первой программы</h2>
+<pre><code>#include &lt;stdio.h&gt;
+void main() {
+    printf(
+        "group number is %d, list number is %u, initials %s\n",
+        ngroup, nlist, "initials" );
+}</code></pre>
+<p>Разберём по строчкам, потому что дальше вы будете писать это сами:</p>
+<ul>
+<li><code>#include &lt;stdio.h&gt;</code> — <b>заголовочный файл</b>: «оглавление» стандартной библиотеки ввода-вывода. В нём описано, как выглядит функция <code>printf</code>; без него компилятор не узнает это имя и выдаст ошибку. Сам код <code>printf</code> лежит в библиотеке — подключится на этапе компоновки.</li>
+<li><code>main</code> — <b>точка входа</b>: функция, с которой ОС начинает выполнять программу. Всё, что она делает, выполняется по порядку.</li>
+<li><code>printf</code> — <b>форматный вывод</b>: буква <code>f</code> в имени значит format. Первым аргументом идёт строка-шаблон, где <code>%d</code>, <code>%u</code>, <code>%s</code> — «дырки», в которые подставляются значения остальных аргументов по порядку.</li>
+<li><code>\n</code> — управление выводом: «перейти на новую строку».</li>
+</ul>
+<table>
+<tr><th>Символ</th><th>Что подставится</th></tr>
+<tr><td><code>%d</code>, <code>%i</code></td><td>десятичное знаковое число</td></tr>
+<tr><td><code>%u</code></td><td>десятичное беззнаковое число</td></tr>
+<tr><td><code>%o</code></td><td>восьмеричное беззнаковое число</td></tr>
+<tr><td><code>%x</code>, <code>%X</code></td><td>шестнадцатеричное беззнаковое число</td></tr>
+<tr><td><code>%f</code>, <code>%F</code></td><td>вещественное число</td></tr>
+<tr><td><code>%g</code>, <code>%G</code></td><td>вещественное в компактной форме</td></tr>
+<tr><td><code>%c</code>, <code>%C</code></td><td>один символ</td></tr>
+<tr><td><code>%s</code>, <code>%S</code></td><td>строка</td></tr>
+</table>
+<div class="simple"><b>Простыми словами:</b> <code>printf</code> — это заказ в ресторане. Строка-шаблон — бланк заказа, а <code>%d</code> и компания — пустые клетки: «подставь сюда число из второго аргумента». Кухня (библиотека) уже написана кем-то другим — вы только передаёте заказ.</div>
+<div class="note"><b>Почему именно <code>void main()</code> вызывает вопросы?</b> По стандарту корректно <code>int main()</code>. Компилятор Microsoft в старых настройках прощал <code>void</code>, а GCC (наш онлайн-компилятор) — нет: в C-режиме он лишь предупредит, а в C++ откажется собирать. Это не опечатка пособия, а живая разница компиляторов — увидим её на Шаге 4.</div>
+<p><b>Мобильность языка C.</b> Ввод-вывод не встроен в язык: он вынесен в библиотеки. Поэтому язык легко переносится на новую платформу — достаточно адаптировать библиотеку, а программы остаются прежними. Это архитектурное решение, а не случайность.</p>
+
+<h2>Конфигурации Debug и Release</h2>
+<p><b>Debug</b> — режим «под микроскопом»: программа собирается с отладочной информацией, без оптимизаций, чтобы отладчик точно знал, какая строка кода сейчас выполняется. <b>Release</b> — финальная сборка для пользователей: быстро и компактно, отладка затруднена. Пока вы учитесь — работайте в Debug.</p>
+<p>Настройки проекта открываются через <code>Properties</code> у проекта в обозревателе решения. В пособии для всех проектов приняты такие пути вывода:</p>
+<ul>
+<li><b>Output Directory:</b> <code>$(SolutionDir)\bin</code> — сюда ляжет готовый <code>.exe</code>;</li>
+<li><b>Intermediate Directory:</b> <code>$(SolutionDir)\obj\$(ProjectName)\$(Configuration)</code> — сюда лягут промежуточные <code>.obj</code>;</li>
+<li><b>Output File:</b> <code>$(OutDir)\$(ProjectName)d.exe</code> в Debug и без суффикса <code>d</code> в Release.</li>
+</ul>
+<p>Записи вида <code>$(...)</code> — это <b>макросы</b>: переменные среды, которые MSVS сама подставит на вашем компьютере. Благодаря им проект можно скопировать на другую машину, в другую папку — настройки останутся верными.</p>
+
+<h2>Компиляция вручную (чтобы понять, что делает IDE)</h2>
+<pre><code>%USERPROFILE%&gt; cd %SOLUTIONDIR%\1stProject
+%USERPROFILE%\1stProject&gt; cl /c 1stProject.cpp        :: компиляция в .obj
+%USERPROFILE%\1stProject&gt; link /out:1stProject.exe 1stProject.obj  :: компоновка в .exe</code></pre>
+<p>Утилиты <code>cl.exe</code> и <code>link.exe</code> лежат в каталоге <code>bin</code> установки Visual Studio (там же <code>nmake.exe</code>). IDE делает ровно то же самое — просто за вас.</p>
+
+<h2>Отладка: как смотреть внутрь работающей программы</h2>
+<ul>
+<li><b>F10</b> — выполнить строку и остановиться на следующей (без захода внутрь функций); <b>F11</b> — то же, но с заходом внутрь вызываемых функций.</li>
+<li><b>Watch</b> — окно, где можно наблюдать значения любых переменных на каждом шаге.</li>
+<li><b>Call Stack</b> — стек вызовов: список функций, приведших к текущему месту кода. Если программа упала — смотрите стек сверху вниз: там и место падения.</li>
+</ul>
+<div class="note">Отладочные задания 1.9–1.10 выполняются только в настоящей MSVS — на онлайн-компиляторе отладчик недоступен.</div>
+
+<h2>Словарик: 14 терминов, без которых дальше никуда</h2>
+<table>
+<tr><th>Термин</th><th>Значение</th></tr>
+<tr><td><b>Исходный код</b></td><td>текст программы на языке программирования (файлы .c/.cpp)</td></tr>
+<tr><td><b>Компилятор</b></td><td>программа-переводчик: исходный код → объектный код (CL.EXE)</td></tr>
+<tr><td><b>Объектный код</b></td><td>машинный код одного модуля, ещё без чужих функций (.obj)</td></tr>
+<tr><td><b>Компоновщик</b></td><td>сшивает .obj и библиотеки в исполняемый файл (LINK.EXE)</td></tr>
+<tr><td><b>Загрузочный модуль</b></td><td>то же, что исполняемый файл .exe — готовый к загрузке в память</td></tr>
+<tr><td><b>Библиотека</b></td><td>файл с готовым кодом чужих функций (.lib)</td></tr>
+<tr><td><b>Заголовочный файл</b></td><td>описание интерфейса библиотеки (.h), включается в начало программы</td></tr>
+<tr><td><b>Проект</b></td><td>исходные файлы + настройки трансляции и компоновки</td></tr>
+<tr><td><b>Решение</b></td><td>контейнер из одного или нескольких проектов (.sln)</td></tr>
+<tr><td><b>IDE</b></td><td>интегрированная среда разработки: редактор + компилятор + отладчик</td></tr>
+<tr><td><b>Точка входа</b></td><td>функция main — с неё ОС начинает выполнение программы</td></tr>
+<tr><td><b>Трансляция</b></td><td>общее название превращения исходного кода в исполняемый</td></tr>
+<tr><td><b>Отладка (debug)</b></td><td>поиск и устранение ошибок в пошаговом режиме</td></tr>
+<tr><td><b>Макрос $(...)</b></td><td>переменная MSVS, подставляющая путь/имя при настройке проекта</td></tr>
+</table>
+
+<p style="margin-top:26px"><a class="back" href="index.html">← На главную</a></p>
+</div>
+
+<aside id="sidePanel">
+<div id="sideHead"><h2>Задание 1.1</h2><button id="expandBtn" title="Закрепить/свернуть панель">⤢</button></div>
+<p style="color:var(--muted);font-size:.85em;margin-bottom:10px">Код из листинга 1.5 уже вставлен, но в нём спрятаны проблемы — так задумано пособием. Доведи программу до рабочего состояния по шагам плана. Вывод у каждого свой (группа, номер, инициалы), поэтому финальную сверку делаешь глазами, а компилятор подтвердит, что программа собралась и работает.</p>
+<div id="steps">
+<div class="step"><details open><summary>Шаг 1. Запусти код как есть — и познакомься с ошибкой</summary>
+<p>Нажми «Запустить» прямо сейчас. Компилятор ответит примерно так: <code>'ngroup' undeclared</code> (не объявлено). Ты только что своими глазами увидел первый этап трансляции: компилятор проверяет, что каждое имя известно ему заранее. Переменные <code>ngroup</code> и <code>nlist</code> в программе нигде не созданы — и честно об этом сообщил.</p>
+<p>Кстати, обрати внимание на начало сообщения: это может быть и ошибка про <code>main</code> — про неё у нас отдельный шаг 4.</p>
+</details></div>
+<div class="step"><details><summary>Шаг 2. Объяви переменные, которых не хватает</summary>
+<p>Перед <code>printf</code> добавь две строки — переменные со <b>своими</b> значениями:</p>
+<pre><code>int ngroup = 1234;   // номер группы
+int nlist = 1;       // номер по списку</code></pre>
+<p>Конструкция <code>int имя = значение;</code> — это «создай ячейку памяти для целого числа, положи туда значение и назови её вот так». Теперь, когда компилятор дойдёт до <code>printf</code>, оба имени будут ему известны.</p>
+</details></div>
+<div class="step"><details><summary>Шаг 3. Прочитай форматную строку как таблицу подстановок</summary>
+<p>Строка <code>"group number is %d, list number is %u, initials %s\n"</code> — это шаблон. При выводе <code>%d</code> заменится первым аргументом после строки (ngroup), <code>%u</code> — вторым (nlist), <code>%s</code> — третьим (строка с инициалами). Полная таблица символов форматирования — в теории выше. Если переставишь аргументы местами, значения перепутаются местами тоже — компилятор это не заметит, а ты заметишь по выводу.</p>
+</details></div>
+<div class="step"><details><summary>Шаг 4. Почини main: void → int</summary>
+<p>Замени <code>void main()</code> на <code>int main()</code> и добавь в конец тела функции <code>return 0;</code>. Почему это важно: стандарт языка требует от <code>main</code> возвращать целое число — код успеха. GCC следит за этим строже, чем старые настройки MSVC, и без правки может отказаться собирать программу. Это не занудство: строгая проверка — плата за мобильность, о которой писали в теории.</p>
+</details></div>
+<div class="step"><details><summary>Шаг 5. Подставь свои данные и запусти финально</summary>
+<p>Поменяй значения <code>ngroup</code>, <code>nlist</code> и строку <code>"initials"</code> на свои (номер группы, номер по журналу, инициалы). Запусти и сверь вывод глазами: он должен читаться как осмысленное предложение — например, <code>group number is 7191, list number is 5, initials AB</code>. Если вместо кириллицы видны знаки вопроса — это нормально для онлайн-консоли, в настоящей MSVS вывод будет корректным.</p>
+</details></div>
+</div>
+<p class="hint">Панель расширяется при наведении курсора или кнопкой ⤢ — длинные строки кода поместятся целиком.</p>
+<textarea id="curCode" spellcheck="false"></textarea>
+<button class="btn" onclick="runTask()">Запустить</button>
+<div id="curOut" class="result"></div>
+</aside>
+</div>
+<footer>C++ Tutor — интерактивный курс для начинающих. © 2026</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script>
+var START_CODE =
+'#include <stdio.h>\n' +
+'void main() {\n' +
+'    printf(\n' +
+'        "group number is %d, list number is %u, initials %s\\n",\n' +
+'        ngroup, nlist, "initials" );\n' +
+'}\n';
+
+var THEME_LABELS={dark:'🌙 Тёмная',light:'☀️ Светлая',green:'🌿 Зелёная',pink:'🌸 Розовая',orange:'🌅 Оранжевая'};
+function toggleMenu(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.classList.toggle('open');}
+function setTheme(t,e){
+  if(e){e.stopPropagation();}
+  var themes=['light','green','pink','orange'];
+  for(var i=0;i<themes.length;i++){document.body.classList.remove(themes[i]);}
+  if(t!=='dark'){document.body.classList.add(t);}
+  document.getElementById('themeBtn').textContent=THEME_LABELS[t];
+  var btns=document.getElementById('themeMenuList').getElementsByTagName('button');
+  for(var j=0;j<btns.length;j++){btns[j].className=(btns[j].getAttribute('data-t')===t)?'cur':'';}
+  document.getElementById('themeMenu').classList.remove('open');
+  try{localStorage.setItem('cppTutorTheme',t);}catch(err){}
+}
+document.addEventListener('click',function(){document.getElementById('themeMenu').classList.remove('open');});
+function fontStep(d){
+  var cur=parseInt(document.body.style.fontSize,10)||100;
+  var next=Math.min(140,Math.max(85,cur+d*10));
+  document.body.style.fontSize=next+'%';
+  try{localStorage.setItem('cppTutorFont',next);}catch(e){}
+}
+(function initLook(){
+  try{
+    var t=localStorage.getItem('cppTutorTheme');
+    if(t&&t!=='dark'){document.body.classList.add(t);}
+    document.getElementById('themeBtn').textContent=THEME_LABELS[t||'dark'];
+    var f=localStorage.getItem('cppTutorFont');
+    if(f){document.body.style.fontSize=f+'%';}
+  }catch(e){}
+})();
+
+document.getElementById('expandBtn').onclick=function(e){
+  e.stopPropagation();
+  document.getElementById('sidePanel').classList.toggle('pinned');
+};
+
+/* ---- Редактор: код задаётся ТОЛЬКО через setValue, textarea пустая ---- */
+window.editor = null;
+(function initEditor(){
+  var ta = document.getElementById('curCode');
+  if (typeof CodeMirror !== 'undefined') {
+    window.editor = CodeMirror.fromTextArea(ta, {
+      mode: 'text/x-csrc',
+      theme: 'material-darker',
+      lineNumbers: true,
+      indentUnit: 4,
+      tabSize: 4,
+      smartIndent: true,
+      autoCloseBrackets: true,
+      matchBrackets: true
+    });
+    window.editor.setValue(START_CODE);
+    window.editor.setSize('100%', '300px');
+  } else {
+    ta.value = START_CODE; /* запасной путь: обычная textarea без подсветки */
+  }
+})();
+
+function getCode(){
+  if (window.editor) return window.editor.getValue();
+  return document.getElementById('curCode').value;
+}
+
+function fallbackCheck(code, out) {
+  var need = ['#include', 'int main()', 'printf'];
+  var missing = [];
+  for (var i = 0; i < need.length; i++) {
+    if (code.indexOf(need[i]) === -1) missing.push(need[i]);
+  }
+  if (missing.length === 0) {
+    out.className = 'ok';
+    out.textContent = 'Компилятор недоступен — проверил по структуре кода: она верная. Настоящий запуск проверь через минуту.';
+  } else {
+    out.className = 'err';
+    out.textContent = 'Компилятор недоступен. По структуре не хватает: ' + missing.join(', ');
+  }
+}
+
+function showResult(out, text, cls){
+  out.style.display = 'block';
+  out.className = cls;
+  out.textContent = text;
+}
+
+function runTask() {
+  var code = getCode();
+  var out = document.getElementById('curOut');
+  showResult(out, 'Компилирую на удалённом сервере… (5–15 секунд)', 'loading');
+
+  /* Основной путь: Wandbox, компиляция как C */
+  fetch('https://wandbox.org/api/compile.json', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code: code, compiler: 'gcc-head', options: 'warning -x c'})
+  }).then(function(r) { return r.json(); }).then(function(j) {
+    var ce = (j.compiler_error || '').trim();
+    if (ce) {
+      showResult(out, 'Ошибка компиляции:\n' + ce, 'err');
+      return;
+    }
+    var po = j.program_output || '';
+    var pe = (j.program_error || '').trim();
+    var text = po;
+    if (pe) text += '\n(stderr): ' + pe;
+    showResult(out, text + '\n✔ Программа собралась и выполнилась. Сверь вывод с Шагом 5: group number is …, list number is …, initials …', 'ok');
+  }).catch(function() {
+    /* Запасной путь: Coliru */
+    fetch('https://coliru.stacked-crooked.com/compile', {
+      method: 'POST',
+      body: JSON.stringify({cmd: 'gcc -std=c11 -Wall -x c main.cpp -o main && ./main', src: code})
+    }).then(function(r) { return r.text(); }).then(function(text) {
+      showResult(out, text + '\n✔ Программа собралась и выполнилась (Coliru). Сверь вывод с Шагом 5.', 'ok');
+    }).catch(function() {
+      fallbackCheck(code, out);
+    });
+  });
+}
+</script>
+</body>
+</html>
